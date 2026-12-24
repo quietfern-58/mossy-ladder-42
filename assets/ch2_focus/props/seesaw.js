@@ -50,8 +50,8 @@
       var q = el("g", { opacity: 0, transform: "translate(" + x + " " + y + ") rotate(" + (i * 37 % 23 - 11) + ")" }, piles);
       el("circle", { r, fill: "#F6F8FA", stroke: h.side < 0 ? V : TEAL, "stroke-width": 7 }, q);
       el("circle", { r: r + 4, fill: "none", stroke: INK, "stroke-width": 3 }, q);
-      txt(q, 0, 9, 25, INK, h.n);
-      return { g: q, x, y };
+      var nt = txt(q, 0, 10, 29, INK, h.n, { "font-weight": 900 });
+      return { g: q, x, y, nt, own: i * 37 % 23 - 11 };
     });
     var IT = { book: function(q) {
       el("path", { d: "M0 -14Q-30 -34 -58 -22V-72Q-30 -84 0 -64Q30 -84 58 -72V-22Q30 -34 0 -14Z", fill: "#F6F8FA", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" }, q);
@@ -133,6 +133,9 @@
       }
       for (var f = 0; f < T.totalFrames; f++) {
         var t = Math.max(0, f / FPS - 6e-4), a = ang(f), ra = a * Math.PI / 180, c = Math.cos(ra), si = Math.sin(ra), P = [0, 0];
+        sat.forEach(function(p, i) {
+          put(p.nt, "nt" + i, { transform: "rotate(" + n1(-a - p.own) + ")" }, t);
+        });
         put(beam, "beam", { transform: "translate(0 " + PY + ") rotate(" + n1(a * 10) / 10 + ")" }, t);
         s.hours.forEach(function(h, i) {
           var w = W[i], x, y, m = 0, on = f >= h.drop[0] && f < h.sit;

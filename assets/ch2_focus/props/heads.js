@@ -38,8 +38,8 @@
     };
   }
   function page(g, i, dk) {
-    el("rect", { x: -36, y: -25, width: 72, height: 50, rx: 4, fill: (dk ? ["#869B6C", "#788E5F", "#92A678"] : ["#FBFCFE", "#E8EDF6", "#F4F1FA"])[i % 3], stroke: INK, "stroke-width": 4.5 }, g);
-    el("path", { d: "M-25 -10H25M-25 2H25M-25 14H" + (i % 2 ? 4 : 16), stroke: dk ? "#4E6238" : "#8FA3C8", "stroke-width": 4 }, g);
+    el("rect", { x: -36, y: -25, width: 72, height: 50, rx: 4, fill: (dk ? ["#64794F", "#586C45", "#6E8458"] : ["#FBFCFE", "#E8EDF6", "#F4F1FA"])[i % 3], stroke: INK, "stroke-width": 4.5 }, g);
+    el("path", { d: "M-25 -10H25M-25 2H25M-25 14H" + (i % 2 ? 4 : 16), stroke: dk ? "#3C4D2B" : "#8FA3C8", "stroke-width": 4 }, g);
     return g;
   }
   S.registerProp("ch2_focus/heads", function(s, k) {
@@ -91,10 +91,10 @@
         el("rect", { x: 146, y: 540, width: 126, height: 242, fill: "#26380E", stroke: INK, "stroke-width": 7 }, rm);
         r.door = el("rect", { x: 146, y: 540, width: 126, height: 242, fill: "#3F5A1C", stroke: INK, "stroke-width": 7 }, rm);
         r.shelf = el("g", {}, rm);
-        el("rect", { x: 150, y: 440, width: 250, height: 18, fill: "#C9D98A", stroke: INK, "stroke-width": 5 }, r.shelf);
+        el("rect", { x: 150, y: 372, width: 250, height: 18, fill: "#C9D98A", stroke: INK, "stroke-width": 5 }, r.shelf);
         r.books = el("g", {}, rm);
         ["#D4F25A", "#F4F7FA", "#8FB23C", "#F4F7FA", "#D4F25A", "#8FB23C"].forEach(function(c, i2) {
-          el("rect", { x: 186 + i2 * 32, y: 358 + i2 % 3 * 10, width: 28, height: 82 - i2 % 3 * 10, fill: c, stroke: INK, "stroke-width": 5 }, r.books);
+          el("rect", { x: 186 + i2 * 32, y: 290 + i2 % 3 * 10, width: 28, height: 82 - i2 % 3 * 10, fill: c, stroke: INK, "stroke-width": 5 }, r.books);
         });
         el("rect", { x: 560, y: 150, width: 150, height: 54, fill: "#26380E", stroke: INK, "stroke-width": 7 }, rm);
         r.hatch = el("rect", { x: 556, y: 196, width: 158, height: 18, rx: 5, fill: "#C9D98A", stroke: INK, "stroke-width": 5 }, rm);
@@ -178,11 +178,21 @@
       r.mk = txt(g, 480, 318, 176, ac, h.mark[1], { opacity: 0, stroke: INK, "stroke-width": 22, "paint-order": "stroke", "stroke-linejoin": "round" });
       return r;
     });
-    var hA = s.heads[0], ph = el("g", { opacity: 0, transform: "translate(" + (hA.x + 960) + " " + (hA.y + 960) + ")" }, o);
+    var hA = s.heads[0], TX = hA.x + 960, TY = hA.y + 1048;
+    el("path", { d: "M" + (TX - 78) + " " + (TY + 14) + "V" + mid + "M" + (TX + 78) + " " + (TY + 14) + "V" + mid, stroke: INK, "stroke-width": 20 }, o);
+    el("rect", { x: TX - 108, y: TY, width: 216, height: 22, rx: 7, fill: "#8D8AC6", stroke: INK, "stroke-width": 8 }, o);
+    el("rect", { x: TX - 54, y: TY - 176, width: 108, height: 176, rx: 18, fill: "#2A2757", stroke: INK, "stroke-width": 10 }, o);
+    var ph = el("g", { opacity: 0, transform: "translate(" + (hA.x + 960) + " " + (hA.y + 960) + ")" }, o);
     el("path", { d: "M-30 -90L-160 -470L10 -470L50 -90Z", fill: "#9C8FFF", opacity: 0.4 }, ph);
     el("rect", { x: -54, y: -88, width: 108, height: 176, rx: 18, fill: "#7B6CFF", stroke: INK, "stroke-width": 10 }, ph);
     txt(ph, 0, 34, 96, "#fff", "!");
     var pr = el("g", { opacity: 0 }, o), prS = el("path", { stroke: TEAL, "stroke-width": 8, fill: "none" }, pr), pA = page(el("g", {}, pr), 0), pB = page(el("g", {}, pr), 2);
+    var ccp = el("clipPath", { id: uid + "cur" }, df), CB = mid + 46;
+    el("rect", { x: -300, y: -700, width: 2100, height: CB + 700 }, ccp);
+    var cur = el("g", { "clip-path": "url(#" + uid + "cur)" }, o);
+    el("rect", { x: -300, y: -700, width: 2100, height: CB + 700, fill: "#48651E" }, cur);
+    var cg = el("g", { opacity: 0.16, fill: "none", stroke: "#fff", "stroke-width": 10 }, cur);
+    for (var ci = 0; ci < 5; ci++) el("circle", { cx: s.heads[1].x + 480, cy: s.heads[1].y + 480, r: 640 + ci * 110 }, cg);
     Promise.resolve().then(function() {
       var tl = root.__timelines && root.__timelines.main;
       if (!tl) return;
@@ -227,7 +237,7 @@
           });
           (h.cards || []).forEach(function(c, i) {
             var u2 = f - c[0];
-            put(r.cd[i], "cd" + hi + i, u2 >= 0 && f < c[1] ? { opacity: 1, transform: "translate(" + (hi ? 690 : 640) + " " + n1(400 - 210 * Math.pow(Math.max(0, 1 - u2 / 6), 2)) + ") rotate(" + n1(5 * Math.sin(f * 0.35 + i)) + ")" } : { opacity: 0 }, t);
+            put(r.cd[i], "cd" + hi + i, u2 >= 0 && f < c[1] ? { opacity: 1, transform: "translate(" + (hi ? 690 : 742) + " " + n1(400 - 210 * Math.pow(Math.max(0, 1 - u2 / 6), 2)) + ") rotate(" + n1(5 * Math.sin(f * 0.35 + i)) + ")" } : { opacity: 0 }, t);
           });
           var mz = f >= h.mark[0] ? 1 + 0.4 * Math.max(0, 1 - (f - h.mark[0]) / 8) : 1;
           put(r.mk, "mk" + hi, { opacity: f >= h.mark[0] ? 1 : 0, transform: "translate(" + n1(480 * (1 - mz)) + " " + n1(260 * (1 - mz)) + ") scale(" + n1(mz * 100) / 100 + ")" }, t);
@@ -243,8 +253,8 @@
           } else {
             put(r.door, "door", { width: n1(126 - 108 * Math.min(1, Math.max(0, (f - s.kick) / 3))) }, t);
             var sn = Math.min(1, Math.max(0, (f - s.chute) / 7));
-            put(r.shelf, "shelf", { transform: "rotate(" + n1(38 * sn) + " 150 448)" }, t);
-            put(r.books, "books", { transform: "translate(" + n1(120 * sn) + " " + n1(330 * sn * sn) + ") rotate(" + n1(30 * sn) + " 280 400)", opacity: sn >= 1 ? 0 : 1 }, t);
+            put(r.shelf, "shelf", { transform: "rotate(" + n1(38 * sn) + " 150 380)" }, t);
+            put(r.books, "books", { transform: "translate(" + n1(120 * sn) + " " + n1(330 * sn * sn) + ") rotate(" + n1(30 * sn) + " 280 332)", opacity: sn >= 1 ? 0 : 1 }, t);
             put(r.hatch, "hatch", { transform: "rotate(" + n1(100 * Math.min(1, Math.max(0, (f - s.chute) / 4))) + " 556 205)" }, t);
             put(r.lampG, "lampG", { opacity: n1((0.24 + 0.06 * Math.sin(f / 6)) * (1 - key(s.dusk, f)) * 100) / 100 }, t);
             var pv = s.pencil, on = f >= pv[0] && f < pv[1], h2 = 150 * op, b = on ? 14 + 34 * Math.min(1, (f - pv[0]) / (pv[1] - pv[0])) : 0;
@@ -255,6 +265,8 @@
             });
           }
         });
+        var cz = Math.min(1, Math.max(0, (f - s.curtain) / 11));
+        put(cur, "cur", { transform: "translate(0 " + n1(-(mid + 800) * cz * cz) + ")", opacity: cz >= 1 ? 0 : 1 }, t);
         put(ph, "ph", { opacity: f >= s.phone[0] && f < s.phone[1] ? 1 : 0, transform: "translate(" + n1(hA.x + 960 + (f < s.phone[0] + 40 ? 5 * Math.sin(f * 2.4) : 0)) + " " + (hA.y + 960) + ")" }, t);
         var u = Math.min(1, Math.max(0, (f - s.pair[0]) / 9)), v = Math.min(1, Math.max(0, (f - s.pair[1]) / 8)), X1 = hA.x + 300 + 300 * u, Y1 = hA.y + 560 - 70 * u, X2 = hA.x + 300 + 400 * v, Y2 = hA.y + 640 - 100 * v;
         put(pr, "pr", { opacity: f >= s.pair[0] && f < s.pair[2] ? 1 : 0 }, t);
