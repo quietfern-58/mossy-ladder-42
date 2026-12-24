@@ -139,6 +139,7 @@ export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, 
         return Math.abs(x - cx) < 190 * f.S + p.w / 2 && y > cy - 420 * f.S && y - p.h < cy + 20;
       }
       if (typeof s.on !== "string") return false;
+      if (s.on === "air") return true;
       const b = ids.get(s.on), t0 = Math.max(0, s.until ?? 0), [x0, y0] = p.at(t0), [bx, by0] = b ? b.at(t) : [0, 0], [b0x, b0y] = b ? b.at(t0) : [0, 0];
       return (!b || b.seen(t)) && Math.hypot(x - x0 - (bx - b0x), y - y0 - (by0 - b0y)) < 14;
     };
@@ -152,11 +153,13 @@ export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, 
         return y >= top - 14 && y <= (little ? qy + 6 : top + 30);
       });
     };
+    const reach = (f, H, x, y) => Math.min(...H.map(([hx, hy]) => Math.max(Math.abs(hx - x) - p.w / 2, 0) + Math.max(y - p.h * 1.35 - hy, hy - y, 0))) / Math.max(1, f.S);
     let still = 0, since = 0, open = null, home = null;
     const slip = /* @__PURE__ */ new Map();
     let walkOpen = null;
     for (let fr = 0; fr < end * FPS; fr += 2) {
       const t = fr / FPS, dt = 2 / FPS, [x, y] = p.at(t), [nx, ny] = p.at(t + dt), slow = Math.hypot(nx - x, ny - y) / dt < 60;
+      if (!home && p.seen(t)) home = { x, y, free: !figs.some((f) => f.seen(t) && reach(f, f.hands(t), x, y) <= HELD.nearStart) };
       if (!p.seen(t) || !inView(fr, x, y - p.h / 2) || told(t, x, y) || rests(t, x, y, slow ? 600 : 200)) {
         still = 0;
         open = null;
@@ -169,13 +172,10 @@ export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, 
         if (!f.seen(t)) continue;
         const [cx, cy] = f.at(t);
         if (Math.abs(cx - x) > 700 * f.S) continue;
-        const H = f.hands(t), g = f.gaitAt(t), d = ([hx, hy]) => Math.max(Math.abs(hx - x) - p.w / 2, 0) + Math.max(y - p.h * 1.35 - hy, hy - y, 0);
-        for (const h of H) {
-          const v = d(h) / Math.max(1, f.S);
-          if (v < near) {
-            near = v;
-            who = f.id;
-          }
+        const H = f.hands(t), g = f.gaitAt(t), v = reach(f, H, x, y);
+        if (v < near) {
+          near = v;
+          who = f.id;
         }
         if (p.w >= 55 * f.S && Math.abs(H.head[0] - x) < 45 * f.S && y > H.head[1] - 60 * f.S && y < H.head[1] + 60 * f.S) {
           near = 0;
@@ -188,7 +188,6 @@ export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, 
           if (go && along > 0.25 * go && along < 2.2 * go) walker = { f, H };
         }
       }
-      if (!home) home = { x, y, free: near > HELD.nearStart };
       if (home.free && Math.hypot(x - home.x, y - home.y) < 14) {
         still = 0;
         open = null;
