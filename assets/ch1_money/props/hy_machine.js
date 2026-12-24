@@ -66,6 +66,7 @@
     teeth(T(tu), LIP - 4, 1);
     var tl2 = el("g", {}, G);
     teeth(T(tl2), LIP + 4, -1);
+    G.insertBefore(tl2, U2);
     L.R(-W, LIP, 2 * W, -LIP, "#C22F6E", st);
     L.R(-W, LIP, 2 * W, 12, "#FF7DB9");
     var cover = u.R(-W + 4, LIP - 44, 2 * W - 8, 44, "#E84A96");
