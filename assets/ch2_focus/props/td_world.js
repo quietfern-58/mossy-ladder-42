@@ -41,8 +41,8 @@
   }
   function beanbag(g) {
     var arm = el("g", {}, g);
-    el("path", { d: "M-104 -176Q-150 -190 -170 -236", stroke: INK, "stroke-width": 62, fill: "none", "stroke-linecap": "round" }, arm);
-    el("path", { d: "M-104 -176Q-150 -190 -170 -236", stroke: "#9A86D6", "stroke-width": 46, fill: "none", "stroke-linecap": "round" }, arm);
+    el("path", { d: "M116 -176Q160 -190 180 -236", stroke: INK, "stroke-width": 62, fill: "none", "stroke-linecap": "round" }, arm);
+    el("path", { d: "M116 -176Q160 -190 180 -236", stroke: "#9A86D6", "stroke-width": 46, fill: "none", "stroke-linecap": "round" }, arm);
     el("path", { d: "M-190 -60Q-206 4 -120 6H120Q214 6 196 -70Q184 -170 118 -250Q70 -330 4 -330Q-70 -326 -114 -246Q-176 -160 -190 -60Z", fill: "#8B77CC", stroke: INK, "stroke-width": 12, "stroke-linejoin": "round" }, g);
     el("path", { d: "M120 -244Q184 -166 194 -70Q208 0 120 4Q160 -90 96 -262Z", fill: "#6E5BAE" }, g);
     el("path", { d: "M-22 -326Q0 -356 26 -326", stroke: INK, "stroke-width": 14, fill: "none", "stroke-linecap": "round" }, g);
@@ -120,7 +120,7 @@
       });
       if (f >= s.farOn) {
         put(far, { opacity: 1, transform: "translate(" + n1(key(s.far, f, 1)) + " " + n1(key(s.far, f, 2) + 9 * Math.sin(f * 0.1) * key(s.far, f, 3)) + ") scale(" + n2(key(s.far, f, 3)) + ") rotate(" + n1(-14 + 5 * Math.sin(f * 0.08)) + ")" }, t);
-        put(farArm, { transform: "rotate(" + n1(f < s.wave ? 16 * Math.sin(f * 0.28) : 0) + " -104 -176)" }, t);
+        put(farArm, { transform: "rotate(" + n1(f < s.wave ? 16 * Math.sin(f * 0.28) : 0) + " 116 -176)" }, t);
       } else put(far, { opacity: 0 }, t);
     });
     return { top: 0, outline: [[0, 0], [1080, 0], [1080, 1920], [0, 1920]] };
@@ -180,7 +180,7 @@
       put(ch, { transform: "translate(" + n1(key(s.chair, f, 1)) + " " + n1(key(s.chair, f, 2)) + ") rotate(" + n1(key(s.chair, f, 3)) + ")" }, t);
       if (f < s.bag.off) {
         put(bg, { opacity: 1, transform: "translate(" + n1(key(s.bag.k, f, 1)) + " " + n1(key(s.bag.k, f, 2)) + ") rotate(" + n1(key(s.bag.k, f, 3) + 1.4 * Math.sin(f * 0.12)) + ") scale(1 " + n2(1 + 0.014 * Math.sin(f * 0.17)) + ")" }, t);
-        put(arm, { transform: "rotate(" + n1(key(s.bag.k, f, 4)) + " -104 -176)" }, t);
+        put(arm, { transform: "rotate(" + n1(key(s.bag.k, f, 4)) + " 116 -176)" }, t);
       } else put(bg, { opacity: 0 }, t);
       s.stones.forEach(function(q, i2) {
         put(ST[i2], f < q.off ? { opacity: 1, transform: "translate(" + n1(key(q.k, f, 1)) + " " + n1(key(q.k, f, 2)) + ") rotate(" + n1(key(q.k, f, 3)) + ")" } : { opacity: 0 }, t);
@@ -205,7 +205,7 @@
           var u = f - q[0];
           if (u < 0 || u > 34) return put(c, { opacity: 0 }, t);
           var vx = (j * 37 % 19 - 9) * 1.1 * q[3], vy = (-13 - j * 7 % 13) * (0.6 + 0.4 * q[3]);
-          put(c, { opacity: 1, transform: "translate(" + n1(q[1] + vx * u) + " " + n1(q[2] + vy * u + 0.8 * u * u) + ") rotate(" + n1(vx * 3) + ") scale(" + n2(q[3] * (0.8 + j % 3 * 0.3)) + ")" }, t);
+          put(c, { opacity: 1, transform: "translate(" + n1(q[1] + vx * (u + 4)) + " " + n1(q[2] + vy * (u + 2) + 0.8 * u * u) + ") rotate(" + n1(vx * 3) + ") scale(" + n2(q[3] * (0.8 + j % 3 * 0.3)) + ")" }, t);
         });
       });
     });
