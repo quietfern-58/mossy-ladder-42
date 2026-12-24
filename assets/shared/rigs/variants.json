@@ -1,0 +1,240 @@
+{
+ "classic": {
+  "role": "extra",
+  "head": "round",
+  "body": "#F4F4F2",
+  "outline": "#0C0F15",
+  "accent": "#BFD6EA",
+  "line": 14,
+  "outline_w": 3.5,
+  "glow": 0,
+  "rim": 0,
+  "eyes": "none",
+  "accessories": [],
+  "opacity": 1,
+  "smoke": false
+ },
+ "neutral_hero": {
+  "extends": "classic",
+  "role": "hero",
+  "head": "hex",
+  "body": "#E9F0F7",
+  "outline": "#0A0F17",
+  "accent": "#79C7FF",
+  "glow": 0.45,
+  "eyes": "visor",
+  "accessories": [
+   "scarf"
+  ]
+ },
+ "neutral_rival": {
+  "extends": "classic",
+  "role": "rival",
+  "body": "#8E949D",
+  "accent": "#A3A9B2",
+  "glow": 0
+ },
+ "grunt": {
+  "extends": "classic",
+  "role": "extra",
+  "body": "#6C727C",
+  "accent": "#7C838D",
+  "line": 13
+ },
+ "crowd": {
+  "extends": "classic",
+  "role": "crowd",
+  "body": "#4A505A",
+  "accent": "#555C66",
+  "line": 12,
+  "scale": 0.82,
+  "opacity": 0.85
+ },
+ "villain_smoke": {
+  "extends": "classic",
+  "role": "villain",
+  "head": "drop",
+  "body": "#6A5C86",
+  "outline": "#17121F",
+  "accent": "#FF5C78",
+  "aura": "#7E64C8",
+  "glow": 0.35,
+  "eyes": "glowing",
+  "eye_color": "#FF6A84",
+  "opacity": 0.78,
+  "smoke": true
+ },
+ "ally_warm": {
+  "extends": "classic",
+  "role": "ally",
+  "body": "#F2DDB8",
+  "outline": "#1A140C",
+  "accent": "#FFC27A",
+  "glow": 0.45,
+  "rim": 2.5
+ },
+ "ch1_zero": {
+  "extends": "classic",
+  "role": "hero",
+  "head": "ring",
+  "ring": 9,
+  "body": "#F2EEE4",
+  "outline": "#0E1220",
+  "accent": "#F2B33D",
+  "glow": 0.35
+ },
+ "ch1_flex": {
+  "extends": "classic",
+  "role": "rival",
+  "body": "#B04BD8",
+  "outline": "#140A1C",
+  "accent": "#E3B54A",
+  "glow": 0.1,
+  "accessories": [
+   "chain",
+   "sunglasses"
+  ]
+ },
+ "ch1_impulse": {
+  "extends": "classic",
+  "role": "villain",
+  "body": "#FF4FA3",
+  "outline": "#2A0A1C",
+  "accent": "#FF8AC8",
+  "aura": "#FF4FA3",
+  "scale": 0.66,
+  "line": 15,
+  "glow": 0.5,
+  "eyes": "glowing",
+  "eye_color": "#FFF1A8",
+  "opacity": 0.88,
+  "smoke": true,
+  "flicker": true,
+  "accessories": [
+   "horns",
+   "tail",
+   {
+    "name": "button",
+    "color": "#FF2E6E"
+   }
+  ]
+ },
+ "ch1_debt": {
+  "extends": "classic",
+  "role": "villain",
+  "head": "square",
+  "body": "#C8323C",
+  "outline": "#2A070B",
+  "accent": "#FF6A4D",
+  "aura": "#8A1520",
+  "scale": 2.3,
+  "glow": 0.3,
+  "eyes": "glowing",
+  "eye_color": "#FFB36B",
+  "opacity": 0.8,
+  "smoke": true,
+  "accessories": [
+   "shackles"
+  ]
+ },
+ "ch1_patience": {
+  "extends": "classic",
+  "role": "ally",
+  "head": "hourglass",
+  "body": "#D8D0C0",
+  "outline": "#14110C",
+  "accent": "#D9B98A",
+  "glow": 0.3
+ },
+ "ch2_ari": {
+  "extends": "classic",
+  "role": "hero",
+  "body": "#F2F5F7",
+  "outline": "#0B1020",
+  "accent": "#2EE6D6",
+  "glow": 0.45,
+  "eyes": "dots",
+  "accessories": [
+   "hood",
+   "headphones:on",
+   "pencil"
+  ]
+ },
+ "ch2_juno": {
+  "extends": "classic",
+  "role": "ally",
+  "body": "#E9ECE2",
+  "outline": "#0B1020",
+  "accent": "#D4F25A",
+  "glow": 0.15,
+  "accessories": [
+   {
+    "name": "ponytail",
+    "color": "#E9ECE2"
+   },
+   "glasses"
+  ]
+ },
+ "ch2_phone": {
+  "extends": "classic",
+  "role": "villain",
+  "torso_shape": "phone",
+  "body": "#5B6396",
+  "outline": "#090C16",
+  "accent": "#7B6CFF",
+  "line": 12,
+  "scale": 1.15,
+  "glow": 0.75,
+  "accessories": [
+   "leash"
+  ]
+ },
+ "ch2_scroll": {
+  "extends": "classic",
+  "role": "villain",
+  "head": "drop",
+  "body": "#5E57A8",
+  "outline": "#0E0C1E",
+  "accent": "#7B6CFF",
+  "aura": "#5B4FE0",
+  "arms": 1.6,
+  "scale": 1.08,
+  "glow": 0.4,
+  "eyes": "glowing",
+  "eye_color": "#FF3B5C",
+  "opacity": 0.8,
+  "smoke": true,
+  "accessories": [
+   {
+    "name": "card",
+    "color": "#B9B2FF"
+   }
+  ]
+ },
+ "ch2_sleep": {
+  "extends": "classic",
+  "role": "ally",
+  "head": "moon",
+  "body": "#C9D3E6",
+  "outline": "#0B1020",
+  "accent": "#E8EEFA",
+  "glow": 0.35,
+  "accessories": [
+   {
+    "name": "cape",
+    "color": "#56627E"
+   }
+  ]
+ },
+ "leech": {
+  "extends": "classic",
+  "role": "villain",
+  "creature": "leech",
+  "body": "#9A3F5C",
+  "outline": "#14070E",
+  "accent": "#FF5C7A",
+  "glow": 0.35,
+  "icon": null,
+  "scale": 0.8
+ }
+}

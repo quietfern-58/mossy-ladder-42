@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -180 180 180" width="180" height="180">
+  <circle cx="0" cy="-90" r="80" fill="#121A2E" stroke="#C9D3E6" stroke-width="6"/>
+  <g stroke="#C9D3E6" stroke-width="4" stroke-linecap="round">
+    <path d="M0 -160 L0 -148"/><path d="M0 -32 L0 -20"/><path d="M-70 -90 L-58 -90"/><path d="M58 -90 L70 -90"/>
+  </g>
+  <path class="hand-min" d="M0 -90 L0 -140" stroke="#F2F5F7" stroke-width="6" stroke-linecap="round"/>
+  <path class="hand-hr" d="M0 -90 L0 -126" stroke="#2EE6D6" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="0" cy="-90" r="6" fill="#F2F5F7"/>
+</svg>

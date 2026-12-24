@@ -1,0 +1,130 @@
+{
+ "ch1_flex": {
+  "extends": "classic",
+  "role": "rival",
+  "head": "gem",
+  "body": "#B04BD8",
+  "outline": "#140A1C",
+  "accent": "#E3B54A",
+  "glow": 0.1,
+  "accessories": [
+   "chain",
+   "sunglasses"
+  ],
+  "head_hi": "#D27BF0",
+  "head_lo": "#7C2F9C"
+ },
+ "ch1_flex_plain": {
+  "extends": "ch1_flex",
+  "accessories": []
+ },
+ "ch1_interest": {
+  "extends": "classic",
+  "role": "villain",
+  "head": "drop",
+  "body": "#C8323C",
+  "outline": "#2A070B",
+  "accent": "#FF6B6B",
+  "aura": "#8A1520",
+  "scale": 0.45,
+  "glow": 0.5,
+  "eyes": "glowing",
+  "eye_color": "#FFB36B",
+  "opacity": 0.9,
+  "smoke": false
+ },
+ "ch1_creep": {
+  "extends": "villain_smoke",
+  "role": "villain",
+  "head": "moon",
+  "body": "#6E5F8C",
+  "accent": "#9C8FBF",
+  "aura": "#6E5F8C",
+  "scale": 1.6,
+  "opacity": 0.5,
+  "glow": 0.25
+ },
+ "ch1_subscription": {
+  "extends": "classic",
+  "role": "villain",
+  "head": "drop",
+  "body": "#4E8C8C",
+  "outline": "#0E1E1E",
+  "accent": "#7FC8C8",
+  "scale": 0.3,
+  "line": 13,
+  "glow": 0.35,
+  "eyes": "glowing",
+  "eye_color": "#E9FFFF",
+  "opacity": 0.92
+ },
+ "ch1_fomo": {
+  "extends": "villain_smoke",
+  "role": "villain",
+  "head": "round",
+  "body": "#D9E2F2",
+  "outline": "#2A3140",
+  "accent": "#D9E2F2",
+  "aura": "#AFC3E6",
+  "opacity": 0.42,
+  "glow": 0.6,
+  "eyes": "none"
+ },
+ "ch1_compound": {
+  "extends": "classic",
+  "role": "ally",
+  "head": "round",
+  "body": "#3FBF7F",
+  "outline": "#0B2A1A",
+  "accent": "#7CF2B0",
+  "glow": 0.5,
+  "rim": 2.5
+ },
+ "ch1_budget": {
+  "extends": "ally_warm",
+  "role": "ally",
+  "head": "square",
+  "body": "#9CC8F2",
+  "outline": "#0B1626",
+  "accent": "#CFE7FF",
+  "glow": 0.5,
+  "accessories": [
+   "card"
+  ]
+ },
+ "ch1_crowd": {
+  "extends": "crowd",
+  "role": "crowd",
+  "head": "square",
+  "body": "#4F566A",
+  "accent": "#5C6478"
+ },
+ "ch1_crowd_cheer": {
+  "extends": "crowd",
+  "role": "crowd",
+  "head": "square",
+  "body": "#6A5A2E",
+  "accent": "#E3B54A",
+  "glow": 0.2
+ },
+ "ch1_borrower": {
+  "extends": "ch1_crowd",
+  "role": "rival",
+  "head": "square",
+  "body": "#6A5F72",
+  "accent": "#C8323C",
+  "accessories": [
+   "shackles"
+  ]
+ },
+ "ch1_shortcut": {
+  "extends": "ch1_crowd",
+  "role": "rival",
+  "head": "antenna",
+  "body": "#3E8FB0",
+  "accent": "#7FD3F0",
+  "accessories": [
+   "cap"
+  ]
+ }
+}

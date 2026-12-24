@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>P3 Short</title>
+    <style>
+      @font-face {
+        font-family: "P3Label";
+        src: url("fonts/Inter-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090d; }
+      .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      .abs { position: absolute; left: 0; top: 0; }
+      #cam-shake, #cam-drift, #cam-push, #cam-zoom { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #cam-pan { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #world { position: absolute; left: 0; top: 0; overflow: visible; }
+      #labels { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .p3-label { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .p3-label-inner { position: absolute; left: -300px; width: 600px; height: 60px; display: flex; align-items: flex-end; justify-content: center; }
+      .p3-label-text {
+        font-family: "P3Label", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.07em;
+        color: #ffffff; text-transform: uppercase; white-space: nowrap; line-height: 1;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.6);
+        position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+      }
+      .p3-bubble { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .p3-bubble-box {
+        position: absolute; left: -20px; bottom: 0; min-width: 80px; max-width: 520px; padding: 16px 22px;
+        background: rgba(12, 15, 22, 0.92); border: 2px solid rgba(235, 240, 250, 0.75); border-radius: 22px;
+        font-family: "P3Label", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.04em;
+        color: #fff; text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; gap: 12px;
+      }
+      .overlay { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-fps="30" data-duration="__DURATION__">
+      <div id="stage" class="layer">
+        <div id="bg" class="layer"></div>
+        <div id="fit" class="overlay">
+        <div id="cam-shake">
+          <div id="cam-drift">
+            <div id="far" class="abs"></div>
+            <div id="mid" class="abs"></div>
+            <div id="cam-push">
+              <div id="cam-zoom">
+                <div id="cam-pan">
+                  <svg id="world" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
+                    <g id="props-back"></g>
+                    <g id="chars"></g>
+                    <g id="props-front"></g>
+                    <g id="fx-layer"></g>
+                  </svg>
+                  <div id="labels"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="lights" class="layer"></div>
+        </div>
+        <div id="tint" class="overlay"></div>
+        <div id="flashes"></div>
+        <div id="cutblack" class="overlay" style="background:#000;opacity:0"></div>
+        <div id="black" class="overlay" style="background:#000;opacity:0"></div>
+      </div>
+      __AUDIO__
+    </div>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="p3data.js"></script>
+    <script src="icons.js"></script>
+    <script src="rigs/rig.js"></script>
+    <script src="sets/sets.js"></script>
+    __EXTRA_SCRIPTS__
+    <script src="engine.js"></script>
+  </body>
+</html>

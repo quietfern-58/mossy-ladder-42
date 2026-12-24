@@ -1,0 +1,845 @@
+{
+ "spec": "p3-beatsheet/1",
+ "id": "example",
+ "channel": "neutral",
+ "title": "example",
+ "format": "duel",
+ "look": "lean2d",
+ "track": {
+  "file": null,
+  "bpm": 90,
+  "offset_frames": 0,
+  "bars": 14,
+  "sections": {
+   "drop": 4,
+   "break": 13,
+   "outro": 14
+  }
+ },
+ "set": {
+  "preset": "path_dusk",
+  "world": [
+   3240,
+   1920
+  ],
+  "palette": "slate",
+  "accent": "#F2B544",
+  "fog": 0.35,
+  "god_rays": {
+   "x": 2900,
+   "y": -200,
+   "angle": 8,
+   "intensity": 0
+  },
+  "light_cones": [
+   {
+    "x": 700,
+    "y": 0,
+    "angle": 10,
+    "width": 240,
+    "intensity": 0.25
+   },
+   {
+    "x": 1900,
+    "y": 0,
+    "angle": -8,
+    "width": 260,
+    "intensity": 0.25
+   }
+  ],
+  "parallax": 0.6,
+  "camera": {
+   "x": 540,
+   "y": 1060,
+   "zoom": 1,
+   "drift": true
+  }
+ },
+ "cast": [
+  {
+   "id": "hero",
+   "variant": "neutral_hero",
+   "label": "STEADY",
+   "x": 220,
+   "y": 1000,
+   "scale": 1,
+   "facing": 1,
+   "pose": "idle"
+  },
+  {
+   "id": "rival",
+   "variant": "neutral_rival",
+   "label": "RUSH",
+   "x": 220,
+   "y": 1460,
+   "scale": 1,
+   "facing": 1,
+   "pose": "run"
+  }
+ ],
+ "props": [
+  {
+   "id": "laneTop",
+   "type": "path",
+   "x": 1620,
+   "y": 1000,
+   "w": 3300
+  },
+  {
+   "id": "laneBottom",
+   "type": "path",
+   "x": 1620,
+   "y": 1460,
+   "w": 3300
+  },
+  {
+   "id": "wall1",
+   "type": "wall",
+   "x": 1300,
+   "y": 1460,
+   "w": 60,
+   "h": 260,
+   "hidden": true
+  },
+  {
+   "id": "boulder1",
+   "type": "boulder",
+   "x": 1200,
+   "y": 1000,
+   "w": 170
+  },
+  {
+   "id": "wall2",
+   "type": "wall",
+   "x": 2080,
+   "y": 1460,
+   "w": 60,
+   "h": 300,
+   "hidden": true
+  },
+  {
+   "id": "goal",
+   "type": "pillar",
+   "x": 2900,
+   "y": 1000,
+   "w": 200,
+   "h": 180,
+   "glow": true
+  }
+ ],
+ "bars": [
+  {
+   "bar": 1,
+   "note": "bar 1",
+   "do": [
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      700,
+      1460
+     ],
+     "at": 1.05,
+     "beats": 2.95,
+     "gait": "run"
+    },
+    {
+     "act": "fx",
+     "kind": "dust",
+     "where": "rival",
+     "at": 1.05
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      380,
+      1000
+     ],
+     "at": 1.5,
+     "beats": 3.5,
+     "gait": "walk"
+    }
+   ]
+  },
+  {
+   "bar": 2,
+   "note": "bar 2",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.3
+   },
+   "do": [
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      1150,
+      1460
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "run"
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      560,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 760
+     }
+    }
+   ]
+  },
+  {
+   "bar": 3,
+   "note": "bar 3",
+   "hit": {
+    "kind": "burst",
+    "strength": 0.35,
+    "where": "rival"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "rival",
+     "dir": -1,
+     "at": 1
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "point",
+     "at": 1,
+     "beats": 0.5
+    },
+    {
+     "act": "face",
+     "who": "rival",
+     "dir": 1,
+     "at": 3
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "run",
+     "at": 3,
+     "beats": 0.25
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      740,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "spawn",
+     "id": "wall1",
+     "at": 3.5,
+     "fx": "rise"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 900
+     }
+    }
+   ]
+  },
+  {
+   "bar": 4,
+   "note": "bar 4",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.6
+   },
+   "do": [
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      1235,
+      1460
+     ],
+     "at": 1,
+     "beats": 1,
+     "gait": "run"
+    },
+    {
+     "act": "hit",
+     "kind": "burst",
+     "where": "wall1",
+     "at": 2,
+     "strength": 0.5
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "fall",
+     "at": 2,
+     "beats": 0.25
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1010,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 1100
+     }
+    }
+   ]
+  },
+  {
+   "bar": 5,
+   "note": "bar 5",
+   "hit": {
+    "kind": "burst",
+    "strength": 0.5,
+    "where": "boulder1"
+   },
+   "do": [
+    {
+     "act": "pose",
+     "who": "hero",
+     "pose": "push",
+     "at": 1,
+     "beats": 0.25
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1150,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "push"
+    },
+    {
+     "act": "move",
+     "who": "boulder1",
+     "to": [
+      1290,
+      1000
+     ],
+     "at": 1,
+     "beats": 4
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "kneel",
+     "at": 1,
+     "beats": 0.5
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "idle",
+     "at": 3,
+     "beats": 0.5
+    }
+   ]
+  },
+  {
+   "bar": 6,
+   "note": "bar 6",
+   "do": [
+    {
+     "act": "remove",
+     "id": "boulder1",
+     "at": 1,
+     "fx": "shatter"
+    },
+    {
+     "act": "hit",
+     "kind": "shatter",
+     "where": "boulder1",
+     "at": 1,
+     "strength": 0.6
+    },
+    {
+     "act": "pose",
+     "who": "hero",
+     "pose": "walk",
+     "at": 1.25,
+     "beats": 0.25
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1330,
+      1000
+     ],
+     "at": 1.5,
+     "beats": 3.5,
+     "gait": "walk"
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "jump",
+     "at": 1,
+     "beats": 0.25
+    },
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      1600,
+      1460
+     ],
+     "at": 1,
+     "beats": 1.5
+    },
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      1840,
+      1460
+     ],
+     "at": 2.5,
+     "beats": 2.5,
+     "gait": "run"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 1450
+     }
+    }
+   ]
+  },
+  {
+   "bar": 7,
+   "note": "bar 7",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.6
+   },
+   "do": [
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "celebrate",
+     "at": 1,
+     "beats": 0.25
+    },
+    {
+     "act": "spawn",
+     "id": "wall2",
+     "at": 2.5,
+     "fx": "rise"
+    },
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      2015,
+      1460
+     ],
+     "at": 3.5,
+     "beats": 1.5,
+     "gait": "run"
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1510,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 1650
+     }
+    }
+   ]
+  },
+  {
+   "bar": 8,
+   "note": "bar 8",
+   "hit": {
+    "kind": "burst",
+    "strength": 0.65,
+    "where": "wall2"
+   },
+   "do": [
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "fall",
+     "at": 1,
+     "beats": 0.25
+    },
+    {
+     "act": "hit",
+     "kind": "shake",
+     "at": 1,
+     "strength": 0.4
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1690,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 1800
+     }
+    }
+   ]
+  },
+  {
+   "bar": 9,
+   "note": "bar 9",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.6
+   },
+   "do": [
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "push",
+     "at": 1,
+     "beats": 0.5
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "resist",
+     "at": 3,
+     "beats": 0.5
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      1870,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "where": "hero",
+     "at": 3,
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "bar": 10,
+   "note": "bar 10",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.65
+   },
+   "do": [
+    {
+     "act": "remove",
+     "id": "wall2",
+     "at": 1,
+     "fx": "shatter"
+    },
+    {
+     "act": "hit",
+     "kind": "shatter",
+     "where": "wall2",
+     "at": 1,
+     "strength": 0.65
+    },
+    {
+     "act": "move",
+     "who": "rival",
+     "to": [
+      2420,
+      1460
+     ],
+     "at": 1.5,
+     "beats": 2,
+     "gait": "run"
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "slump",
+     "at": 3.75,
+     "beats": 0.5
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      2050,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 2150
+     }
+    }
+   ]
+  },
+  {
+   "bar": 11,
+   "note": "bar 11",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.7
+   },
+   "do": [
+    {
+     "act": "bubble",
+     "who": "rival",
+     "text": "JUST A SEC...",
+     "at": 2,
+     "beats": 2
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      2240,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 2300
+     }
+    }
+   ]
+  },
+  {
+   "bar": 12,
+   "note": "bar 12",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.75
+   },
+   "do": [
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "kneel",
+     "at": 1,
+     "beats": 0.5
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      2460,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "light",
+     "preset": "dim",
+     "at": 3,
+     "beats": 2
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 2500
+     }
+    }
+   ]
+  },
+  {
+   "bar": 13,
+   "note": "bar 13",
+   "hit": {
+    "kind": "relight",
+    "strength": 1
+   },
+   "do": [
+    {
+     "act": "light",
+     "preset": "storm",
+     "who": "rival",
+     "at": 1,
+     "beats": 4
+    },
+    {
+     "act": "relabel",
+     "who": "rival",
+     "text": "BURNOUT",
+     "at": 1,
+     "color": "#E0524A"
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "fall",
+     "at": 1.25,
+     "beats": 0.5
+    },
+    {
+     "act": "pose",
+     "who": "rival",
+     "pose": "lie",
+     "at": 2,
+     "beats": 0.5
+    },
+    {
+     "act": "fx",
+     "kind": "rain",
+     "where": [
+      2600,
+      0
+     ],
+     "at": 1,
+     "beats": 4
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      2780,
+      1000
+     ],
+     "at": 1,
+     "beats": 4,
+     "gait": "walk"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 2700,
+      "y": 1000
+     }
+    }
+   ]
+  },
+  {
+   "bar": 14,
+   "note": "bar 14",
+   "hit": {
+    "kind": "flash",
+    "strength": 0.9,
+    "where": "hero"
+   },
+   "do": [
+    {
+     "act": "light",
+     "preset": "restore",
+     "at": 1,
+     "beats": 1
+    },
+    {
+     "act": "move",
+     "who": "hero",
+     "to": [
+      2900,
+      820
+     ],
+     "at": 1,
+     "beats": 1,
+     "gait": "climb"
+    },
+    {
+     "act": "pose",
+     "who": "hero",
+     "pose": "celebrate",
+     "at": 2,
+     "beats": 0.5
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 1,
+     "to": {
+      "x": 2700,
+      "y": 1000
+     }
+    }
+   ]
+  }
+ ],
+ "payoff": {
+  "winner": "hero",
+  "loser": "rival",
+  "start_at": 2,
+  "light": "god_rays",
+  "push_in": 1.08,
+  "fade_frames": 10,
+  "end": "black"
+ }
+}

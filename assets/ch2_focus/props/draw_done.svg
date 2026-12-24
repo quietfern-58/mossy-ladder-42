@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -230 220 230" width="220" height="230">
+  <path d="M-60 0 L-46 -40 M60 0 L46 -40" stroke="#4A5878" stroke-width="10" stroke-linecap="round"/>
+  <rect x="-104" y="-224" width="208" height="206" rx="8" fill="#4A5878"/><rect x="-96" y="-216" width="192" height="190" rx="3" fill="#14204A"/>
+  <path d="M-22 -168 L94 -204 L94 -118 Z" fill="#2EE6D6" opacity="0.85"/><circle cx="-22" cy="-168" r="26" fill="#2EE6D6" opacity="0.5"/><path d="M-40 -44 L-32 -150 L-12 -150 L-4 -44 Z" fill="#FFFFFF" stroke="#F2F5F7" stroke-width="5"/><path d="M-36 -98 L-9 -98 L-7 -72 L-38 -72 Z" fill="#FF3B5C" stroke="#F2F5F7" stroke-width="4"/><path d="M-36 -152 L-8 -152 L-22 -186 Z" fill="#FF3B5C" stroke="#F2F5F7" stroke-width="5"/><path d="M-90 -42 Q-68 -56 -46 -42 T-2 -42 T42 -42 T88 -42" fill="none" stroke="#7FD1FF" stroke-width="6"/>
+</svg>

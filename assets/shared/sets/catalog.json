@@ -1,0 +1,720 @@
+{
+ "version": "p3-sets/1",
+ "default_accent": "#F2B544",
+ "safe_area": {
+  "x": [
+   80,
+   1000
+  ],
+  "y": [
+   260,
+   1480
+  ]
+ },
+ "palettes": {
+  "slate": {
+   "desc": "Cold blue-grey dusk. The neutral default.",
+   "sky": [
+    "#1d2533",
+    "#131923",
+    "#0b0f16",
+    "#05070a"
+   ],
+   "horizon": "#3a4963",
+   "far": "#1d2533",
+   "mid": "#121822",
+   "fog": "#8297b8",
+   "light": "#e9f0fc",
+   "prop": "#283041",
+   "rim": "#a3b6d6"
+  },
+  "ink": {
+   "desc": "Deep navy night.",
+   "sky": [
+    "#1a1f3e",
+    "#101429",
+    "#090c19",
+    "#04050b"
+   ],
+   "horizon": "#313d78",
+   "far": "#19203d",
+   "mid": "#0f1328",
+   "fog": "#7686c8",
+   "light": "#e6ebff",
+   "prop": "#232a45",
+   "rim": "#9daae4"
+  },
+  "plum": {
+   "desc": "Violet dusk, regal or uneasy.",
+   "sky": [
+    "#271a30",
+    "#181120",
+    "#0f0a15",
+    "#060408"
+   ],
+   "horizon": "#4d3059",
+   "far": "#24192b",
+   "mid": "#160e1b",
+   "fog": "#a88dbb",
+   "light": "#f7ebff",
+   "prop": "#2f2437",
+   "rim": "#c8a9da"
+  },
+  "teal": {
+   "desc": "Cold sea-green, calm and clinical.",
+   "sky": [
+    "#13272a",
+    "#0c1a1c",
+    "#071113",
+    "#030607"
+   ],
+   "horizon": "#215056",
+   "far": "#13262a",
+   "mid": "#0b1618",
+   "fog": "#7cb3b0",
+   "light": "#e4fcf9",
+   "prop": "#1e2f32",
+   "rim": "#92d2cd"
+  },
+  "ember": {
+   "desc": "Warm brown-black, dawn or fire.",
+   "sky": [
+    "#2b1b15",
+    "#1b120d",
+    "#100a07",
+    "#060403"
+   ],
+   "horizon": "#61341f",
+   "far": "#28190f",
+   "mid": "#170f0a",
+   "fog": "#a5826b",
+   "light": "#fff1e2",
+   "prop": "#2c201a",
+   "rim": "#e3b48d"
+  }
+ },
+ "presets": {
+  "void": {
+   "desc": "Empty dark space with floating shards. Montage, concept duels.",
+   "world": [
+    1080,
+    1920
+   ],
+   "palette": "ink",
+   "horizon": 1150,
+   "far": "haze",
+   "mid": "shards",
+   "fog": 0.3,
+   "parallax": 0.5,
+   "god_rays": {
+    "x": 540,
+    "y": -240,
+    "angle": 0,
+    "intensity": 0.26
+   },
+   "light_cones": [],
+   "camera": {
+    "x": 540,
+    "y": 960
+   }
+  },
+  "stairs_night": {
+   "desc": "Tall night climb: moonlit peaks, standing monoliths. Pair with stairs props.",
+   "world": [
+    1080,
+    3600
+   ],
+   "palette": "ink",
+   "horizon": 1250,
+   "far": "moon_peaks",
+   "mid": "monoliths",
+   "fog": 0.3,
+   "parallax": 0.6,
+   "god_rays": {
+    "x": 820,
+    "y": -200,
+    "angle": -10,
+    "intensity": 0.28
+   },
+   "light_cones": [
+    {
+     "x": 300,
+     "y": 0,
+     "angle": 6,
+     "width": 260,
+     "intensity": 0.18
+    }
+   ],
+   "camera": {
+    "x": 540,
+    "y": 2640
+   }
+  },
+  "lanes_split": {
+   "desc": "Two stacked lanes in a night city. Side-scrolling duels.",
+   "world": [
+    2160,
+    1920
+   ],
+   "palette": "slate",
+   "horizon": 1120,
+   "far": "city_far",
+   "mid": "city_near",
+   "fog": 0.35,
+   "parallax": 0.6,
+   "god_rays": {
+    "x": 1600,
+    "y": -200,
+    "angle": 6,
+    "intensity": 0
+   },
+   "light_cones": [
+    {
+     "x": 560,
+     "y": 0,
+     "angle": 8,
+     "width": 240,
+     "intensity": 0.22
+    },
+    {
+     "x": 1560,
+     "y": 0,
+     "angle": -8,
+     "width": 240,
+     "intensity": 0.22
+    }
+   ],
+   "camera": {
+    "x": 540,
+    "y": 960
+   }
+  },
+  "path_dusk": {
+   "desc": "Long dusk trail: layered ridges, rock spires and dead trees. The duel/race default.",
+   "world": [
+    3240,
+    1920
+   ],
+   "palette": "slate",
+   "horizon": 1060,
+   "far": "ridges",
+   "mid": "spires",
+   "fog": 0.35,
+   "parallax": 0.6,
+   "god_rays": {
+    "x": 2900,
+    "y": -200,
+    "angle": 8,
+    "intensity": 0
+   },
+   "light_cones": [
+    {
+     "x": 700,
+     "y": 0,
+     "angle": 10,
+     "width": 240,
+     "intensity": 0.25
+    }
+   ],
+   "camera": {
+    "x": 540,
+    "y": 1060
+   }
+  },
+  "room_2am": {
+   "desc": "Bedroom at 2 a.m.: back wall, moonlit window, shelves. Pair with desk, bed, phone.",
+   "world": [
+    1080,
+    1920
+   ],
+   "palette": "ink",
+   "horizon": 1300,
+   "far": "room_wall",
+   "mid": "room_shelves",
+   "fog": 0.15,
+   "parallax": 0.35,
+   "god_rays": {
+    "x": 840,
+    "y": 300,
+    "angle": -28,
+    "intensity": 0
+   },
+   "light_cones": [
+    {
+     "x": 420,
+     "y": 0,
+     "angle": 0,
+     "width": 300,
+     "intensity": 0.4,
+     "color": "#ffd9a0",
+     "length": 1300
+    }
+   ],
+   "camera": {
+    "x": 540,
+    "y": 960
+   }
+  },
+  "mountain_dawn": {
+   "desc": "Big range at sunrise, pines below. Climbs and payoffs.",
+   "world": [
+    1080,
+    2880
+   ],
+   "palette": "ember",
+   "horizon": 1200,
+   "far": "dawn_range",
+   "mid": "pines",
+   "fog": 0.3,
+   "parallax": 0.6,
+   "god_rays": {
+    "x": 760,
+    "y": -200,
+    "angle": -12,
+    "intensity": 0.45
+   },
+   "light_cones": [],
+   "camera": {
+    "x": 540,
+    "y": 1920
+   }
+  },
+  "hall_pillars": {
+   "desc": "A colonnaded hall: rows of columns, high windows. Trials, judgement, ceremony.",
+   "world": [
+    2160,
+    1920
+   ],
+   "palette": "plum",
+   "horizon": 1180,
+   "far": "colonnade_far",
+   "mid": "colonnade_near",
+   "fog": 0.3,
+   "parallax": 0.55,
+   "god_rays": {
+    "x": 1080,
+    "y": -200,
+    "angle": 0,
+    "intensity": 0.4
+   },
+   "light_cones": [],
+   "camera": {
+    "x": 540,
+    "y": 960
+   }
+  }
+ },
+ "common_fields": {
+  "id": {
+   "type": "string",
+   "desc": "unique id"
+  },
+  "type": {
+   "type": "string",
+   "desc": "prop type or <channel>/<name>"
+  },
+  "x": {
+   "type": "number",
+   "desc": "bottom-centre anchor, world px"
+  },
+  "y": {
+   "type": "number",
+   "desc": "bottom-centre anchor (base) world px; for path it is the walking line"
+  },
+  "w": {
+   "type": "number",
+   "desc": "width px (type default otherwise)"
+  },
+  "h": {
+   "type": "number",
+   "desc": "height px (type default otherwise)"
+  },
+  "scale": {
+   "type": "number",
+   "default": 1
+  },
+  "color": {
+   "type": "color",
+   "desc": "base colour override (faces are derived from it)"
+  },
+  "label": {
+   "type": "string",
+   "desc": "small white caps text above the prop (on the board for sign)"
+  },
+  "hidden": {
+   "type": "bool",
+   "default": false
+  },
+  "z": {
+   "type": "string",
+   "desc": "back | front (engine layer)"
+  }
+ },
+ "props": {
+  "stairs": {
+   "desc": "Staircase rising in dir. top = -h; per-step stand points in pieces.steps.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 380
+    },
+    "h": {
+     "type": "number",
+     "default": 900
+    },
+    "steps": {
+     "type": "int",
+     "default": 7,
+     "min": 2,
+     "max": 24
+    },
+    "dir": {
+     "type": "int",
+     "default": 1,
+     "enum": [
+      1,
+      -1
+     ],
+     "desc": "1 rises to the right"
+    },
+    "style": {
+     "type": "string",
+     "default": "solid",
+     "enum": [
+      "solid",
+      "floating"
+     ]
+    }
+   }
+  },
+  "door": {
+   "desc": "Framed door with light leaking under it; open shows the lit inside.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 130
+    },
+    "h": {
+     "type": "number",
+     "default": 230
+    },
+    "open": {
+     "type": "bool",
+     "default": false
+    },
+    "light": {
+     "type": "color",
+     "desc": "inside light, default accent"
+    }
+   }
+  },
+  "wall": {
+   "desc": "Stone wall/column with a coping cap. Good for shatter.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 60
+    },
+    "h": {
+     "type": "number",
+     "default": 260
+    }
+   }
+  },
+  "block": {
+   "desc": "Solid block/crate with a lit top face. Stackable.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 140
+    },
+    "h": {
+     "type": "number",
+     "default": 140
+    }
+   }
+  },
+  "boulder": {
+   "desc": "Irregular rock (shape seeded by id).",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 170
+    },
+    "h": {
+     "type": "number",
+     "desc": "default 0.8 * w"
+    }
+   }
+  },
+  "path": {
+   "desc": "Ground strip/ledge. y = walking line (top = 0); thickness h fades down into fog.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 1080
+    },
+    "h": {
+     "type": "number",
+     "default": 90
+    }
+   }
+  },
+  "mountain": {
+   "desc": "Peak with lit and shadow faces, flat summit at top = -h.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 900
+    },
+    "h": {
+     "type": "number",
+     "default": 700
+    }
+   }
+  },
+  "pillar": {
+   "desc": "Round column/pedestal. glow = lit accent top (goal).",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 200
+    },
+    "h": {
+     "type": "number",
+     "default": 180
+    },
+    "glow": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "platform": {
+   "desc": "Floating slab. glow = accent rim and halo.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 300
+    },
+    "h": {
+     "type": "number",
+     "default": 40
+    },
+    "glow": {
+     "type": "bool",
+     "default": false
+    },
+    "float": {
+     "type": "bool",
+     "default": true,
+     "desc": "false = contact shadow under it"
+    }
+   }
+  },
+  "sign": {
+   "desc": "Post with a board; text (or label) is written on the board.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 200
+    },
+    "h": {
+     "type": "number",
+     "default": 190
+    },
+    "text": {
+     "type": "string"
+    }
+   }
+  },
+  "orb": {
+   "desc": "Glowing sphere (accent or color).",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 80
+    }
+   }
+  },
+  "chain": {
+   "desc": "Iron chain. orient v hangs from top=-h to 0; h lies along w.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 34,
+     "desc": "link width (v) or total length (h)"
+    },
+    "h": {
+     "type": "number",
+     "default": 320
+    },
+    "orient": {
+     "type": "string",
+     "default": "v",
+     "enum": [
+      "v",
+      "h"
+     ]
+    },
+    "sag": {
+     "type": "number",
+     "default": 30
+    }
+   }
+  },
+  "desk": {
+   "desc": "Desk with drawer unit and optional lamp.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 260
+    },
+    "h": {
+     "type": "number",
+     "default": 110
+    },
+    "lamp": {
+     "type": "bool",
+     "default": true
+    },
+    "dir": {
+     "type": "int",
+     "default": 1
+    }
+   }
+  },
+  "phone": {
+   "desc": "Generic slab phone (no brand) with a cold screen glow.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 56
+    },
+    "h": {
+     "type": "number",
+     "default": 100
+    },
+    "screen": {
+     "type": "string",
+     "default": "on",
+     "enum": [
+      "on",
+      "off"
+     ]
+    }
+   }
+  },
+  "coin_stack": {
+   "desc": "Stacks of muted brass coins.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 150
+    },
+    "stacks": {
+     "type": "int",
+     "default": 3
+    },
+    "coins": {
+     "type": "int[]|int",
+     "default": [
+      5,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  "bed": {
+   "desc": "Bed with headboard, pillow and blanket. top = mattress top.",
+   "fields": {
+    "w": {
+     "type": "number",
+     "default": 320
+    },
+    "h": {
+     "type": "number",
+     "default": 120
+    },
+    "dir": {
+     "type": "int",
+     "default": 1,
+     "desc": "1 = headboard on the left"
+    }
+   }
+  }
+ },
+ "fx": {
+  "burst": {
+   "desc": "Impact star + radial lines + ring",
+   "default_sec": 0.33,
+   "hit": true,
+   "opts": [
+    "strength",
+    "color"
+   ]
+  },
+  "dust": {
+   "desc": "Ground puff at the feet",
+   "default_sec": 0.6,
+   "opts": [
+    "dir",
+    "strength"
+   ]
+  },
+  "sparkle": {
+   "desc": "Twinkling 4-point stars around a point",
+   "default_sec": 1,
+   "opts": [
+    "color",
+    "rx",
+    "ry"
+   ]
+  },
+  "smoke": {
+   "desc": "Dark puffs rising and spreading",
+   "default_sec": 1.2,
+   "opts": [
+    "color"
+   ]
+  },
+  "materialize": {
+   "desc": "Smoke swirl that hides a spawn; reveal the figure at ~40% of the duration",
+   "default_sec": 0.6,
+   "opts": [
+    "color",
+    "h"
+   ]
+  },
+  "speed_lines": {
+   "desc": "Streaks behind a runner; opts.to:[x,y] makes them travel with the runner",
+   "default_sec": 0.6,
+   "opts": [
+    "dir",
+    "to",
+    "h"
+   ]
+  },
+  "rain": {
+   "desc": "Finite looping rain sheet. Screen-space if the layer is an HTML element (pass handles.screenFx)",
+   "default_sec": 2.67,
+   "opts": [
+    "w",
+    "h",
+    "density",
+    "wind"
+   ]
+  }
+ },
+ "lights": {
+  "storm": "Lightning flash (opts.x/y world px = aimed strike) + cold blue-white relight, darker sky, rays and cones down",
+  "dawn": "Warm wash from above, rays up, darkness lifted",
+  "dim": "Scene darkens, rays/cones fade (opts.level 0-1, default 0.35)",
+  "restore": "Back to the set defaults (rays, cones, grades, spots off)",
+  "god_rays_on": "Rays up to opts.intensity (default 0.85); opts.x/y moves the source while it is dark",
+  "god_rays_off": "Rays fade out (extra, not in the beat-sheet spec)",
+  "spot_on": "Spotlight on opts.x/opts.y (feet, world px), rest of the scene dims a little",
+  "spot_off": "All spots off"
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "stick-scene-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 2D stick-figure animation engine that renders scenes from JSON",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.46"
+  }
+}

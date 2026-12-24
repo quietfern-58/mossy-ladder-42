@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -300 480 300" width="480" height="300">
+  <ellipse cx="0" cy="-4" rx="230" ry="10" fill="#000000" opacity="0.45"/>
+  <rect x="-230" y="-286" width="460" height="236" rx="26" fill="#2A3452" stroke="#0B1020" stroke-width="5"/>
+  <rect x="-230" y="-286" width="460" height="18" rx="9" fill="#3E4B72"/>
+  <rect x="-206" y="-250" width="80" height="86" rx="8" fill="#C9D3E6" opacity="0.85"/>
+  <rect x="-114" y="-250" width="80" height="86" rx="8" fill="#C9D3E6" opacity="0.85"/>
+  <rect x="-22" y="-250" width="80" height="86" rx="8" fill="#C9D3E6" opacity="0.85"/>
+  <rect x="78" y="-250" width="56" height="170" rx="6" fill="#151C30" stroke="#C9D3E6" stroke-width="3"/>
+  <rect x="150" y="-250" width="62" height="86" rx="8" fill="#C9D3E6" opacity="0.85"/>
+  <rect x="-230" y="-132" width="460" height="10" fill="#2EE6D6" opacity="0.7"/>
+  <circle cx="-140" cy="-46" r="38" fill="#0B1020" stroke="#5A6688" stroke-width="6"/>
+  <circle cx="140" cy="-46" r="38" fill="#0B1020" stroke="#5A6688" stroke-width="6"/>
+  <circle cx="-140" cy="-46" r="12" fill="#5A6688"/>
+  <circle cx="140" cy="-46" r="12" fill="#5A6688"/>
+  <rect x="214" y="-120" width="14" height="22" rx="4" fill="#E8EEFA"/>
+</svg>
