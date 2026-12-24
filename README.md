@@ -8,7 +8,7 @@ A small 2D stick-figure animation engine. A scene is described in one JSON file 
 2. Open **Actions → Render scenes → Run workflow** and type the file names without `.json`, separated by spaces.
 3. Download the artifacts when they finish. Each holds the MP4, a small AV1 version of it (`_av1.mp4`) and a check report, and is deleted after one day.
 
-The workflow only runs when someone starts it. Each scene is its own job, with a 60-minute limit, and one failed scene does not stop the others.
+The workflow only runs when someone starts it. Each scene is its own job, with a 15-minute limit, and one failed scene does not stop the others. A render that hangs or fails is stopped and tried once more. Several runs may go at the same time: a new run uses only the places that earlier runs leave free, at most 14 jobs in all.
 
 | Input | Meaning |
 |---|---|

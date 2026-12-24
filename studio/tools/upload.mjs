@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Makes the small, still silent, AV1 version of a checked render and adds it to report.md and report.json.
-//   node upload.mjs <video.mp4> [--threads N] [--minutes N]      (minutes: limit for each try, normally 12)
-// The quality steps down (crf 26, 29, 32, 35, 38) until the file leaves room for the sound under the size limit.
+//   node upload.mjs <video.mp4> [--threads N] [--minutes N]      (minutes: limit for the whole step, normally 5)
+// The quality steps down (crf 26, 29, 32 ... at most 50) until the file leaves room for the sound under the size limit;
+// steps that would clearly still be too big are skipped. The result must still match the render (SSIM).
 // A problem here never spoils the render itself: it is reported as a warning and the job goes on.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,26 +10,26 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { FPS } from './lib/timing.mjs';
 
-const args = process.argv.slice(2), video = path.resolve(args[0] || ''), opt = (n) => { const i = args.indexOf(n); return i < 0 ? null : args[i + 1]; }, lp = opt('--threads'), minutes = Number(opt('--minutes') || 12);
+const args = process.argv.slice(2), video = path.resolve(args[0] || ''), opt = (n) => { const i = args.indexOf(n); return i < 0 ? null : args[i + 1]; }, lp = opt('--threads'), minutes = Number(opt('--minutes') || 5), until = Date.now() + minutes * 60e3;
 const dir = path.dirname(video), repFile = path.join(dir, 'report.json'), mdFile = path.join(dir, 'report.md');
 if (!args[0] || !fs.existsSync(video) || !fs.existsSync(repFile)) { console.error('usage: upload.mjs <video.mp4>   (after check.mjs)'); process.exit(2); }
 const rep = JSON.parse(fs.readFileSync(repFile, 'utf8')), out = video.replace(/\.mp4$/, '_av1.mp4');
 const TOTAL = 9.8e6, SOUND = 25800, MIN_SSIM = 0.99;            // bytes in all, bytes of sound per second (192 kb/s and its index)
 const limit = Math.floor(Math.min(8.8e6, TOTAL - rep.frames / FPS * SOUND));
-const run = (cmd, a) => spawnSync(cmd, a, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: minutes * 60e3, env: { ...process.env, SVT_LOG: '1' } });
+const run = (cmd, a) => spawnSync(cmd, a, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: Math.max(1000, until - Date.now()), killSignal: 'SIGKILL', env: { ...process.env, SVT_LOG: '1' } });
 const kb = (n) => (n / 1e6).toFixed(2) + ' MB';
 
 function make() {
   if (!/libsvtav1/.test(run('ffmpeg', ['-hide_banner', '-encoders']).stdout || '')) return { why: 'this ffmpeg has no SVT-AV1' };
-  let crf, size = 0;
-  for (crf of [26, 29, 32, 35, 38]) {
-    if (size > limit * 1.35 && crf < 38) { size = limit * 1.01; continue; }        // far too big: one step cannot be enough, so skip it
+  let crf = 26, size;
+  for (;;) {
     const r = run('ffmpeg', ['-v', 'error', '-y', '-i', video, '-map', '0:v:0', '-an', '-c:v', 'libsvtav1', '-preset', '6', '-crf', String(crf), '-g', '60', ...(lp ? ['-svtav1-params', `lp=${lp}`] : []),
       '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out]);
-    if (r.error?.code === 'ETIMEDOUT') return { why: `encoding took longer than ${minutes} minutes` };
+    if (r.error?.code === 'ETIMEDOUT') return { why: `it took longer than ${minutes} minutes` };
     if (r.status !== 0) return { why: 'encoding failed: ' + String(r.stderr || r.error || '').trim().split('\n').pop() };
     size = fs.statSync(out).size; console.log(`crf ${crf}: ${kb(size)} (limit ${kb(limit)})`);
-    if (size <= limit) break;
+    if (size <= limit || crf >= 50) break;
+    crf = Math.min(50, crf + 3 * Math.max(1, Math.floor(Math.log(size / limit) / 0.18)));   // three crf steps are worth about 16% of the size
   }
   if (size > limit) return { why: `still ${kb(size)} at crf ${crf}, the limit is ${kb(limit)}` };
   const p = JSON.parse(run('ffprobe', ['-v', 'error', '-count_packets', '-show_streams', '-of', 'json', out]).stdout || '{"streams":[]}').streams;

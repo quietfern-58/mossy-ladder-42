@@ -1,0 +1,2482 @@
+{
+ "spec": "p3-beatsheet/1",
+ "id": "ch2_ep03_every_hour",
+ "channel": "ch2_focus",
+ "title": "ch2_ep03_every_hour",
+ "format": "other",
+ "look": "lean2d",
+ "track": {
+  "file": null,
+  "bpm": 121,
+  "offset_frames": 0,
+  "bars": 20,
+  "sections": {
+   "drop": 5,
+   "break": 19,
+   "outro": 20
+  }
+ },
+ "set": {
+  "preset": "void",
+  "world": [
+   1080,
+   1920
+  ],
+  "palette": "ink",
+  "accent": "#2EE6D6",
+  "fog": 0,
+  "light_cones": [],
+  "god_rays": {
+   "x": 540,
+   "y": -200,
+   "angle": 0,
+   "intensity": 0
+  },
+  "camera": {
+   "x": 540,
+   "y": 960,
+   "zoom": 1,
+   "drift": true
+  }
+ },
+ "cast": [
+  {
+   "id": "phone",
+   "variant": "ch2_phone",
+   "style": {
+    "accessories": []
+   },
+   "label": "PHONE",
+   "x": 222,
+   "y": 1185,
+   "scale": 0.85,
+   "facing": 1,
+   "pose": "idle"
+  },
+  {
+   "id": "ari",
+   "variant": "ch2_ari",
+   "label": "ARI",
+   "style": {
+    "accessories": [
+     "hood",
+     "headphones:on",
+     {
+      "name": "sunglasses",
+      "state": "off",
+      "color": "#2EE6D6"
+     }
+    ]
+   },
+   "x": 870,
+   "y": 1185,
+   "scale": 0.9,
+   "facing": -1,
+   "pose": "sit"
+  }
+ ],
+ "props": [
+  {
+   "id": "sky",
+   "type": "ch2_focus/daysky",
+   "x": 540,
+   "y": 1400,
+   "frames": {
+    "dusk": [
+     655,
+     803
+    ],
+    "night": [
+     833,
+     937
+    ]
+   }
+  },
+  {
+   "id": "saw",
+   "type": "ch2_focus/seesaw",
+   "x": 540,
+   "y": 1400,
+   "py": 215,
+   "half": 452,
+   "as": 330,
+   "is": 428,
+   "eye": 175,
+   "tilt": [
+    [
+     15,
+     5,
+     -17,
+     "out"
+    ],
+    [
+     89,
+     7,
+     -20,
+     "out"
+    ],
+    [
+     149,
+     7,
+     -11,
+     "out"
+    ],
+    [
+     201,
+     7,
+     0,
+     "out"
+    ],
+    [
+     268,
+     4,
+     -24,
+     "out"
+    ],
+    [
+     454,
+     6,
+     -26,
+     "out"
+    ],
+    [
+     580,
+     6,
+     -27,
+     "out"
+    ],
+    [
+     692,
+     7,
+     -21,
+     "out"
+    ],
+    [
+     744,
+     7,
+     -16,
+     "out"
+    ],
+    [
+     781,
+     7,
+     -12,
+     "out"
+    ],
+    [
+     818,
+     7,
+     -8,
+     "out"
+    ],
+    [
+     863,
+     6,
+     -13,
+     "out"
+    ],
+    [
+     904,
+     7,
+     -8,
+     "out"
+    ],
+    [
+     930,
+     7,
+     0,
+     "out"
+    ],
+    [
+     1071,
+     5,
+     24,
+     "out"
+    ]
+   ],
+   "tremble": [
+    [
+     952,
+     1071,
+     0.55
+    ]
+   ],
+   "look": [
+    [
+     62,
+     83,
+     -1,
+     360
+    ],
+    [
+     122,
+     143,
+     1,
+     120
+    ],
+    [
+     240,
+     268,
+     -1,
+     380
+    ],
+    [
+     482,
+     536,
+     1,
+     120
+    ],
+    [
+     536,
+     555,
+     -1,
+     380
+    ],
+    [
+     595,
+     610,
+     1,
+     120
+    ],
+    [
+     610,
+     625,
+     -1,
+     200
+    ],
+    [
+     625,
+     640,
+     1,
+     120
+    ],
+    [
+     640,
+     655,
+     -1,
+     200
+    ],
+    [
+     663,
+     687,
+     1,
+     120
+    ],
+    [
+     714,
+     833,
+     1,
+     120
+    ],
+    [
+     833,
+     857,
+     -1,
+     380
+    ],
+    [
+     872,
+     927,
+     1,
+     120
+    ],
+    [
+     974,
+     1026,
+     -1,
+     380
+    ]
+   ],
+   "zzz": 1050,
+   "hours": [
+    {
+     "n": "7",
+     "side": -1,
+     "drop": [
+      -9,
+      15
+     ],
+     "from": -200,
+     "y0": -640,
+     "sit": 16,
+     "k": [
+      [
+       0,
+       -200
+      ]
+     ],
+     "lean": [],
+     "hop": 1
+    },
+    {
+     "n": "8",
+     "side": -1,
+     "drop": [
+      45,
+      60
+     ],
+     "sit": 89,
+     "k": [
+      [
+       64,
+       0
+      ],
+      [
+       82,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       60,
+       0
+      ],
+      [
+       64,
+       -1
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "side": 1,
+     "drop": [
+      104,
+      119
+     ],
+     "sit": 149,
+     "k": [
+      [
+       125,
+       0
+      ],
+      [
+       141,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       119,
+       0
+      ],
+      [
+       125,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "side": 1,
+     "drop": [
+      164,
+      179
+     ],
+     "sit": 201,
+     "k": [
+      [
+       181,
+       0
+      ],
+      [
+       193,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       179,
+       0
+      ],
+      [
+       181,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "side": -1,
+     "drop": [
+      223,
+      238
+     ],
+     "sit": 268,
+     "k": [
+      [
+       248,
+       -95
+      ],
+      [
+       263,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       241,
+       -1
+      ]
+     ],
+     "from": -95
+    },
+    {
+     "n": "12",
+     "side": -1,
+     "drop": [
+      227,
+      242
+     ],
+     "sit": 268,
+     "k": [
+      [
+       248,
+       0
+      ],
+      [
+       266,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       241,
+       -1
+      ]
+     ],
+     "from": 0
+    },
+    {
+     "n": "13",
+     "side": -1,
+     "drop": [
+      231,
+      245
+     ],
+     "sit": 271,
+     "k": [
+      [
+       248,
+       95
+      ],
+      [
+       268,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       241,
+       -1
+      ]
+     ],
+     "from": 95
+    },
+    {
+     "n": "14",
+     "side": -1,
+     "drop": [
+      342,
+      357
+     ],
+     "sit": 454,
+     "k": [
+      [
+       387,
+       0
+      ],
+      [
+       422,
+       105
+      ],
+      [
+       430,
+       60
+      ],
+      [
+       446,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       357,
+       0
+      ],
+      [
+       379,
+       -1
+      ],
+      [
+       425,
+       -1
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "side": -1,
+     "drop": [
+      461,
+      476
+     ],
+     "sit": 580,
+     "k": [
+      [
+       488,
+       0
+      ],
+      [
+       524,
+       112
+      ],
+      [
+       550,
+       112
+      ],
+      [
+       571,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       476,
+       0
+      ],
+      [
+       485,
+       1
+      ],
+      [
+       536,
+       1
+      ],
+      [
+       540,
+       -1
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "side": 1,
+     "drop": [
+      580,
+      595
+     ],
+     "sit": 692,
+     "k": [
+      [
+       598,
+       0
+      ],
+      [
+       605,
+       26
+      ],
+      [
+       613,
+       26
+      ],
+      [
+       620,
+       -26
+      ],
+      [
+       628,
+       -26
+      ],
+      [
+       635,
+       26
+      ],
+      [
+       643,
+       26
+      ],
+      [
+       650,
+       -26
+      ],
+      [
+       666,
+       -26
+      ],
+      [
+       684,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       597,
+       0
+      ],
+      [
+       601,
+       1
+      ],
+      [
+       611,
+       1
+      ],
+      [
+       616,
+       -1
+      ],
+      [
+       626,
+       -1
+      ],
+      [
+       631,
+       1
+      ],
+      [
+       641,
+       1
+      ],
+      [
+       646,
+       -1
+      ],
+      [
+       663,
+       -1
+      ],
+      [
+       668,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "17",
+     "side": 1,
+     "drop": [
+      699,
+      714
+     ],
+     "sit": 744,
+     "k": [
+      [
+       716,
+       0
+      ],
+      [
+       735,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       714,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "18",
+     "side": 1,
+     "drop": [
+      736,
+      751
+     ],
+     "sit": 781,
+     "k": [
+      [
+       753,
+       0
+      ],
+      [
+       772,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       751,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "19",
+     "side": 1,
+     "drop": [
+      774,
+      788
+     ],
+     "sit": 818,
+     "k": [
+      [
+       790,
+       0
+      ],
+      [
+       809,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       788,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "20",
+     "side": -1,
+     "drop": [
+      818,
+      833
+     ],
+     "sit": 863,
+     "k": [
+      [
+       836,
+       0
+      ],
+      [
+       854,
+       -120
+      ]
+     ],
+     "lean": [
+      [
+       833,
+       -1
+      ]
+     ]
+    },
+    {
+     "n": "21",
+     "side": 1,
+     "drop": [
+      863,
+      878
+     ],
+     "sit": 904,
+     "k": [
+      [
+       879,
+       0
+      ],
+      [
+       896,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       878,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "22",
+     "side": 1,
+     "drop": [
+      890,
+      901
+     ],
+     "sit": 930,
+     "k": [
+      [
+       904,
+       0
+      ],
+      [
+       922,
+       118
+      ]
+     ],
+     "lean": [
+      [
+       901,
+       1
+      ]
+     ]
+    },
+    {
+     "n": "23",
+     "side": 1,
+     "drop": [
+      937,
+      952
+     ],
+     "sit": 1071,
+     "k": [
+      [
+       982,
+       0
+      ],
+      [
+       989,
+       -38
+      ],
+      [
+       1012,
+       -38
+      ],
+      [
+       1019,
+       -78
+      ],
+      [
+       1059,
+       -78
+      ],
+      [
+       1065,
+       -60
+      ],
+      [
+       1064,
+       60
+      ]
+     ],
+     "lean": [
+      [
+       952,
+       0
+      ],
+      [
+       976,
+       0
+      ],
+      [
+       980,
+       -1
+      ],
+      [
+       1041,
+       -1
+      ],
+      [
+       1050,
+       1
+      ]
+     ],
+     "hop": 7
+    }
+   ],
+   "items": [
+    {
+     "kind": "book",
+     "a": 112,
+     "b": 179
+    },
+    {
+     "kind": "ball",
+     "a": 179,
+     "b": 238
+    },
+    {
+     "kind": "snack",
+     "a": 476,
+     "b": 588
+    },
+    {
+     "kind": "draw",
+     "a": 684,
+     "b": 751
+    },
+    {
+     "kind": "ball",
+     "a": 751,
+     "b": 788
+    },
+    {
+     "kind": "bowl",
+     "a": 788,
+     "b": 840
+    },
+    {
+     "kind": "book",
+     "a": 869,
+     "b": 952
+    }
+   ],
+   "clock": [
+    [
+     0,
+     "7:00"
+    ],
+    [
+     45,
+     "8:00"
+    ],
+    [
+     104,
+     "9:00"
+    ],
+    [
+     164,
+     "10:00"
+    ],
+    [
+     223,
+     "11:00"
+    ],
+    [
+     227,
+     "12:00"
+    ],
+    [
+     231,
+     "13:00"
+    ],
+    [
+     342,
+     "14:00"
+    ],
+    [
+     461,
+     "15:00"
+    ],
+    [
+     580,
+     "16:00"
+    ],
+    [
+     699,
+     "17:00"
+    ],
+    [
+     736,
+     "18:00"
+    ],
+    [
+     774,
+     "19:00"
+    ],
+    [
+     818,
+     "20:00"
+    ],
+    [
+     863,
+     "21:00"
+    ],
+    [
+     890,
+     "22:00"
+    ],
+    [
+     937,
+     "23:00"
+    ]
+   ]
+  },
+  {
+   "id": "cP",
+   "type": "ch2_focus/card_play",
+   "x": 300,
+   "y": 980,
+   "w": 130,
+   "z": 1,
+   "hidden": true
+  },
+  {
+   "id": "bulb",
+   "type": "ch2_focus/idea_bulb",
+   "x": 840,
+   "y": 760,
+   "w": 90,
+   "z": 1,
+   "hidden": true
+  }
+ ],
+ "bars": [
+  {
+   "bar": 1,
+   "note": "bar 1",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "move",
+     "at": 2,
+     "beats": 0.35,
+     "who": "phone",
+     "to": [
+      236,
+      1278
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "hit",
+     "at": 2,
+     "kind": "shake",
+     "strength": 0.45
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.1,
+     "who": "ari",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 2,
+     "beats": 1,
+     "who": "ari",
+     "to": [
+      750,
+      874
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.8,
+     "who": "ari",
+     "to": [
+      856,
+      1089
+     ],
+     "gait": "none",
+     "ease": "power2.in",
+     "land": "sit"
+    }
+   ]
+  },
+  {
+   "bar": 2,
+   "note": "bar 2",
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "beats": 1.5,
+     "who": "phone",
+     "name": "screen",
+     "state": "buzz"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "point"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "hooked"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      850,
+      1072
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      241,
+      1294
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "bar": 3,
+   "note": "bar 3",
+   "do": [
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "idle"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      864,
+      1122
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      228,
+      1246
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3.5,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "bar": 4,
+   "note": "bar 4",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "push"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "move",
+     "at": 2.5,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      870,
+      1185
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 2.5,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      222,
+      1185
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "bar": 5,
+   "note": "bar 5",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.5
+   },
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "phone",
+     "name": "screen",
+     "state": "bright"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.15,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "spawn",
+     "at": 1,
+     "id": "cP",
+     "fx": "pop"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "hooked"
+    },
+    {
+     "act": "move",
+     "at": 1.2,
+     "beats": 2,
+     "who": "cP",
+     "to": [
+      330,
+      900
+     ],
+     "gait": "none",
+     "ease": "none"
+    },
+    {
+     "act": "remove",
+     "at": 3,
+     "id": "cP"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.3,
+     "who": "phone",
+     "to": [
+      249,
+      1314
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "hit",
+     "at": 3,
+     "kind": "shake",
+     "strength": 0.7
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.1,
+     "who": "ari",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.95,
+     "who": "ari",
+     "to": [
+      746,
+      763
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "point"
+    },
+    {
+     "act": "pose",
+     "at": 3.5,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "fall"
+    },
+    {
+     "act": "pose",
+     "at": 3.95,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "hang"
+    },
+    {
+     "act": "move",
+     "at": 3.95,
+     "beats": 1.04,
+     "who": "ari",
+     "to": [
+      924,
+      1380
+     ],
+     "gait": "none",
+     "ease": "power2.in"
+    }
+   ]
+  },
+  {
+   "bar": 6,
+   "note": "bar 6",
+   "do": [
+    {
+     "act": "hit",
+     "at": 1,
+     "kind": "shake",
+     "strength": 0.3
+    },
+    {
+     "act": "move",
+     "at": 1.2,
+     "beats": 0.6,
+     "who": "ari",
+     "to": [
+      940,
+      1380
+     ],
+     "gait": "none",
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 1.5,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "point"
+    },
+    {
+     "act": "move",
+     "at": 1.9,
+     "beats": 0.6,
+     "who": "ari",
+     "to": [
+      910,
+      1380
+     ],
+     "gait": "none",
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "accessory",
+     "at": 2,
+     "who": "phone",
+     "name": "screen",
+     "state": "idle"
+    },
+    {
+     "act": "move",
+     "at": 2.6,
+     "beats": 0.6,
+     "who": "ari",
+     "to": [
+      932,
+      1380
+     ],
+     "gait": "none",
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "hang_top"
+    }
+   ]
+  },
+  {
+   "bar": 7,
+   "note": "bar 7",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "climb"
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.9,
+     "who": "ari",
+     "to": [
+      841,
+      1051
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 1.5,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "idle"
+    },
+    {
+     "act": "pose",
+     "at": 1.9,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "land"
+    },
+    {
+     "act": "move",
+     "at": 2.2,
+     "beats": 0.7,
+     "who": "ari",
+     "to": [
+      627,
+      1146
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "tug_pull"
+    },
+    {
+     "act": "move",
+     "at": 3.2,
+     "beats": 2,
+     "who": "ari",
+     "to": [
+      723,
+      1104
+     ],
+     "gait": "tug",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3.5,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    }
+   ]
+  },
+  {
+   "bar": 8,
+   "note": "bar 8",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "tug_heave"
+    },
+    {
+     "act": "move",
+     "at": 1.9,
+     "beats": 0.6,
+     "who": "ari",
+     "to": [
+      841,
+      1051
+     ],
+     "gait": "none",
+     "ease": "power1.in",
+     "land": "sit"
+    },
+    {
+     "act": "hit",
+     "at": 2,
+     "kind": "shake",
+     "strength": 0.25
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "point"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      837,
+      1040
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.4,
+     "who": "phone",
+     "to": [
+      254,
+      1324
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "celebrate"
+    }
+   ]
+  },
+  {
+   "bar": 9,
+   "note": "bar 9",
+   "do": [
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "idle"
+    },
+    {
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "hold_up"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "pose",
+     "at": 4.4,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "bar": 10,
+   "note": "bar 10",
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "beats": 1,
+     "who": "phone",
+     "name": "screen",
+     "state": "buzz"
+    },
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "hooked"
+    },
+    {
+     "act": "hit",
+     "at": 1,
+     "kind": "shake",
+     "strength": 0.2
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "reach"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "move",
+     "at": 4,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      834,
+      1035
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 4,
+     "beats": 0.4,
+     "who": "phone",
+     "to": [
+      257,
+      1329
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    }
+   ]
+  },
+  {
+   "bar": 11,
+   "note": "bar 11",
+   "do": [
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "idle"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "idle"
+    },
+    {
+     "act": "face",
+     "at": 2,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "point"
+    },
+    {
+     "act": "face",
+     "at": 3,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "look_up"
+    },
+    {
+     "act": "face",
+     "at": 4,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "bar": 12,
+   "note": "bar 12",
+   "do": [
+    {
+     "act": "spawn",
+     "at": 1,
+     "id": "bulb",
+     "fx": "pop"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "face",
+     "at": 1.6,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "remove",
+     "at": 2.6,
+     "id": "bulb"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      848,
+      1067
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      243,
+      1299
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "slump"
+    }
+   ]
+  },
+  {
+   "bar": 13,
+   "note": "bar 13",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "point"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "look_up"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      857,
+      1094
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      234,
+      1273
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "push"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    }
+   ]
+  },
+  {
+   "bar": 14,
+   "note": "bar 14",
+   "do": [
+    {
+     "act": "move",
+     "at": 1.5,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      863,
+      1116
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 1.5,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      229,
+      1251
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "swing_up"
+    },
+    {
+     "act": "move",
+     "at": 4,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      867,
+      1139
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 4,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      225,
+      1229
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "slump"
+    }
+   ]
+  },
+  {
+   "bar": 15,
+   "note": "bar 15",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.6
+   },
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "phone",
+     "name": "screen",
+     "state": "bright"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.1,
+     "who": "phone",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      225,
+      1109
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "face",
+     "at": 1,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "hooked"
+    },
+    {
+     "act": "move",
+     "at": 1.5,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      225,
+      1229
+     ],
+     "gait": "none",
+     "ease": "power2.in"
+    },
+    {
+     "act": "accessory",
+     "at": 2,
+     "beats": 3,
+     "who": "phone",
+     "name": "screen",
+     "state": "buzz"
+    },
+    {
+     "act": "pose",
+     "at": 2.1,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "celebrate"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      862,
+      1111
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.4,
+     "who": "phone",
+     "to": [
+      230,
+      1257
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "face",
+     "at": 3,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 3.7,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "bar": 16,
+   "note": "bar 16",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "point"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "point"
+    },
+    {
+     "act": "move",
+     "at": 1.8,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      867,
+      1139
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 1.8,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      225,
+      1229
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      870,
+      1185
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3.5,
+     "beats": 0.5,
+     "who": "phone",
+     "to": [
+      222,
+      1185
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.5,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 3.7,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "celebrate"
+    }
+   ]
+  },
+  {
+   "bar": 17,
+   "note": "bar 17",
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "phone",
+     "name": "screen",
+     "state": "bright"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "idle"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "face",
+     "at": 2.5,
+     "who": "ari",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 2.7,
+     "beats": 0.5,
+     "who": "ari",
+     "pose": "reach"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "celebrate"
+    }
+   ]
+  },
+  {
+   "bar": 18,
+   "note": "bar 18",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "phone",
+     "pose": "reach"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.25,
+     "who": "ari",
+     "pose": "hooked"
+    },
+    {
+     "act": "face",
+     "at": 2,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "hold_up"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.3,
+     "who": "ari",
+     "pose": "sit"
+    },
+    {
+     "act": "accessory",
+     "at": 3,
+     "beats": 2,
+     "who": "phone",
+     "name": "screen",
+     "state": "buzz"
+    },
+    {
+     "act": "accessory",
+     "at": 3.3,
+     "who": "ari",
+     "name": "sunglasses",
+     "state": "on"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.3,
+     "who": "phone",
+     "pose": "reach"
+    }
+   ]
+  },
+  {
+   "bar": 19,
+   "note": "bar 19",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.9
+   },
+   "do": [
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.35,
+     "who": "ari",
+     "to": [
+      841,
+      1319
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.1,
+     "who": "phone",
+     "pose": "fall"
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 1.4,
+     "who": "phone",
+     "to": [
+      350,
+      830
+     ],
+     "gait": "none",
+     "ease": "power1.out"
+    },
+    {
+     "act": "move",
+     "at": 2.4,
+     "beats": 1.8,
+     "who": "phone",
+     "to": [
+      300,
+      1408
+     ],
+     "gait": "none",
+     "ease": "power1.in",
+     "land": "lie"
+    }
+   ]
+  },
+  {
+   "bar": 20,
+   "note": "bar 20",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.35
+   },
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "phone",
+     "name": "screen",
+     "state": "off"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 540,
+      "y": 975,
+      "zoom": 1.05
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "label_off",
+     "at": 1.5,
+     "who": "phone"
+    }
+   ]
+  }
+ ],
+ "payoff": {
+  "winner": "ari",
+  "start_at": 2,
+  "light": "none",
+  "push_in": 1,
+  "fade_frames": 12,
+  "end": "black"
+ }
+}

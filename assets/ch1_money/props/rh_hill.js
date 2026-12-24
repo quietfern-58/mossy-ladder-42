@@ -28,7 +28,10 @@
   S.registerProp("ch1_money/rh_hill", function(s, k) {
     var t = T(k.body), R = t.R, P = t.P, C = t.C, L = s.levels || [340, 680, 1020, 1360], n = L.length, i, j, st = { stroke: OL, "stroke-width": 6, "stroke-linejoin": "round" };
     var top = L[n - 1];
-    P("M-760,300 L-745," + (-top + 140) + " Q-700," + -top + " -560," + -top + " H470 Q610," + -top + " 660," + (-top + 170) + " L760,300 Z", k.vgrad("#A85A4A", "#4E2A3C"), st);
+    R(-900, 0, 1800, 500, k.vgrad("#5A3346", "#2C1826"));
+    R(-900, 0, 1800, 34, "#5B4A5E", st);
+    R(-900, 0, 1800, 8, "#7D6A80");
+    P("M-760,0 L-745," + (-top + 140) + " Q-700," + -top + " -560," + -top + " H470 Q610," + -top + " 660," + (-top + 170) + " L760,0 Z", k.vgrad("#A85A4A", "#4E2A3C"), st);
     for (i = 0; i < n; i++) {
       var y = -L[i], low = i ? -L[i - 1] : 0;
       if (i < n) {

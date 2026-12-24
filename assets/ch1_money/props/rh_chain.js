@@ -26,15 +26,17 @@
     t.C(x, y, r * 0.14, "#E0A93B", { stroke: "#1B1420", "stroke-width": 2 });
   }
   S.registerProp("ch1_money/rh_chain", function(s, k) {
-    var t = T(k.body), w = s.w || 1400, d = s.dir || -1, n = Math.floor(w / 26), i, c = s.color || "#D8433F";
+    var t = T(k.body), w = s.w || 1400, d = s.dir || -1, n = Math.floor(w / 26), i, c = s.color || "#D8433F", up = +(s.up || 31), Y = function(i2) {
+      return s.tight ? -up : -Math.max(0, up * (1 - i2 * 26 / (up * 1.9))) - 7 - 3 * Math.sin(i2 * 1.1);
+    };
     for (i = 0; i < n; i++) {
-      var x = d * (13 + i * 26), y = s.tight ? -31 : -31 * Math.max(0, 1 - i / 2.2) - 7 - 3 * Math.sin(i * 1.1);
+      var x = d * (13 + i * 26), y = Y(i);
       if (i % 2) el("ellipse", { cx: x, cy: y, rx: 16, ry: 8, fill: "none", stroke: OL, "stroke-width": 11 }, k.body);
       else t.R(x - 15, y - 4, 30, 8, OL, { rx: 4, stroke: OL, "stroke-width": 5 });
     }
     for (i = 0; i < n; i++) {
       x = d * (13 + i * 26);
-      y = s.tight ? -31 : -31 * Math.max(0, 1 - i / 2.2) - 7 - 3 * Math.sin(i * 1.1);
+      y = Y(i);
       if (i % 2) el("ellipse", { cx: x, cy: y, rx: 16, ry: 8, fill: "none", stroke: c, "stroke-width": 5 }, k.body);
       else t.R(x - 14, y - 3, 28, 6, mix(c, "#ffffff", 0.25), { rx: 3 });
     }

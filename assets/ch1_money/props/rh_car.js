@@ -38,15 +38,18 @@
       P("M-172,-84 L-186,-112 L-128,-108 L-126,-92", darken(c, 0.2), st);
       C(150, -52, 9, "#FFF3C4", { stroke: OL, "stroke-width": 3 });
       R(-171, -66, 10, 18, "#FF4B3E");
-      R(-178, -40, 26, 18, "#C9CED8", { rx: 5, stroke: OL, "stroke-width": 4 });
-      if (s.nose !== 0) R(140, -40, 42, 18, "#C9CED8", { rx: 6, stroke: OL, "stroke-width": 4 });
+      R(-178, -54, 26, 18, "#C9CED8", { rx: 5, stroke: OL, "stroke-width": 4 });
+      if (s.nose !== 0) R(140, -54, 42, 18, "#C9CED8", { rx: 6, stroke: OL, "stroke-width": 4 });
       R(-34, -58, 66, 26, "#FFD84A", { rx: 4, stroke: OL, "stroke-width": 4 });
       var pl = el("g", { transform: "translate(-1,-38) scale(" + d + ",1)" }, G);
       T(pl).X(0, 0, 16.5, OL, "RENTED");
       [-104, 104].forEach(function(x) {
         C(x, -28, 30, "#1B1420", { stroke: "#0D080F", "stroke-width": 4 });
-        C(x, -28, 17, "#D9DEE8");
-        for (var i = 0; i < 5; i++) {
+        C(x, -28, 17, s.ph === "blur" ? "#8F93A6" : "#D9DEE8");
+        if (s.ph === "blur") {
+          C(x, -28, 12, "none", { stroke: "#D9DEE8", "stroke-width": 3, "stroke-dasharray": "26 12" });
+          C(x, -28, 6, "#4B4358");
+        } else for (var i = 0; i < 5; i++) {
           var a = (i * 72 + (s.ph ? 36 : 0)) * Math.PI / 180;
           P("M" + x + ",-28 l" + 15 * Math.cos(a) + "," + 15 * Math.sin(a), "none", { stroke: "#4B4358", "stroke-width": 5 });
         }

@@ -25,19 +25,19 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: render
-  cancel-in-progress: false
-
 env:
   HYPERFRAMES_NO_TELEMETRY: "1"
   HYPERFRAMES_NO_UPDATE_CHECK: "1"
   DO_NOT_TRACK: "1"
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
 
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       at_once: ${{ steps.plan.outputs.at_once }}
@@ -57,6 +57,7 @@ jobs:
           AT_ONCE: ${{ inputs.at_once }}
           WORKERS: ${{ inputs.workers }}
           SECONDS_ONLY: ${{ inputs.seconds }}
+          GH_TOKEN: ${{ github.token }}
         run: node studio/tools/plan.mjs
 
       - name: Installed packages and browser
@@ -79,7 +80,7 @@ jobs:
     needs: plan
     name: ${{ matrix.sheet }} (${{ matrix.workers }} workers)
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.at_once) }}
@@ -114,17 +115,34 @@ jobs:
 
       - name: Browser and ffmpeg
         run: |
-          npx hyperframes browser ensure
-          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          again() { "$@" || { echo "::warning::stopped or failed, trying once more: $*"; sleep 5; "$@"; }; }
+          browser() { timeout -k 10 90 npx hyperframes browser ensure; }
+          tools() {
+            command -v ffmpeg && return 0
+            sudo timeout -k 10 60 dpkg --configure -a || true
+            sudo timeout -k 10 60 apt-get update -qq -o Acquire::http::Timeout=15 -o Acquire::Retries=2 &&
+            sudo timeout -k 10 120 apt-get install -y -qq -o Acquire::http::Timeout=15 -o Acquire::Retries=2 -o DPkg::Lock::Timeout=30 ffmpeg
+          }
+          again browser
+          again tools
 
       - name: Render
         run: |
           mkdir -p out
-          args=(--render --no-gpu --workers "$WORKERS" --output "out/$SHEET.mp4")
+          args=(--render --no-gpu --workers "$WORKERS" --output "out/$SHEET.mp4" --watchdog-min 2)
           [[ -z "$SECONDS_ONLY" ]] || args+=(--end "$SECONDS_ONLY")
-          node studio/tools/build_short.mjs "sheets/$SHEET.json" "${args[@]}"
+          # stopped after 2 minutes without a word, or after 5 minutes in all (normally it takes 2); then one more try
+          limit=5m; (( WORKERS >= 3 )) || limit=11m
+          render() { timeout -k 10 "$limit" node studio/tools/build_short.mjs "sheets/$SHEET.json" "${args[@]}"; }
+          render || {
+            echo "::warning::$SHEET: the render hung or failed, trying once more"
+            pkill -9 chrome || true
+            pkill -9 ffmpeg || true
+            render
+          }
 
       - name: Check the video
+        timeout-minutes: 3
         run: |
           args=(--sheet "sheets/$SHEET.json")
           [[ -z "$SECONDS_ONLY" ]] || args+=(--end "$SECONDS_ONLY")
