@@ -72,14 +72,14 @@
       far.push(c);
     }
     var ridge = el("g", {}, o);
-    el("path", { d: "M-620 900L-470 420L-380 520L-210 90L-110 240L20 0L150 230L250 130L420 480L520 400L760 900Z", fill: "#4A3560", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, ridge);
+    el("path", { d: "M-900 1700L-470 420L-380 520L-210 90L-110 240L20 0L150 230L250 130L420 480L520 400L980 1700Z", fill: "#4A3560", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, ridge);
     el("path", { d: "M20 0L70 90L30 130L-10 95L-50 128L-34 92ZM-210 90L-175 175L-215 160L-250 190ZM250 130L280 195L245 185L215 205Z", fill: "#F7DCD6" }, ridge);
     el("path", { d: "M20 0L150 230L250 130L420 480L300 900H90L140 520L60 330Z", fill: "#38284C" }, ridge);
     var hillF = el("g", {}, o);
     el("path", { d: "M-1200 130Q-900 -90 -600 60T0 30T600 50T1200 10T1800 60T2600 20V1600H-1200Z", fill: "#4E8C78" }, hillF);
     var cl = el("g", {}, o);
-    el("path", { d: "M40 0L-10 70L26 150L-28 240L10 340L-34 470L14 600L-24 740L20 900L-30 1060L10 1240L-20 1500V2300H1500V260L1220 120L980 210L760 40L520 130L300 -40L170 50Z", fill: "#4A3560", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, cl);
-    el("path", { d: "M40 0L170 50L300 -40L520 130L760 40L980 210L1220 120L1140 190L960 290L760 130L520 220L300 60L170 140L70 90Z", fill: "#F7DCD6" }, cl);
+    el("path", { d: "M40 0L-10 70L26 150L-28 240L10 340L-34 470L14 600L-24 740L20 900L-30 1060L10 1240L-20 1500V2300H1500V260L1220 120L980 210L880 40L640 40L520 130L300 -40L170 50Z", fill: "#4A3560", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, cl);
+    el("path", { d: "M40 0L170 50L300 -40L520 130L640 40L880 40L980 210L1220 120L1140 190L960 290L860 120L660 120L520 220L300 60L170 140L70 90Z", fill: "#F7DCD6" }, cl);
     for (i = 0; i < 9; i++) el("path", { d: "M" + (70 + i * 97 % 260) + " " + (230 + i * 190) + "l90 40l-30 70M" + (420 + i * 131 % 400) + " " + (330 + i * 170) + "l120 30l-20 90", stroke: "#6B5085", "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, cl);
     var gr = el("g", {}, o), land = el("g", {}, gr);
     el("path", { d: "M-2000 0H9000V1500H-2000Z", fill: "#3C9A6C" }, land);
@@ -176,8 +176,10 @@
     return { top: 0, outline: [[0, 0], [1080, 0], [1080, 1920], [0, 1920]] };
   });
   S.registerProp("ch2_focus/bal_back", function(s, k) {
-    var o = k.body, i;
-    el("path", { d: "M-70 -430L-122 -150M70 -430L122 -150M-30 -430L-60 -160M30 -430L60 -160", stroke: INK, "stroke-width": 7 }, o);
+    var o = k.body, i, bk;
+    el("path", { d: "M-72 -540L-146 -180M72 -540L146 -180M-32 -540L-74 -190M32 -540L74 -190", stroke: INK, "stroke-width": 7 }, o);
+    bk = o;
+    o = el("g", { transform: "translate(0 -110)" }, bk);
     el("path", { d: "M-72 -430C-90 -520 -232 -600 -232 -770A232 232 0 0 1 232 -770C232 -600 90 -520 72 -430Z", fill: s.a, stroke: INK, "stroke-width": 10, "stroke-linejoin": "round" }, o);
     el("path", { d: "M-30 -434C-38 -520 -90 -620 -90 -770Q-90 -960 0 -1000Q90 -960 90 -770C90 -620 38 -520 30 -434Z", fill: s.b }, o);
     el("path", { d: "M-72 -430C-90 -520 -232 -600 -232 -770A232 232 0 0 1 -60 -994Q-168 -930 -168 -770C-168 -620 -64 -520 -54 -432Z", fill: s.b, opacity: 0.55 }, o);
@@ -187,7 +189,7 @@
     var fl = el("g", {}, o);
     el("path", { d: "M-24 0Q-44 -50 0 -120Q44 -50 24 0Z", fill: "#FF7A5C", stroke: INK, "stroke-width": 5 }, fl);
     el("path", { d: "M-12 0Q-20 -28 0 -66Q20 -28 12 0Z", fill: "#FFF3EE" }, fl);
-    el("path", { d: "M-128 -150H128L112 0H-112Z", fill: "#6B4258", stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, o);
+    el("path", { d: "M-154 -180H154L134 0H-134Z", fill: "#6B4258", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, bk);
     bake(function(f, t, put) {
       var on = (s.flame || []).some(function(q) {
         return f >= q[0] && f < q[1];
@@ -198,7 +200,7 @@
   });
   S.registerProp("ch2_focus/bal_front", function(s, k) {
     var o = k.body, i;
-    var b = el("g", {}, o);
+    var b = el("g", { transform: "scale(1.2)" }, o);
     el("path", { d: "M-132 -150H132L114 6H-114Z", fill: "#B9735F", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, b);
     for (i = 0; i < 3; i++) el("path", { d: "M" + (-126 + i * 4) + " " + (-112 + i * 38) + "H" + (126 - i * 4), stroke: "#8E5148", "stroke-width": 8 }, b);
     for (i = -3; i <= 3; i++) el("path", { d: "M" + i * 33 + " -146L" + i * 29 + " 2", stroke: "#D9947C", "stroke-width": 7 }, b);

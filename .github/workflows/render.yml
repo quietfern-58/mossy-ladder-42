@@ -76,6 +76,17 @@ jobs:
           npm ci --no-audit --no-fund
           npx hyperframes browser ensure
 
+      - name: Kept copy of ffmpeg
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/ffmpeg-pack
+          key: ffmpeg-ubuntu-24.04-${{ runner.arch }}-1
+
+      - name: Keep a copy of ffmpeg (only when there is none)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: bash studio/tools/ffmpeg.sh pack
+
   render:
     needs: plan
     name: ${{ matrix.sheet }} (${{ matrix.workers }} workers)
@@ -112,6 +123,12 @@ jobs:
             ~/.cache/hyperframes/fonts
           key: deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
 
+      - name: Kept copy of ffmpeg
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/ffmpeg-pack
+          key: ffmpeg-ubuntu-24.04-${{ runner.arch }}-1
+
       - name: Install (only when not cached)
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci --no-audit --no-fund
@@ -120,14 +137,8 @@ jobs:
         run: |
           again() { "$@" || { echo "::warning::stopped or failed, trying once more: $*"; sleep 5; "$@"; }; }
           browser() { timeout -k 10 90 npx hyperframes browser ensure; }
-          tools() {
-            command -v ffmpeg && return 0
-            sudo timeout -k 10 60 dpkg --configure -a || true
-            sudo timeout -k 10 60 apt-get update -qq -o Acquire::http::Timeout=15 -o Acquire::Retries=2 &&
-            sudo timeout -k 10 120 apt-get install -y -qq -o Acquire::http::Timeout=15 -o Acquire::Retries=2 -o DPkg::Lock::Timeout=30 ffmpeg
-          }
           again browser
-          again tools
+          bash studio/tools/ffmpeg.sh use
 
       - name: Render
         run: |
