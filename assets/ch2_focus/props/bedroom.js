@@ -57,20 +57,12 @@
     [[60, TEAL], [118, "#FF8FB1"], [176, "#8FA8F0"]].forEach(function(q) {
       el("path", { d: "M" + (X0 + q[0]) + " " + (WY + 62) + "l-30 34v130h60v-130Z", fill: q[1], stroke: INK, "stroke-width": 6 }, o);
     });
-    var peek = el("g", { opacity: 0 }, o);
-    el("circle", { cx: X0 + 122, cy: WY + 270, r: 46, fill: "#E4DEFF", stroke: INK, "stroke-width": 8 }, peek);
-    el("circle", { cx: X0 + 104, cy: WY + 266, r: 7, fill: INK }, peek);
-    el("circle", { cx: X0 + 128, cy: WY + 266, r: 7, fill: INK }, peek);
-    el("path", { d: "M" + (X0 + 106) + " " + (WY + 288) + "q10 8 20 0", stroke: INK, "stroke-width": 6, fill: "none" }, peek);
     var dl = el("g", {}, o), dr = el("g", {}, o);
     [[dl, X0, 1], [dr, X0 + WW, -1]].forEach(function(q) {
       el("rect", { x: q[2] > 0 ? 0 : -WW / 2, y: WY, width: WW / 2, height: WH, fill: "#FF8FB1", stroke: INK, "stroke-width": 8 }, q[0]);
       el("rect", { x: q[2] > 0 ? 18 : -WW / 2 + 18, y: WY + 34, width: WW / 2 - 36, height: WH / 2 - 60, rx: 10, fill: "none", stroke: "#E0679A", "stroke-width": 8 }, q[0]);
       el("circle", { cx: q[2] * (WW / 2 - 18), cy: WY + WH / 2, r: 9, fill: "#fff", stroke: INK, "stroke-width": 5 }, q[0]);
     });
-    var arm = el("g", { opacity: 0 }, o);
-    el("path", { d: "M" + (X0 + 112) + " " + (WY + 350) + "L" + (X0 - 40) + " " + (WY + 380), stroke: INK, "stroke-width": 34, "stroke-linecap": "round" }, arm);
-    el("path", { d: "M" + (X0 + 112) + " " + (WY + 350) + "L" + (X0 - 40) + " " + (WY + 380) + "l-34 6", stroke: "#E4DEFF", "stroke-width": 19, "stroke-linecap": "round", fill: "none" }, arm);
     el("path", { d: "M150 1040V1096M286 1040V1096", stroke: INK, "stroke-width": 18, "stroke-linecap": "round" }, o);
     el("rect", { x: 118, y: 1010, width: 200, height: 32, rx: 9, fill: "#fff", stroke: INK, "stroke-width": 8 }, o);
     el("rect", { x: 84, y: 1216, width: 76, height: 76, rx: 14, fill: "#fff", stroke: INK, "stroke-width": 8 }, o);
@@ -82,10 +74,19 @@
     var bed2 = el("g", { opacity: 0 }, o);
     root.CH2_BED(bed2, Y, G);
     var shade = el("rect", { x: -400, y: -400, width: 1900, height: 2900, fill: "#1B2370", opacity: 0.5 }, o), beam = el("path", { d: "M" + (wx - 110) + " " + (wy + 60) + "L" + (wx + 60) + " " + (wy + 160) + "L420 " + (G + 330) + "H-60Z", fill: "#fff", opacity: 0 }, o);
+    var peek = el("g", { opacity: 0 }, o);
+    el("circle", { cx: X0 + 122, cy: WY + 270, r: 46, fill: "#FFD9EA", stroke: INK, "stroke-width": 8 }, peek);
+    el("circle", { cx: X0 + 104, cy: WY + 266, r: 7, fill: INK }, peek);
+    el("circle", { cx: X0 + 128, cy: WY + 266, r: 7, fill: INK }, peek);
+    el("path", { d: "M" + (X0 + 106) + " " + (WY + 288) + "q10 8 20 0", stroke: INK, "stroke-width": 6, fill: "none" }, peek);
+    el("path", { d: "M" + (X0 + 80) + " " + (WY + 244) + "q34 -58 82 -8l30 22l-12 14Z", fill: "#FF6FA3", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, peek);
+    var arm = el("g", { opacity: 0 }, o);
+    el("path", { d: "M" + (X0 + 112) + " " + (WY + 350) + "L" + (X0 - 40) + " " + (WY + 380), stroke: INK, "stroke-width": 34, "stroke-linecap": "round" }, arm);
+    el("path", { d: "M" + (X0 + 112) + " " + (WY + 350) + "L" + (X0 - 40) + " " + (WY + 380) + "l-34 6", stroke: "#FFD9EA", "stroke-width": 19, "stroke-linecap": "round", fill: "none" }, arm);
     var LX = 430;
     el("path", { d: "M" + LX + " -400V420", stroke: INK, "stroke-width": 9 }, o);
     el("path", { d: "M" + (LX - 66) + " 470Q" + (LX - 54) + " 412 " + LX + " 412Q" + (LX + 54) + " 412 " + (LX + 66) + " 470Z", fill: "#FF8FB1", stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, o);
-    var c0 = el("path", { fill: "none", stroke: INK, "stroke-width": 46, "stroke-linecap": "round", opacity: 0 }, o), c1 = el("path", { fill: "none", stroke: "#56627E", "stroke-width": 32, "stroke-linecap": "round", opacity: 0 }, o);
+    var c0 = el("path", { fill: "none", stroke: INK, "stroke-width": 46, "stroke-linecap": "round", opacity: 0 }, o), c1 = el("path", { fill: "none", stroke: "#FF6FA3", "stroke-width": 32, "stroke-linecap": "round", opacity: 0 }, o);
     var B = [[285, V, "PHONE"], [775, TEAL, "ARI"]].map(function(q) {
       var g = el("g", {}, o), w = 270;
       el("rect", { x: w / 2, y: 26, width: 20, height: 62, rx: 8, fill: "#fff", stroke: INK, "stroke-width": 7 }, g);

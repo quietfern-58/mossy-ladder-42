@@ -93,15 +93,16 @@
       });
       txt(o, q[0] - 2, 264, 92, INK, "/12", { "text-anchor": "start" });
     });
-    el("rect", { x: 430, y: 300, width: 220, height: 96, rx: 18, fill: INK, stroke: "#fff", "stroke-width": 7 }, o);
+    el("path", { d: "M160 348H800", stroke: "#fff", "stroke-width": 26, "stroke-linecap": "round" }, o);
+    el("path", { d: "M160 348H800", stroke: "#A9A3BD", "stroke-width": 14, "stroke-linecap": "round" }, o);
+    var road = el("path", { stroke: RED, "stroke-width": 14, "stroke-linecap": "round" }, o);
+    el("rect", { x: 786, y: 311, width: 148, height: 74, rx: 14, fill: RED, stroke: INK, "stroke-width": 6 }, o);
+    txt(o, 860, 364, 46, "#fff", "00:00");
+    var cg = el("g", {}, o);
+    el("rect", { x: -110, y: 300, width: 220, height: 96, rx: 18, fill: INK, stroke: "#fff", "stroke-width": 7 }, cg);
     var ck = s.clock.map(function(q) {
-      return txt(o, 540, 372, 70, "#fff", q[1], { opacity: 0 });
+      return txt(cg, 0, 372, 70, "#fff", q[1], { opacity: 0 });
     });
-    el("path", { d: "M150 440H930", stroke: "#CFC9DC", "stroke-width": 16, "stroke-linecap": "round" }, o);
-    var road = el("path", { stroke: RED, "stroke-width": 16, "stroke-linecap": "round" }, o);
-    el("rect", { x: 868, y: 402, width: 160, height: 74, rx: 14, fill: RED, stroke: INK, "stroke-width": 6 }, o);
-    txt(o, 948, 456, 46, "#fff", "00:00");
-    var dot = el("circle", { cy: 440, r: 20, fill: "#fff", stroke: INK, "stroke-width": 7 }, o);
     var fire = s.fire.map(function(q) {
       var g2 = el("g", { opacity: 0, stroke: q[3], "stroke-width": 8, "stroke-linecap": "round" }, FI);
       for (var i2 = 0; i2 < 12; i2++) {
@@ -140,9 +141,9 @@
         });
         var rd = key(s.clock.map(function(q) {
           return [q[0], q[2]];
-        }), f), dx = n1(150 + 720 * rd);
-        put(road, "road", { d: "M150 440H" + dx }, t);
-        put(dot, "dot", { cx: dx }, t);
+        }), f), dx = n1(270 + 404 * Math.min(1, rd));
+        put(road, "road", { d: "M160 348H" + dx }, t);
+        put(cg, "cg", { transform: "translate(" + dx + " 0)" }, t);
         var sk = key(s.sky, f);
         put(dusk, "dusk", { opacity: n1(Math.max(0, 1 - Math.abs(sk - 0.5) * 2.6) * 20) / 20 }, t);
         put(night, "night", { opacity: Math.round(Math.max(0, Math.min(1, (sk - 0.5) * 2.6)) * 25) / 25 }, t);

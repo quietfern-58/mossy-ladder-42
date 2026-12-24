@@ -144,6 +144,9 @@
         });
         var a1, b1;
         if (gr) {
+          var gx = hv2 ? vx : q[1], gy2 = hv2 ? vy : q[2], sd = (gx - X) * Math.cos(rad) + (gy2 - Yp) * Math.sin(rad) > 0 ? 56 : -56;
+          A = w2(sd, -128);
+          B = w2(sd, -76);
           var hx = hv2 ? vx : q[1], hy = hv2 ? vy : q[2];
           a1 = [n1(hx - 8), n1(hy - 6)];
           b1 = [n1(hx + 8), n1(hy + 8)];
