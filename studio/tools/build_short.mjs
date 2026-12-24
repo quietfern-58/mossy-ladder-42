@@ -171,6 +171,7 @@ if (flag("--render")) {
   const stages = (/(screenshot|beginframe) capture[^\n]*/.exec(log) || [""])[0].trim();
   console.log(`render time: ${secs.toFixed(1)} s (${(tot / secs).toFixed(2)} fps; wall incl. queue ${wall.toFixed(0)} s) → ${path.relative(ROOT, outFile)}`);
   const logP = path.join(P3, "renders", "render_log.csv");
+  fs.mkdirSync(path.dirname(logP), { recursive: true });
   let hdr = "date,id,frames,quality,workers,render_seconds,wall_seconds,stages\n";
   if (fs.existsSync(logP)) {
     const cur = fs.readFileSync(logP, "utf8");

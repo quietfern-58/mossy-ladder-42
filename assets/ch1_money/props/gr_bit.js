@@ -19,6 +19,12 @@
       el("circle", { cx: 0, cy: -132, r: 62, fill: "#FFD25A", opacity: 0.28 }, g);
       P("M-17,-112 h34 l-5,-42 h-24 Z", "#FFE08A");
       h = 170;
+    } else if (t === "pick") {
+      var pg = el("g", { transform: "rotate(" + -(s.tilt || 0) + ")" }, g);
+      el("path", { d: "M-16,0 H192", stroke: "#150B12", "stroke-width": 21, "stroke-linecap": "round", fill: "none" }, pg);
+      el("path", { d: "M-16,0 H192", stroke: "#8B6B47", "stroke-width": 13, "stroke-linecap": "round", fill: "none" }, pg);
+      el("path", { d: "M150,-62 Q214,-30 200,0 Q214,30 150,62 Q180,28 176,0 Q180,-28 150,-62 Z", fill: "#B9C2CF", stroke: "#150B12", "stroke-width": 5, "stroke-linejoin": "round" }, pg);
+      h = 60;
     } else if (t === "splash") {
       var q, D = [[-40, -30, 5], [-30, -56, 7], [-18, -40, 5], [-12, -78, 8], [0, -58, 6], [8, -90, 6], [16, -66, 8], [27, -46, 5], [34, -70, 6], [43, -34, 5], [-46, -52, 4], [50, -52, 4]];
       P("M-44,4 Q-40,-20 -30,-14 Q-26,-40 -14,-20 Q-6,-50 4,-22 Q14,-44 22,-16 Q34,-28 44,4 Z", "#BFE9F3", { stroke: "#FFFFFF", "stroke-width": 3, opacity: 0.85 });

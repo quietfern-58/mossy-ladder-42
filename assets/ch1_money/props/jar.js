@@ -19,7 +19,8 @@
       ticks.push(t);
     }
     el("path", { d: "M" + r1(-w * 0.36) + "," + r1(-h * 0.2) + " L" + r1(-w * 0.36) + "," + r1(-h * 0.7), stroke: "#FFFFFF", "stroke-width": 4, opacity: 0.25, "stroke-linecap": "round" }, k.body);
-    el("rect", { x: r1(-neck / 2 - 6), y: r1(-h * 0.88 - lidH), width: r1(neck + 12), height: r1(lidH), rx: 5, fill: "#5A4A2A", stroke: INK, "stroke-width": 3 }, k.body);
+    if (s.open) el("rect", { x: r1(-neck / 2 - 5), y: r1(-h * 0.88 - 9), width: r1(neck + 10), height: 11, rx: 5, fill: "#DCE6F5", stroke: INK, "stroke-width": 3 }, k.body);
+    else el("rect", { x: r1(-neck / 2 - 6), y: r1(-h * 0.88 - lidH), width: r1(neck + 12), height: r1(lidH), rx: 5, fill: "#5A4A2A", stroke: INK, "stroke-width": 3 }, k.body);
     var glow = el("ellipse", { cx: 0, cy: r1(-h * 0.45), rx: r1(w * 0.9), ry: r1(h * 0.6), fill: "rgba(242,179,61,0.18)" }, k.body);
     glow.style.opacity = s.glow ? "1" : "0";
     var top = -h * 0.88 - lidH;

@@ -4376,12 +4376,6 @@
      "fx": "fade"
     },
     {
-     "act": "hit",
-     "at": 1,
-     "kind": "shake",
-     "strength": 1
-    },
-    {
      "act": "face",
      "at": 1,
      "who": "zero",
@@ -4962,8 +4956,8 @@
     }
    ],
    "hit": {
-    "kind": "flash",
-    "strength": 0.6
+    "kind": "shake",
+    "strength": 1
    }
   },
   {
@@ -5004,12 +4998,6 @@
      "at": 1,
      "id": "tb",
      "fx": "pop"
-    },
-    {
-     "act": "hit",
-     "at": 1,
-     "kind": "shake",
-     "strength": 0.8
     },
     {
      "act": "fx",
@@ -5351,9 +5339,8 @@
     }
    ],
    "hit": {
-    "kind": "flash",
-    "strength": 0.5,
-    "color": "#FF8AC8"
+    "kind": "shake",
+    "strength": 0.8
    }
   },
   {
@@ -5796,12 +5783,6 @@
      "beats": 0.12,
      "gait": "none",
      "ease": "power2.in"
-    },
-    {
-     "act": "hit",
-     "at": 1,
-     "kind": "shake",
-     "strength": 1
     },
     {
      "act": "pose",
@@ -6400,9 +6381,8 @@
     }
    ],
    "hit": {
-    "kind": "flash",
-    "strength": 0.6,
-    "color": "#F2B33D"
+    "kind": "shake",
+    "strength": 1
    }
   },
   {
