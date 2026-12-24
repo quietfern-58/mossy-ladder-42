@@ -121,6 +121,8 @@
     var door = el("path", { d: "", fill: "#8F6474", stroke: INK, "stroke-width": 12, "stroke-linejoin": "round" }, o);
     el("path", { d: "M20 " + (F - 100) + "h150v94h-150z", fill: "#8F6474", stroke: INK, "stroke-width": 11 }, o);
     el("path", { d: "M26 " + (F - 94) + "l138 82M164 " + (F - 94) + "l-138 82", stroke: "#6E4557", "stroke-width": 11 }, o);
+    el("path", { d: "M" + s.hook[0] + " " + (s.hook[1] - 34) + "V" + (s.hook[1] + 2) + "h-14", stroke: INK, "stroke-width": 18, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, o);
+    el("path", { d: "M" + s.hook[0] + " " + (s.hook[1] - 34) + "V" + (s.hook[1] + 2) + "h-14", stroke: "#D9DDF0", "stroke-width": 7, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, o);
     var LX = s.lens[0], LY = s.lens[1];
     var belt = el("path", { d: "M" + hx + " " + (hy - 46) + "L" + LX + " " + (LY - 30) + "M" + hx + " " + (hy + 46) + "L" + LX + " " + (LY + 30), stroke: "#151C40", "stroke-width": 13, "stroke-dasharray": "30 12" }, o);
     el("path", { d: "M784 " + (F - 150) + "L" + LX + " " + (LY + 116) + "M784 " + (LY + 116) + "H" + (LX + 90), stroke: INK, "stroke-width": 30, "stroke-linecap": "round" }, o);
@@ -216,6 +218,10 @@
     el("path", { d: "M-4 -6Q-14 -62 34 -66", stroke: INK, "stroke-width": 19, fill: "none", "stroke-linecap": "round" }, cup);
     el("path", { d: "M-4 -6Q-14 -62 34 -66", stroke: "#1B8F86", "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, cup);
     el("rect", { x: -21, y: -28, width: 42, height: 56, rx: 19, fill: "#2EE6D6", stroke: INK, "stroke-width": 9 }, cup);
+    var c2 = el("g", {}, cup);
+    el("path", { d: "M34 -66Q82 -62 72 -6", stroke: INK, "stroke-width": 19, fill: "none", "stroke-linecap": "round" }, c2);
+    el("path", { d: "M34 -66Q82 -62 72 -6", stroke: "#1B8F86", "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, c2);
+    el("rect", { x: 51, y: -28, width: 42, height: 56, rx: 19, fill: "#2EE6D6", stroke: INK, "stroke-width": 9 }, c2);
     var gw = s.glow.map(function() {
       return el("circle", { fill: "none", stroke: "#2EE6D6", "stroke-width": 14, opacity: 0 }, o);
     });
@@ -232,7 +238,7 @@
       put(pc, { opacity: f >= s.piece.on && f < s.piece.off ? 1 : 0, transform: "translate(" + n1(key(s.piece.k, f, 1)) + " " + n1(key(s.piece.k, f, 2)) + ") rotate(" + n1(key(s.piece.k, f, 3)) + ")" }, t);
       put(bt, { transform: "translate(" + n1(key(s.boat, f, 1)) + " " + n1(key(s.boat, f, 2)) + ") rotate(" + n1(key(s.boat, f, 3)) + ") scale(" + n2(key(s.boat, f, 4)) + " 1)" }, t);
       put(o2, { opacity: f < s.oars[0] ? 1 : 0 }, t);
-      put(o1, { opacity: f < s.oars[1] ? 1 : 0 }, t);
+      put(o1, { opacity: f < s.oars[1] && !(f >= s.oarGap[0] && f < s.oarGap[1]) ? 1 : 0 }, t);
       var a = f - s.oars[0];
       put(fo, { opacity: a >= 0 && a < 110 ? n2(Math.min(1, (110 - a) / 20)) : 0, transform: "translate(" + n1(s.oarAt[0] - 20 - a * 1.4) + " " + n1(s.oarAt[1] - 40 * Math.exp(-a / 8) + 34 + 9 * Math.sin(f / 8)) + ") rotate(" + n1(18 + Math.min(a, 40) * 3.6 + 5 * Math.sin(f / 9)) + ")" }, t);
       put(jo, { opacity: held(s.oar2, f, 4), transform: "translate(" + n1(key(s.oar2, f, 1)) + " " + n1(key(s.oar2, f, 2)) + ") rotate(" + n1(key(s.oar2, f, 3)) + ")" }, t);
@@ -270,6 +276,7 @@
         put(m.e1, { opacity: z ? 0 : 1 }, t);
         put(m.e2, { opacity: z ? 1 : 0 }, t);
       });
+      put(c2, { opacity: f < s.cupOn ? 1 : 0 }, t);
       put(cup, { opacity: held(s.cups, f, 3), transform: "translate(" + n1(key(s.cups, f, 1)) + " " + n1(key(s.cups, f, 2)) + ") rotate(" + n1(key(s.cups, f, 4)) + ") scale(-1 1)" }, t);
       s.glow.forEach(function(q, i2) {
         var u = (f - q[0]) / 18;
