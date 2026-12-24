@@ -61,6 +61,11 @@
       t.X(0, -124, 24, OL, "DOWN");
       return box(168, 196);
     }
+    if (K === "hole") {
+      P("M-66,0 L-44,-11 L-8,-14 L30,-10 L64,-2 L48,12 L6,16 L-40,12 Z", "#14466B", { stroke: "#EAF9FF", "stroke-width": 6, "stroke-linejoin": "round" });
+      P("M-40,3 q12,-6 24,0 t24,0 t24,0", "none", { stroke: "#8FD0EA", "stroke-width": 4, "stroke-linecap": "round" });
+      return { top: -14, w: 130, h: 30, noLabel: true, outline: [[-66, 16], [-66, -14], [64, -14], [64, 16]] };
+    }
     if (K === "icicle") {
       P("M-8,0 H8 L1,34 Z", "#CFF3FF", { stroke: OL, "stroke-width": 3.5, "stroke-linejoin": "round" });
       return { top: 0, w: 16, h: 34, noLabel: true, outline: [[-8, 34], [-8, 0], [8, 0], [8, 34]] };

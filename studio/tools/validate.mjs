@@ -114,6 +114,24 @@ function collectHits(sheet) {
   for (const h of hits) h.frame = frameOf(tr, h.bar, h.at);
   return hits;
 }
+const ACCEPT_MAX = 3, ACCEPT_FRAMES = 6;
+function acceptList(sheet) {
+  const list = sheet.accept, errors = [], good = [];
+  let count = 0;
+  if (list == null) return { ok: () => false, errors };
+  if (!Array.isArray(list)) return { ok: () => false, errors: ["accept must be a list"] };
+  list.forEach((q, i) => {
+    const e = [], w = `accept[${i}]`;
+    if (q?.check !== "flash.on-beat") e.push(`${w}: only "flash.on-beat" can be accepted (got "${q?.check}")`);
+    if (!Array.isArray(q?.frames) || !q.frames.length || !q.frames.every((f) => Number.isInteger(f) && f > 0)) e.push(`${w}: frames must list the frame numbers`);
+    else count += q.frames.length;
+    if (!isNum(q?.max) || q.max <= 0 || q.max > ACCEPT_MAX) e.push(`${w}: max must be a number up to ${ACCEPT_MAX.toFixed(1)}`);
+    if (e.length) errors.push(...e);
+    else good.push(q);
+  });
+  if (count > ACCEPT_FRAMES) return { ok: () => false, errors: [...errors, `accept lists ${count} frames; the limit is ${ACCEPT_FRAMES} in one Short`] };
+  return { ok: (f, d) => good.some((q) => d <= q.max && q.frames.some((x) => Math.abs(x - f) <= 1)), errors };
+}
 function cameraEvents(sheet) {
   const tr = sheet.track, ev = [];
   for (const b of sheet.bars || []) for (const a of b.do || []) if ((a.act === "camera" || a.act === "cut") && a.to) {
@@ -719,8 +737,11 @@ async function renderQC(file, sheet) {
   const jumpsX = jumps.filter((j) => !inTextWin(j.f));
   const pos = jumpsX.filter((j) => j.d > 0), neg = jumpsX.filter((j) => j.d < 0);
   const excluded = jumpsAll.length - jumpsX.length;
-  const offBeat = pos.filter((j) => !nearBeat(j.f));
-  add(offBeat.length ? "FAIL" : "PASS", "flash.on-beat", `${pos.length} flash jump(s) detected (+ ${neg.length} downward steps ignored${excluded ? `; ${excluded} in card/open/question windows excluded` : ""})` + (offBeat.length ? `; off-beat: ${offBeat.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}` : "; all within +-1 f of a beat frame"));
+  const exc = acceptList(sheet), offAll = pos.filter((j) => !nearBeat(j.f)), accepted = offAll.filter((j) => exc.ok(j.f, j.d));
+  const offBeat = offAll.filter((j) => !accepted.includes(j));
+  const accNote = accepted.length ? `; accepted after review: ${accepted.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}` : "";
+  for (const m of exc.errors) add("FAIL", "accept", m);
+  add(offBeat.length ? "FAIL" : accepted.length ? "WARN" : "PASS", "flash.on-beat", `${pos.length} flash jump(s) detected (+ ${neg.length} downward steps ignored${excluded ? `; ${excluded} in card/open/question windows excluded` : ""})` + (offBeat.length ? `; off-beat: ${offBeat.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}` : accepted.length ? "; all others within +-1 f of a beat frame" : "; all within +-1 f of a beat frame") + accNote);
   const inverts = collectHits(sheet).filter((h) => h.kind === "invert");
   const hits = collectHits(sheet).filter((h) => (h.kind === "flash" || h.kind === "relight") && h.strength >= T.flashStrengthReq);
   const missing = [];
@@ -795,6 +816,9 @@ async function main() {
   }
   const data = loadData(sheet, assetsDir);
   lintSheet(sheet, data);
+  const exc = acceptList(sheet);
+  for (const m of exc.errors) add("FAIL", "accept", m);
+  if (sheet.accept && !exc.errors.length) add("WARN", "accept", `accepted after review: ${sheet.accept.map((q) => `${q.check} at f${q.frames.join(", f")} up to ${q.max}`).join("; ")}`);
   printReport(`SHEET LINT ${sheet.id}`);
   process.exit(exitCode());
 }

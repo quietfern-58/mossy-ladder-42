@@ -174,7 +174,31 @@
           q.x += q.vx;
           q.y += q.vy;
         }
+        var LF = null;
+        (s.lift || []).forEach(function(z) {
+          if (f < z[0] || f >= z[1]) return;
+          if (f === z[0] || z.q == null) {
+            var bd = 1e9;
+            for (i = 0; i < live; i++) {
+              d = Math.hypot(B[i].x - ax, B[i].y - ay - 140);
+              if (d < bd && !B[i].out) {
+                bd = d;
+                z.q = i;
+              }
+            }
+            z.x = B[z.q].x;
+            z.y = B[z.q].y;
+          }
+          var lu = Math.min(1, (f - z[0]) / 7), qr = B[z.q].R * (limp ? 0.82 : 1);
+          lu = lu * (2 - lu);
+          LF = { b: B[z.q], x: z.x + (ax - z.x) * lu, y: z.y + (ay + 80 + qr * 0.97 - z.y) * lu };
+        });
         for (var it = 0; it < 7; it++) for (i = 0; i < live; i++) {
+          if (LF) {
+            LF.b.x = LF.x;
+            LF.b.y = LF.y;
+            LF.b.vx = LF.b.vy = 0;
+          }
           var a = B[i];
           if (!inR && ar > 0 && !a.out) {
             var dx = a.x - ax, dy = (a.y - ay) * 0.72, d = Math.hypot(dx, dy) || 1, m = a.R + ar;
@@ -228,6 +252,11 @@
             a.vy = -Math.abs(a.vy) * (limp ? 0.1 : 0.42);
           }
         }
+        if (LF) {
+          LF.b.x = LF.x;
+          LF.b.y = LF.y;
+          LF.b.vx = LF.b.vy = 0;
+        }
         for (i = 0; i < MAX; i++) {
           q = B[i];
           if (q.on < 0) continue;
@@ -249,7 +278,7 @@
         }
         s.shots.forEach(function(h, i2) {
           var u = (f - h[0]) / 12, tg = B[i2 % Math.max(1, live)];
-          put(shots[i2], "s" + i2, u >= 0 && u < 1 ? { opacity: 1, transform: "translate(" + n1(h[1] + (tg.x - h[1]) * u) + " " + n1(h[2] + (tg.y - h[2]) * u - 60 * Math.sin(Math.PI * u)) + ") scale(1.9)" } : { opacity: 0 }, t);
+          put(shots[i2], "s" + i2, u >= 0 && u < 1 ? { opacity: 1, transform: "translate(" + n1(h[1] + (tg.x - h[1]) * u) + " " + n1(h[2] + (tg.y - h[2]) * u - 60 * Math.sin(Math.PI * u)) + ") scale(" + (0.4 + 1.5 * Math.min(1, u * 1.7)).toFixed(2) + ")" } : { opacity: 0 }, t);
         });
         for (var q2 in nums) put(nums[q2], "n" + q2, { opacity: +q2 === want ? 1 : 0 }, t);
         var vw = s.view ? s.view[Math.min(f, s.view.length - 1)] : [540, 960, 1];
