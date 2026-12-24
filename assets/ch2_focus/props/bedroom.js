@@ -99,7 +99,7 @@
     var ck = s.clock.map(function(q) {
       var g = el("g", { opacity: 0 }, o);
       el("rect", { x: 456, y: 238, width: 148, height: 62, rx: 14, fill: INK, stroke: "#fff", "stroke-width": 5 }, g);
-      txt(g, 530, 284, 44, "#fff", q[1]);
+      txt(g, 530, 283, 40, "#fff", q[1]);
       return g;
     });
     Promise.resolve().then(function() {
@@ -146,10 +146,10 @@
         }
         put(bed2, "b2", { opacity: f >= s.down ? 1 : 0 }, t);
         B.forEach(function(q, w) {
-          var v = Math.round(key(s.charge, f, w + 1)), z = f >= s.big[0] && f < s.big[1] ? 1 + 0.22 * Math.min(1, (f - s.big[0]) / 6, (s.big[1] - f) / 6) : 1, low = v <= 20, bl = low && f % 16 < 8;
+          var v = Math.round(key(s.charge, f, w + 1)), z = f >= s.big[0] && f < s.big[1] ? 1 + 0.13 * Math.min(1, (f - s.big[0]) / 6, (s.big[1] - f) / 6) : 1, low = v <= 20, bl = low && f % 16 < 8;
           put(q.g, "bg" + w, { transform: "translate(" + q.x + " 212) scale(" + z.toFixed(2) + ")" }, t);
           put(q.bar, "bb" + w, { width: Math.max(6, n1((q.w - 28) * v / 100)), fill: low ? bl ? "#FF8CA0" : RED : q.c }, t);
-          if (!q.t[v]) q.t[v] = txt(q.g, 0, 80, 74, "#fff", v + "%", { opacity: 0, stroke: INK, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
+          if (!q.t[v]) q.t[v] = txt(q.g, 0, 80, 66, "#fff", v + "%", { opacity: 0, stroke: INK, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
           if (q.on !== v) {
             if (q.on != null) tl.set(q.t[q.on], { opacity: 0 }, t);
             tl.set(q.t[v], { opacity: 1 }, t);

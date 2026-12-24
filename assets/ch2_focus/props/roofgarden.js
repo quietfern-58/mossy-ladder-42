@@ -98,7 +98,7 @@
       var px = 250 + i * 97 % 420, py = G + 34 - i % 5 * 17 - (Math.abs(px - 460) < 120 ? 14 : 0);
       el("path", { d: "M" + (px - 62) + " " + py + "l22 -20h92l-10 20Z", transform: "rotate(" + (i * 37 % 26 - 13) + " " + px + " " + py + ")", fill: i % 4 ? "#fff" : "#E4F5F1", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, hp);
     }
-    var lx = 96, ly = 900;
+    var lx = 176, ly = 836;
     el("path", { d: "M" + (lx - 40) + " " + G + "V" + (ly - 170) + "Q" + (lx - 40) + " " + (ly - 200) + " " + lx + " " + (ly - 200) + "V" + (ly - 130), fill: "none", stroke: INK, "stroke-width": 18, "stroke-linecap": "round" }, o);
     var gl2 = el("circle", { cx: lx, cy: ly, r: 330, fill: "#F4FFD0", opacity: 0.12 }, o), gl = el("circle", { cx: lx, cy: ly, r: 190, fill: "#F4FFD0", opacity: 0.25 }, o);
     el("path", { d: "M" + (lx - 46) + " " + (ly - 88) + "L" + lx + " " + (ly - 134) + "L" + (lx + 46) + " " + (ly - 88) + "Z", fill: CORAL, stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, o);
@@ -148,7 +148,7 @@
           });
         });
         put(bd, "bd", { opacity: f >= s.down ? 1 : 0 }, t);
-        put(hp, "hp", { opacity: f >= s.heap ? 1 : 0 }, t);
+        put(hp, "hp", { opacity: f >= s.heap + 14 ? 1 : 0 }, t);
       }
     });
     return { w: 1080, h: 1920 };

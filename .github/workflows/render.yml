@@ -91,6 +91,9 @@ jobs:
       WORKERS: ${{ matrix.workers }}
       SECONDS_ONLY: ${{ matrix.seconds }}
     steps:
+      - name: Note the start time
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -149,7 +152,7 @@ jobs:
           node studio/tools/check.mjs "out/$SHEET.mp4" "${args[@]}"
 
       - name: Small AV1 version
-        run: node studio/tools/upload.mjs "out/$SHEET.mp4"
+        run: node studio/tools/upload.mjs "out/$SHEET.mp4" --until $((STARTED + 780))
 
       - name: Summary
         if: always()

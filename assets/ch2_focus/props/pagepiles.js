@@ -91,7 +91,12 @@
         var bl = Math.round(key(s.blank, f, 1)), pn = [Math.round(key(s.pile, f, 1)), Math.round(key(s.pile, f, 2))];
         P.forEach(function(a2, w2) {
           a2.forEach(function(e, i2) {
-            put(e.g, "p" + w2 + i2, { opacity: i2 < pn[w2] && !(hp && !w2) ? 1 : 0 }, t);
+            var fl = !w2 && hp && i2 < pn[0], z = { opacity: i2 < pn[w2] && f < (fl ? s.heap + 15 : 1e9) ? 1 : 0 };
+            if (fl && z.opacity) {
+              var u = Math.max(0, Math.min(1, (f - s.heap - (pn[0] - i2) * 0.08) / 11)), hx = 250 + i2 * 97 % 420, hy = G + 26 - i2 % 5 * 17, y0 = TOP - 2 - (i2 + 0.5) * PH;
+              z.transform = "translate(" + n1((hx - s.px[0]) * u) + " " + n1((hy - y0) * u * u - 70 * u * (1 - u)) + ") rotate(" + n1((i2 * 37 % 26 - 13 - 360 * (i2 % 2)) * u) + " " + s.px[0] + " " + n1(y0) + ")";
+            }
+            put(e.g, "p" + w2 + i2, z, t);
             if (!w2) put(e.t, "q" + i2, { opacity: i2 >= pn[0] - bl ? 0 : 1 }, t);
           });
         });

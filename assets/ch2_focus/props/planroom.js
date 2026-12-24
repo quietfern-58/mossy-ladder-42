@@ -97,11 +97,11 @@
     el("path", { d: "M160 348H800", stroke: "#A9A3BD", "stroke-width": 14, "stroke-linecap": "round" }, o);
     var road = el("path", { stroke: RED, "stroke-width": 14, "stroke-linecap": "round" }, o);
     el("rect", { x: 786, y: 311, width: 148, height: 74, rx: 14, fill: RED, stroke: INK, "stroke-width": 6 }, o);
-    txt(o, 860, 364, 46, "#fff", "00:00");
+    txt(o, 860, 363, 42, "#fff", "00:00");
     var cg = el("g", {}, o);
     el("rect", { x: -110, y: 300, width: 220, height: 96, rx: 18, fill: INK, stroke: "#fff", "stroke-width": 7 }, cg);
     var ck = s.clock.map(function(q) {
-      return txt(cg, 0, 372, 70, "#fff", q[1], { opacity: 0 });
+      return txt(cg, 0, 368, 58, "#fff", q[1], { opacity: 0 });
     });
     var fire = s.fire.map(function(q) {
       var g2 = el("g", { opacity: 0, stroke: q[3], "stroke-width": 8, "stroke-linecap": "round" }, FI);

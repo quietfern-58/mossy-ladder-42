@@ -78,7 +78,7 @@
       else el("path", { d: "M0 -80V-150", stroke: "#8E78E0", "stroke-width": 12 }, g2);
       el("rect", { x: -212, y: -82, width: 424, height: 164, rx: 26, fill: INK, stroke: "#fff", "stroke-width": 9 }, g2);
       s.clock.forEach(function(c3, i2) {
-        faces[i2].push(txt(g2, 0, 46, 132, i2 === s.clock.length - 1 ? LIME : TEAL, c3[1], { opacity: 0 }));
+        faces[i2].push(txt(g2, 0, 41, 116, i2 === s.clock.length - 1 ? LIME : TEAL, c3[1], { opacity: 0 }));
       });
       return g2;
     });
