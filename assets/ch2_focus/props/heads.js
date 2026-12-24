@@ -65,6 +65,11 @@
       var rm = el("g", { "clip-path": "url(#" + uid + "c" + hi + ")" }, g);
       for (i = 0; i < 9; i++) el("path", { d: "M" + (110 + i * 90) + " 150V800", stroke: ari ? "#6F6CB4" : "#6C8D34", "stroke-width": 8 }, rm);
       el("rect", { x: 60, y: 776, width: 820, height: 30, fill: ari ? "#3B3870" : "#48651E" }, rm);
+      r.ex = el("g", { transform: "translate(712 372) rotate(4)" }, rm);
+      el("rect", { x: -88, y: -66, width: 176, height: 132, rx: 8, fill: "#FFF6DF", stroke: INK, "stroke-width": 7 }, r.ex);
+      el("circle", { cx: 0, cy: -66, r: 12, fill: "#FF5F7A", stroke: INK, "stroke-width": 5 }, r.ex);
+      txt(r.ex, 0, -4, 50, INK, "EXAM");
+      txt(r.ex, 0, 48, 50, "#D93A5B", "8:00");
       r.dawn = el("path", { d: CAV, fill: "#FFC9A8", opacity: 0 }, rm);
       if (ari) {
         r.dr = [];
@@ -84,7 +89,7 @@
         });
       } else {
         el("rect", { x: 146, y: 540, width: 126, height: 242, fill: "#26380E", stroke: INK, "stroke-width": 7 }, rm);
-        r.door = el("rect", { x: 146, y: 540, width: 126, height: 242, fill: "#A7C45A", stroke: INK, "stroke-width": 7 }, rm);
+        r.door = el("rect", { x: 146, y: 540, width: 126, height: 242, fill: "#3F5A1C", stroke: INK, "stroke-width": 7 }, rm);
         r.shelf = el("g", {}, rm);
         el("rect", { x: 150, y: 440, width: 250, height: 18, fill: "#C9D98A", stroke: INK, "stroke-width": 5 }, r.shelf);
         r.books = el("g", {}, rm);
@@ -190,6 +195,7 @@
           var r = HD[hi], op = key(h.lid, f), H = 160 * (1 - op) + 8;
           put(r.lid, "lid" + hi, { height: n1(H) }, t);
           put(r.pu, "pu" + hi, { cx: n1(900 + 8 * Math.sin(f / 23 + hi)), cy: n1(474 + 6 * Math.sin(f / 31)) }, t);
+          put(r.ex, "ex" + hi, { opacity: f < h.cards[0][0] ? 1 : 0 }, t);
           put(r.shade, "sh" + hi, { opacity: n1(key(h.dim, f) * 100) / 100 }, t);
           var yw = key(h.yawn, f);
           put(r.mouth, "m" + hi, { d: yw > 0.05 ? "M900 768Q" + n1(930) + " " + n1(768 - 34 * yw) + " 962 764Q940 " + n1(768 + 50 * yw) + " 900 768Z" : key(h.smile, f) > 0.5 ? "M884 748Q914 782 960 762" : "M890 768Q920 760 960 764" }, t);

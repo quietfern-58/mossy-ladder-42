@@ -242,8 +242,8 @@
           put(q.pu, "p" + i, { transform: "translate(" + n1((tx - q.x) / d * 5) + " " + n1((limp && !opn ? 0.9 : (ty - q.y) / d) * 6) + ")" }, t);
         }
         s.shots.forEach(function(h, i2) {
-          var u = (f - h[0]) / 6, tg = B[i2 % Math.max(1, live)];
-          put(shots[i2], "s" + i2, u >= 0 && u < 1 ? { opacity: 1, transform: "translate(" + n1(h[1] + (tg.x - h[1]) * u) + " " + n1(h[2] + (tg.y - h[2]) * u) + ")" } : { opacity: 0 }, t);
+          var u = (f - h[0]) / 12, tg = B[i2 % Math.max(1, live)];
+          put(shots[i2], "s" + i2, u >= 0 && u < 1 ? { opacity: 1, transform: "translate(" + n1(h[1] + (tg.x - h[1]) * u) + " " + n1(h[2] + (tg.y - h[2]) * u - 60 * Math.sin(Math.PI * u)) + ") scale(1.9)" } : { opacity: 0 }, t);
         });
         for (var q2 in nums) put(nums[q2], "n" + q2, { opacity: +q2 === want ? 1 : 0 }, t);
         put(badge, "badge", { transform: "translate(540 390) scale(" + (function() {
