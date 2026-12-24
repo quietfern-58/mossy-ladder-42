@@ -80,7 +80,7 @@
     var zz = [0, 1, 2].map(function(i) {
       return txt(g, 0, 0, 74, TEAL, "Z", { opacity: 0, stroke: INK, "stroke-width": 12, "paint-order": "stroke", "stroke-linejoin": "round" });
     });
-    var sight = el("path", { fill: "none", "stroke-width": 9, "stroke-dasharray": "4 20", "stroke-linecap": "round", opacity: 0 }, g);
+    var sight = el("path", { fill: "none", "stroke-width": 13, "stroke-dasharray": "12 24", "stroke-linecap": "round", opacity: 0 }, g);
     var W = s.hours.map(function(h) {
       var q = el("g", { opacity: 0 }, g), legs = el("path", { stroke: INK, "stroke-width": 10, "stroke-linecap": "round", fill: "none" }, q), b = el("g", {}, q);
       el("circle", { cx: 0, cy: -72, r: 50, fill: "#F6F8FA", stroke: "#FF6F91", "stroke-width": 9 }, b);
