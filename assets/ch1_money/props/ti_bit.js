@@ -44,10 +44,10 @@
       t2.R(x - 9, y + 12, 18, 30, "#1B2036", { rx: 6, stroke: "#FFE27A", "stroke-width": 4 });
       t2.C(x, y + 22, 4, "#E2413B");
     };
-    if (K === "bow") {
+    if (K === "bow" || K === "ribbon") {
       P("M0,-16 q-60,-50 -64,-10 q-2,28 64,10 q60,-50 64,-10 q2,28 -64,10 Z", "#E2413B", st);
       C(0, -16, 12, "#FF7A6B", st);
-      keyd(t, 0, -46);
+      if (K === "bow") keyd(t, 0, -46);
       return box(130, 80);
     }
     if (K === "keys") {

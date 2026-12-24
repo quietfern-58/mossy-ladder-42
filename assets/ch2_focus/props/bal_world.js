@@ -206,6 +206,17 @@
     for (i = -3; i <= 3; i++) el("path", { d: "M" + i * 33 + " -146L" + i * 29 + " 2", stroke: "#D9947C", "stroke-width": 7 }, b);
     el("rect", { x: -142, y: -166, width: 284, height: 30, rx: 14, fill: "#D9947C", stroke: INK, "stroke-width": 8 }, b);
     var hole = el("path", { d: "M60 6L70 -44L92 -30L100 -76L132 -60L116 6Z", fill: "#3A2230", stroke: INK, "stroke-width": 6, opacity: 0 }, b);
+    var RP = (s.bags || []).map(function(q) {
+      var g = el("g", { opacity: 0 }, o);
+      (q.h || []).forEach(function(h) {
+        var d = "M" + h[0] + " " + h[1] + "L" + h[2] + " " + h[3];
+        el("path", { d, stroke: INK, "stroke-width": 17, "stroke-linecap": "round" }, g);
+        el("path", { d, stroke: "#F0D9C8", "stroke-width": 8, "stroke-linecap": "round" }, g);
+        el("circle", { cx: h[2], cy: h[3], r: 11, fill: "none", stroke: INK, "stroke-width": 13 }, g);
+        el("circle", { cx: h[2], cy: h[3], r: 11, fill: "none", stroke: "#DCE5EC", "stroke-width": 6 }, g);
+      });
+      return g;
+    });
     var B = (s.bags || []).map(function(q) {
       var g = el("g", { opacity: 0 }, o);
       bag(g, q.l);
@@ -215,6 +226,7 @@
       put(hole, { opacity: s.dent && f >= s.dent ? 1 : 0 }, t);
       (s.bags || []).forEach(function(q, i2) {
         var u = f - q.on, w = f < 0 ? 0 : 1.6 * Math.sin(f * 0.21 + i2), z = u < 8 ? 1 - 0.14 * Math.sin(Math.PI * Math.max(0, u) / 8) : 1;
+        put(RP[i2], { opacity: f >= q.on && f < q.off ? 1 : 0 }, t);
         put(B[i2], { opacity: f >= q.on && f < q.off ? 1 : 0, transform: "translate(" + q.x + " " + q.y + ") rotate(" + n1((q.r || 0) + w) + ") scale(" + (q.s || 1) + " " + Math.round(z * (q.s || 1) * 100) / 100 + ")" }, t);
       });
     });
