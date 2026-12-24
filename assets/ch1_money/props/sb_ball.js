@@ -81,6 +81,14 @@
         u.R(4, -68, 34, 24, "#1B1420", { rx: 7, stroke: "#E3B54A", "stroke-width": 4 });
         u.P("M-34,-94 V-136 L-16,-114 L0,-142 L16,-114 L34,-136 V-94 Z", "#FFD25A", st);
         var sc = u.P("M-46,-20 Q0,6 46,-20 V4 Q0,28 -46,4 Z", "#E2413B", st), sc2 = u.R(20, 0, 22, 52, "#E2413B", st), c1 = u.R(104, -52, 40, 34, "#FFFFFF", { rx: 5, stroke: OL, "stroke-width": 5 }), c2 = u.P("M144,-46 q18,10 0,22 M116,-62 q-8,-12 0,-22 M132,-62 q-8,-12 0,-22", "none", { stroke: OL, "stroke-width": 4 });
+        var sn = el("g", {}, u.C(0, 0, 0.01, "none").parentNode), v = T(sn);
+        v.P("M-46,-52 q4,-22 24,-20 q14,-10 26,2 q22,-6 38,18 q-10,10 -22,2 q-12,12 -26,2 q-20,10 -40,-4 Z", "#FFFFFF", { stroke: OL, "stroke-width": 4 });
+        v.P("M-26,-24 q10,-12 24,-4 q16,-6 22,6 q-20,12 -46,-2 Z", "#FFFFFF", { stroke: OL, "stroke-width": 4 });
+        v.P("M-32,-132 q8,-12 20,0 Z M10,-112 q10,-10 22,2 Z", "#FFFFFF", { stroke: OL, "stroke-width": 3 });
+        if (hd.snow) {
+          sn.style.opacity = "0";
+          show.push([sn, hd.snow]);
+        } else sn.remove();
         [[sc, hd.scarf], [sc2, hd.scarf], [c1, hd.cup], [c2, hd.cup]].forEach(function(p) {
           p[0].style.opacity = "0";
           show.push([p[0], p[1]]);
@@ -96,7 +104,7 @@
       });
     }
     if (red) (s.load || []).forEach(function(t0, i2) {
-      if (i2 < 6) at(i2 * 77 + 30, 52, 0.42, function(u) {
+      if (i2 < 6) at(i2 * 77 + 30, 54, 0.84, function(u) {
         u.P("M-22,-14 h36 l12,14 l-12,14 h-36 Z", "#FFF6E4", st);
         u.C(12, 0, 5, OL);
         u.R(-14, -5, 18, 9, "#E2413B");

@@ -43,8 +43,7 @@
     };
     var st = { stroke: OL, "stroke-width": 6, "stroke-linejoin": "round" };
     (s.plates || []).forEach(function(p, m) {
-      var g = el("g", {}, k.body), t = T(g), w = p.w, d = "M" + -w / 2 + ",0 H" + w / 2 + " l" + (-6 + 12 * R0(m, 1)) + "," + H * 0.5 + " L" + (w / 2 - 5) + "," + H * (0.85 + 0.2 * R0(m, 2)) + " L" + w * 0.12 + "," + H * (1 + 0.25 * R0(m, 3)) + " L" + -w * 0.25 + "," + H * (0.85 + 0.2 * R0(m, 4)) + " L" + -w / 2 + "," + H * (0.8 + 0.2 * R0(m, 5)) + " l" + (6 - 12 * R0(m, 6)) + ",-24 Z";
-      g.setAttribute("transform", "translate(" + p.x + ",0)");
+      var o = el("g", {}, k.body), g = el("g", { transform: "translate(" + p.x + ",0)" }, o), t = T(g), w = p.w, d = "M" + -w / 2 + ",0 H" + w / 2 + " l" + (-6 + 12 * R0(m, 1)) + "," + H * 0.5 + " L" + (w / 2 - 5) + "," + H * (0.85 + 0.2 * R0(m, 2)) + " L" + w * 0.12 + "," + H * (1 + 0.25 * R0(m, 3)) + " L" + -w * 0.25 + "," + H * (0.85 + 0.2 * R0(m, 4)) + " L" + -w / 2 + "," + H * (0.8 + 0.2 * R0(m, 5)) + " l" + (6 - 12 * R0(m, 6)) + ",-24 Z";
       t.P(d, k.vgrad("#E9FAFF", "#7FC4E4"), { stroke: "#D8F3FF", "stroke-width": 1 });
       var cut = el("g", {}, g);
       T(cut).P(d, "none", { stroke: OL, "stroke-width": 6, "stroke-linejoin": "round" });
@@ -52,10 +51,10 @@
       show(cut, p.cut);
       t.P("M" + (-w / 2 + 16) + ",12 H" + w * 0.1 + " M" + w * 0.2 + ",22 H" + (w / 2 - 18), "none", { stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.9 });
       later(function(tl) {
-        steps(tl, g, p.keys, function(q) {
-          return { x: p.x + q[1], y: q[2], rotation: q[3], svgOrigin: "0 0" };
+        steps(tl, o, p.keys, function(q) {
+          return { x: q[1], y: q[2], rotation: q[3], svgOrigin: p.x + " 0" };
         });
-        if (p.end) tl.set(g, { opacity: 0 }, p.end);
+        if (p.end) tl.set(o, { opacity: 0 }, p.end);
       });
     });
     var F = +s.from, d1 = "M" + F + ",20", x = F;

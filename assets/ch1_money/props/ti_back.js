@@ -53,16 +53,16 @@
         P("M" + (x - h * 0.28) + ",2 L" + x + "," + -h + " L" + (x + h * 0.28) + ",2 Z", "#2A2450");
       }
       R(-1500, 0, 4200, D + 60, k.vgrad("#1F5C86", "#0B1D3D"));
+      R(-432, -92, 170, 14, "#B2763B", st);
+      R(-432, -132, 170, 14, "#B2763B", st);
+      P("M-412,-138 V-28 M-282,-138 V-24", "none", { stroke: OL, "stroke-width": 13 });
+      R(-438, -104, 182, 12, "#FFFFFF", { rx: 6, stroke: OL, "stroke-width": 4 });
       return { top: -1500, noLabel: true, outline: [[-1500, D], [-1500, -1500], [2700, -1500], [2700, D]] };
     }
     P("M-1500,-26 Q-300,-44 -40,-14 Q10,-6 14,30 Q20,150 120,250 Q220,340 420," + (D - 10) + " Q900," + (D - 34) + " 1300," + (D - 4) + " T2700," + (D - 20) + " V" + (D + 1300) + " H-1500 Z", k.vgrad("#C9B6D9", "#2A2450"), st);
     P("M-1500,-26 Q-300,-44 -40,-14 Q10,-6 14,30 Q-10,46 -40,40 Q-400,20 -1500,44 Z", "#FFFFFF", st);
     for (i = 0; i < 26; i++) el("ellipse", { cx: 300 + i * 173 % 2200, cy: D + 60 + i * 97 % 700, rx: 26 + i % 4 * 9, ry: 12 + i % 3 * 5, fill: "#3E3468", opacity: 0.8 }, k.body);
     for (i = 0; i < 6; i++) P("M" + (520 + i * 260) + "," + (D - 16) + " q-14,-34 4,-60 q12,-24 -4,-46", "none", { stroke: "#2F7A6E", "stroke-width": 8, "stroke-linecap": "round", opacity: 0.8 });
-    R(-262, -92, 170, 14, "#B2763B", st);
-    R(-262, -132, 170, 14, "#B2763B", st);
-    P("M-242,-138 V-28 M-112,-138 V-24", "none", { stroke: OL, "stroke-width": 13 });
-    R(-268, -104, 182, 12, "#FFFFFF", { rx: 6, stroke: OL, "stroke-width": 4 });
     return { top: -140, noLabel: true, outline: [[-1500, D], [-1500, -26], [0, -26], [2700, D]] };
   });
 })(typeof window !== "undefined" ? window : globalThis);
