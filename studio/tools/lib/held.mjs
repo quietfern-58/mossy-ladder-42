@@ -1,7 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import { FPS, beatFrames, frameOf, totalFrames } from "./timing.mjs";
-export const HELD = { small: 200, reach: 45, nearStart: 160, stillSec: 0.35, slip: 34, walkSec: 0.25, carry: 190, level: 20, places: ["floor", "wall", "air"] };
+import { propBox } from "./propbox.mjs";
+export const HELD = { small: 260, reach: 28, slip: 26, touch: 10, slow: 330, sec: 0.4, secHand: 0.33, close: 60, trackMax: 3, jump: 120, level: 20, places: ["floor", "wall", "air"], pull: ["tug_pull", "tug_heave"] };
 const inOut = (n) => (k) => k < 0.5 ? 0.5 * (2 * k) ** n : 1 - 0.5 * (2 - 2 * k) ** n;
 const POW = { power1: 2, power2: 3, power3: 4, power4: 5, sine: 2 };
 function easeOf(name) {
@@ -10,31 +9,8 @@ function easeOf(name) {
   const n = POW[m[1]];
   return m[2] === "in" ? (k) => k ** n : m[2] === "out" ? (k) => 1 - (1 - k) ** n : inOut(n);
 }
-function sizer(assetsDir, channelDir) {
-  const catF = path.join(assetsDir, "shared/sets/catalog.json"), cat = fs.existsSync(catF) ? JSON.parse(fs.readFileSync(catF, "utf8")).props || {} : {}, seen = {};
-  const read = (type) => {
-    if (seen[type]) return seen[type];
-    const c = cat[type];
-    if (c) return seen[type] = { w: c.fields?.w?.default, h: c.fields?.h?.default };
-    const base = channelDir && path.join(channelDir, "props", type.split("/").pop());
-    if (base && fs.existsSync(base + ".svg")) {
-      const v = /viewBox="([^"]+)"/.exec(fs.readFileSync(base + ".svg", "utf8"));
-      const [, , w, h] = v ? v[1].split(/[\s,]+/).map(Number) : [];
-      return seen[type] = { w, h, ratio: h / w };
-    }
-    if (base && fs.existsSync(base + ".js")) {
-      const s = fs.readFileSync(base + ".js", "utf8"), n = (k) => +new RegExp(`\\bs\\.${k} \\|\\| (\\d+)`).exec(s)?.[1] || void 0, d = /(\d+) x (\d+)/.exec(s.slice(0, 400));
-      return seen[type] = { w: n("w") ?? (d ? +d[1] : void 0), h: n("h") ?? (d ? +d[2] : void 0) };
-    }
-    return seen[type] = {};
-  };
-  return (p) => {
-    const d = read(String(p.type)), k = p.scale || 1, w = p.w ?? d.w, r = d.ratio || (d.w && d.h ? d.h / d.w : 1);
-    return { w: w && w * k, h: (p.h ?? (p.w ? p.w * r : d.h ?? w)) * k || void 0 };
-  };
-}
 export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, inView = () => true }) {
-  const tr = sheet.track, beat = beatFrames(tr.bpm) / FPS, end = totalFrames(tr) / FPS, P = poses.poses, G = poses.gaits, size = sizer(assetsDir, channelDir);
+  const tr = sheet.track, beat = beatFrames(tr.bpm) / FPS, end = totalFrames(tr) / FPS, P = poses.poses, G = poses.gaits;
   const acts = [];
   for (const b of sheet.bars || []) for (const a of [...b.hit ? [{ act: "hit", at: 1, ...b.hit }] : [], ...b.do || []]) acts.push({ ...a, bar: b.bar, t: frameOf(tr, b.bar, a.at ?? 1) / FPS });
   acts.sort((p, q) => p.t - q.t);
@@ -117,112 +93,247 @@ export function heldCheck(sheet, { poses, variants = {}, assetsDir, channelDir, 
     };
     return f;
   });
-  const things = (sheet.props || []).map((p) => Object.assign(body(p), size(p))), ids = new Map([...things, ...figs].map((b) => [b.id, b]));
-  const levels = figs.flatMap((f) => [{ y: f.o.y, a: f.o.x, b: f.o.x }, ...f.mv.flatMap((m, i) => [...(f.mv[i + 1]?.t0 ?? end) - m.t1 > 0.3 ? [{ y: m.y1, a: m.x1, b: m.x1 }] : [], ...m.gait && Math.abs(m.y1 - m.y0) < 10 ? [{ y: m.y1, a: Math.min(m.x0, m.x1), b: Math.max(m.x0, m.x1) }] : []])]);
-  const ground = Math.max(...levels.map((l) => l.y), -Infinity);
-  const bad = [], found = [];
-  for (const p of things) {
-    const says = [{ t: -1, on: p.o.on, by: p.o.held_by, start: true }, ...p.mine.filter((a) => (a.act === "move" || a.act === "spawn") && ("on" in a || "held_by" in a)).map((a) => ({ t: a.t, until: a.act === "move" ? a.t + (a.beats || 0) * beat : a.t, on: a.on, by: a.held_by, bar: a.bar }))].filter((s) => typeof s.on === "string" || typeof s.by === "string" || !s.start);
-    for (const s of says) {
-      if (typeof s.on === "string" && !HELD.places.includes(s.on) && !ids.has(s.on)) bad.push({ id: p.id, bar: s.bar, msg: `"on": "${s.on}" is not a prop, a cast member, ${HELD.places.join(", ")}` });
-      if (typeof s.by === "string" && !figs.some((f) => f.id === s.by)) bad.push({ id: p.id, bar: s.bar, msg: `"held_by": "${s.by}" is not a cast member` });
+  const N = Math.round(end * FPS), cutAt = new Set(acts.filter((a) => a.act === "cut" || a.act === "camera" && !(a.beats > 0.1)).flatMap((a) => {
+    const f = Math.round(a.t * FPS);
+    return [f - 1, f, f + 1];
+  }));
+  const dist = (b, x, y, hx, hy) => Math.hypot(Math.max(x + b.l - hx, hx - x - b.r, 0), Math.max(y + b.t - hy, hy - y - b.b, 0));
+  for (const f of figs) {
+    f.H = [];
+    f.P = [];
+    f.V = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / FPS;
+      f.V.push(f.seen(t));
+      f.P.push(f.at(t));
+      f.H.push(f.hands(t));
     }
-    if (!(p.w <= HELD.small && p.h <= HELD.small)) continue;
-    if (!p.mv.some((m) => Math.hypot(m.x1 - m.x0, m.y1 - m.y0) > 40)) continue;
-    const told = (t, x, y) => {
-      const s = says.filter((q) => q.t <= t).at(-1);
-      if (!s) return false;
-      if (t < (s.until ?? 0)) return true;
-      const f = typeof s.by === "string" && ids.get(s.by);
-      if (f?.hands) {
-        const [cx, cy] = f.at(t);
-        return Math.abs(x - cx) < 190 * f.S + p.w / 2 && y > cy - 420 * f.S && y - p.h < cy + 20;
+    f.K = Math.max(1, f.S);
+  }
+  const things = [];
+  for (const p of sheet.props || []) {
+    const b = propBox(p, assetsDir, channelDir), th = Object.assign(body(p), { box: b, floats: p.floats });
+    if (!b) continue;
+    th.big = b.r - b.l > HELD.small || b.b - b.t > HELD.small * 1.4;
+    th.X = [];
+    th.V = [];
+    for (let i = 0; i <= N; i++) {
+      th.X.push(th.at(i / FPS));
+      th.V.push(th.seen(i / FPS));
+    }
+    things.push(th);
+  }
+  const EFFECT = /splash|foam|wave|dust|spark|smoke|steam|crumb|glow|light|spot|beam|sea|water|shadow|chalk|lines?$|dim|sun|cloud|eyes|mood|flame/i;
+  const isRow = (r) => Array.isArray(r) && r.length >= 3 && r.slice(0, 3).every((v) => typeof v === "number");
+  const addTrack = (p, name, rows, on, off) => {
+    if (EFFECT.test(name)) return;
+    const X = [], V = [];
+    let j = 0;
+    const k = p.scale || 1;
+    for (let i = 0; i <= N; i++) {
+      while (rows[j + 1] && rows[j + 1][0] <= i) j++;
+      const a = rows[j], b = rows[j + 1], u = b && i >= a[0] ? (i - a[0]) / Math.max(1, b[0] - a[0]) : 0;
+      X.push([(p.x || 0) + k * (a[1] + (b ? (b[1] - a[1]) * u : 0)), (p.y || 0) + k * (a[2] + (b ? (b[2] - a[2]) * u : 0))]);
+      V.push(i >= (on ?? rows[0][0]) && i < (off ?? Infinity));
+    }
+    const root = name.split("[")[0], fl = p.floats && typeof p.floats === "object" && !Array.isArray(p.floats) ? p.floats[name] ?? p.floats[root] : p.floats;
+    things.push({ id: `${p.id}.${name}`, o: p, X, V, mine: [], mv: [], track: true, floats: fl, box: { l: -35, r: 35, t: -35, b: 35 } });
+  };
+  for (const p of sheet.props || []) for (const [key, v] of Object.entries(p)) {
+    if (!Array.isArray(v) || !v.length) continue;
+    const rising = (R) => R.length > 1 && R.every((r, i) => isRow(r) && Number.isInteger(r[0]) && (!i || r[0] > R[i - 1][0]));
+    if (rising(v)) addTrack(p, key, v);
+    else v.forEach((o, i) => {
+      if (!o || typeof o !== "object" || !Array.isArray(o.k)) return;
+      if (rising(o.k)) addTrack(p, `${key}[${i}]`, o.k, o.on, o.off);
+      else if (Number.isInteger(o.f0) && o.k.length > 1 && o.k.every((r) => Array.isArray(r) && typeof r[0] === "number" && typeof r[1] === "number")) addTrack(p, `${key}[${i}]`, o.k.map((r, n) => [o.f0 + n, r[0], r[1]]), o.f0, o.f0 + o.k.length);
+    });
+  }
+  const ids = new Map([...things.filter((t) => !t.track), ...figs].map((b) => [b.id, b])), bad = [], found = [];
+  const onStage = (f, i, x, y) => f.V[i] && inView(i, x, y);
+  const levels = figs.flatMap((f) => [{ y: f.o.y, a: f.o.x, b: f.o.x, i: 0 }, ...f.mv.flatMap((m, i) => [...(f.mv[i + 1]?.t0 ?? end) - m.t1 > 0.3 ? [{ y: m.y1, a: m.x1, b: m.x1, i: Math.round(m.t1 * FPS) }] : [], ...m.gait && Math.abs(m.y1 - m.y0) < 10 ? [{ y: m.y1, a: Math.min(m.x0, m.x1), b: Math.max(m.x0, m.x1), i: Math.round(m.t1 * FPS) }] : []])]);
+  const same = (a, b, i) => {
+    const p = a[i], q = b[i];
+    return p && q ? [p, q] : null;
+  };
+  for (const p of things) {
+    const { X, V, box: b } = p, v = (i) => i > 0 && i < N ? Math.hypot(X[i + 1][0] - X[i - 1][0], X[i + 1][1] - X[i - 1][1]) * FPS / 2 : 0;
+    p.by = new Array(N + 1).fill(null);
+    p.near = new Array(N + 1).fill(null);
+    if (!p.big) for (const f of figs) for (let i = 0; i <= N; i++) {
+      if (!V[i] || !f.V[i]) continue;
+      const [x, y] = X[i];
+      if (Math.abs(f.P[i][0] - x) > 700 * f.K) continue;
+      const H = f.H[i], span = (get, i0, i1) => {
+        let lx = 1e9, hx = -1e9, ly = 1e9, hy = -1e9;
+        for (let j = Math.max(0, i0); j <= Math.min(N, i1); j++) {
+          if (!V[j]) continue;
+          const q = get(f.H[j]);
+          lx = Math.min(lx, q[0] - X[j][0]);
+          hx = Math.max(hx, q[0] - X[j][0]);
+          ly = Math.min(ly, q[1] - X[j][1]);
+          hy = Math.max(hy, q[1] - X[j][1]);
+        }
+        return Math.hypot(hx - lx, hy - ly);
+      }, keeps = (get) => Math.min(span(get, i - 5, i), span(get, i, i + 5));
+      for (const k of [0, 1]) {
+        const d = dist(b, x, y, H[k][0], H[k][1]);
+        if (!p.near[i] || d < p.near[i].d) p.near[i] = { d, who: f.id };
+        if (!p.by[i] && d <= HELD.reach * f.K && keeps((h) => h[k]) <= HELD.slip * f.K) p.by[i] = f.id;
       }
-      if (typeof s.on !== "string") return false;
-      if (s.on === "air") return true;
-      const b = ids.get(s.on), t0 = Math.max(0, s.until ?? 0), [x0, y0] = p.at(t0), [bx, by0] = b ? b.at(t) : [0, 0], [b0x, b0y] = b ? b.at(t0) : [0, 0];
-      return (!b || b.seen(t)) && Math.hypot(x - x0 - (bx - b0x), y - y0 - (by0 - b0y)) < 14;
-    };
-    const rests = (t, x, y, side) => {
-      if (y >= ground - HELD.level || levels.some((l) => Math.abs(l.y - y) <= HELD.level && x > l.a - side && x < l.b + side)) return true;
-      return things.some((q) => {
-        if (q === p || !q.w || !q.h || !q.seen(t)) return false;
-        const [qx, qy] = q.at(t);
-        if (Math.abs(x - qx) > q.w / 2 + 10) return false;
-        const top = qy - q.h, little = q.w <= 260 && q.h <= 260;
-        return y >= top - 14 && y <= (little ? qy + 6 : top + 30);
-      });
-    };
-    const reach = (f, H, x, y) => Math.min(...H.map(([hx, hy]) => Math.max(Math.abs(hx - x) - p.w / 2, 0) + Math.max(y - p.h * 1.35 - hy, hy - y, 0))) / Math.max(1, f.S);
-    let still = 0, since = 0, open = null, home = null;
-    const slip = /* @__PURE__ */ new Map();
-    let walkOpen = null;
-    for (let fr = 0; fr < end * FPS; fr += 2) {
-      const t = fr / FPS, dt = 2 / FPS, [x, y] = p.at(t), [nx, ny] = p.at(t + dt), slow = Math.hypot(nx - x, ny - y) / dt < 60;
-      if (!home && p.seen(t)) home = { x, y, free: !figs.some((f) => f.seen(t) && reach(f, f.hands(t), x, y) <= HELD.nearStart) };
-      if (!p.seen(t) || !inView(fr, x, y - p.h / 2) || told(t, x, y) || rests(t, x, y, slow ? 600 : 200)) {
-        still = 0;
-        open = null;
-        slip.clear();
-        walkOpen = null;
+      if (!p.by[i] && dist(b, x, y, H.head[0], H.head[1]) <= 34 * f.K && keeps((h) => h.head) <= HELD.slip * f.K) p.by[i] = f.id;
+    }
+    for (let i = 0; i <= N; ) {
+      if (!p.by[i]) {
+        i++;
         continue;
       }
-      let near = Infinity, who = null, walker = null, worn = false;
-      for (const f of figs) {
-        if (!f.seen(t)) continue;
-        const [cx, cy] = f.at(t);
-        if (Math.abs(cx - x) > 700 * f.S) continue;
-        const H = f.hands(t), g = f.gaitAt(t), v = reach(f, H, x, y);
-        if (v < near) {
-          near = v;
-          who = f.id;
+      let j = i;
+      while (j <= N && p.by[j]) j++;
+      if (j - i < HELD.touch && i && j <= N && V[i - 1] && V[j] && v(i - 1) < HELD.slow && v(j) < HELD.slow) for (let q = i; q < j; q++) p.by[q] = null;
+      i = j;
+    }
+    let run = 0, x0 = null;
+    p.handled = false;
+    for (let i = 0; i <= N; i++) {
+      if (p.by[i] && V[i]) {
+        if (!run) x0 = X[i];
+        run++;
+        if (run >= 5 && Math.hypot(X[i][0] - x0[0], X[i][1] - x0[1]) > 40) {
+          p.handled = true;
+          break;
         }
-        if (p.w >= 55 * f.S && Math.abs(H.head[0] - x) < 45 * f.S && y > H.head[1] - 60 * f.S && y < H.head[1] + 60 * f.S) {
-          near = 0;
-          who = f.id;
-          worn = true;
-        }
-        if (g && !slow && Math.abs(cx - x) < 170 * f.S && cy - y > 40 && cy - y < 460 * f.S) {
-          const [fx, fy] = f.at(t + dt);
-          const go = Math.hypot(fx - cx, fy - cy), along = go && ((nx - x) * (fx - cx) + (ny - y) * (fy - cy)) / go;
-          if (go && along > 0.25 * go && along < 2.2 * go) walker = { f, H };
-        }
-      }
-      if (home.free && Math.hypot(x - home.x, y - home.y) < 14) {
-        still = 0;
-        open = null;
-        continue;
-      }
-      if (walker && !worn && near < HELD.carry) {
-        const L = slip.get(walker.f.id) || slip.set(walker.f.id, []).get(walker.f.id);
-        L.push([t, ...walker.H.flatMap(([hx, hy]) => [hx - x, hy - y])]);
-        while (L.length && t - L[0][0] > Math.max(HELD.walkSec, beat)) L.shift();
-        const span = (c) => Math.max(...L.map((r) => r[c])) - Math.min(...L.map((r) => r[c]));
-        const slide = Math.min(Math.hypot(span(1), span(2)), Math.hypot(span(3), span(4))) / walker.f.S;
-        if (t - L[0][0] >= HELD.walkSec && slide > HELD.slip) {
-          if (walkOpen) {
-            walkOpen.to = t;
-            walkOpen.px = Math.max(walkOpen.px, slide);
-          } else found.push(walkOpen = { kind: "walk", id: p.id, who: walker.f.id, from: L[0][0], to: t, px: slide });
-        }
-      } else {
-        slip.clear();
-        walkOpen = null;
-      }
-      if (slow && near > HELD.reach) {
-        if (!still) since = t;
-        still += dt;
-        if (still > HELD.stillSec) {
-          if (open) {
-            open.to = t + dt;
-            open.px = Math.min(open.px, near);
-          } else found.push(open = { kind: "still", id: p.id, who, from: since, to: t + dt, px: near });
-        }
-      } else {
-        still = 0;
-        open = null;
+      } else run = 0;
+    }
+    p.v = v;
+  }
+  const spots = [];
+  for (const p of things) if (!p.big) {
+    let a = null;
+    for (let i = 0; i <= N + 1; i++) {
+      const ok = i <= N && p.V[i] && !p.by[i] && (a == null || Math.hypot(p.X[i][0] - p.X[a][0], p.X[i][1] - p.X[a][1]) < 1.5);
+      if (ok && a == null) a = i;
+      else if (!ok && a != null) {
+        if (i - a >= 8) spots.push({ id: p.id, x: p.X[a][0], y: p.X[a][1] + p.box.b, n: i - a });
+        a = i <= N && p.V[i] && !p.by[i] ? i : null;
       }
     }
   }
-  return { found: found.sort((a, b) => a.from - b.from), bad };
+  const leap = (X, V, i, view) => V[i] && V[i - 1] && Math.hypot(X[i][0] - X[i - 1][0], X[i][1] - X[i - 1][1]) > HELD.jump && inView(i, ...X[i]);
+  const change = [];
+  for (let i = 1; i <= N; i++) if (figs.some((f) => leap(f.P, f.V, i)) || things.filter((q) => leap(q.X, q.V, i)).length > 2) change[i - 1] = change[i] = change[i + 1] = true;
+  for (const p of things) {
+    const { X, V, box: b } = p, says = [{ i: -1, on: p.o.on, by: p.o.held_by, start: true }, ...p.mine.filter((a2) => (a2.act === "move" || a2.act === "spawn") && ("on" in a2 || "held_by" in a2)).map((a2) => ({ i: Math.round(a2.t * FPS), until: Math.round((a2.act === "move" ? a2.t + (a2.beats || 0) * beat : a2.t) * FPS), on: a2.on, by: a2.held_by, bar: a2.bar }))].filter((s) => typeof s.on === "string" || typeof s.by === "string" || !s.start);
+    if (!p.track) for (const s of says) {
+      if (typeof s.on === "string" && !HELD.places.includes(s.on) && !ids.has(s.on)) bad.push({ id: p.id, bar: s.bar, msg: `"on": "${s.on}" is not a prop, a cast member, ${HELD.places.join(", ")}` });
+      if (typeof s.by === "string" && !figs.some((f) => f.id === s.by)) bad.push({ id: p.id, bar: s.bar, msg: `"held_by": "${s.by}" is not a cast member` });
+    }
+    if (p.big || p.floats === true || p.track && !p.handled) continue;
+    if (!p.track && !p.mv.some((m) => Math.hypot(m.x1 - m.x0, m.y1 - m.y0) > 40)) continue;
+    const free = (i) => Array.isArray(p.floats) && p.floats.some(([a2, z2]) => i / FPS >= a2 && i / FPS <= z2);
+    let anchor = 0;
+    const told = (i) => {
+      if (p.track) return false;
+      const s = says.filter((q) => q.i <= i).at(-1);
+      if (!s) return false;
+      if (i < (s.until ?? 0)) return true;
+      const [x, y] = X[i], f = typeof s.by === "string" && ids.get(s.by);
+      if (f?.H) {
+        const [cx, cy] = f.P[i];
+        return Math.abs(x - cx) < 190 * f.S + (b.r - b.l) / 2 && y > cy - 420 * f.S && y + b.t < cy + 20;
+      }
+      if (typeof s.on !== "string") return false;
+      if (s.on === "air") return true;
+      const o = ids.get(s.on), at = (q, j2) => q.P?.[j2] ?? q.X[j2], j = Math.max(0, s.until ?? 0, s.start ? anchor : 0), [ox, oy] = o ? at(o, i) : [0, 0], [px2, py] = o ? at(o, j) : [0, 0];
+      return (!o || o.V[i]) && Math.hypot(x - X[j][0] - (ox - px2), y - X[j][1] - (oy - py)) < 14;
+    };
+    const rests = (i, slow) => {
+      const x = X[i][0] + (b.l + b.r) / 2, y = X[i][1] + b.b, side = slow ? 600 : 200;
+      if (levels.some((l) => (p.track ? l.y - y > -HELD.level - 35 && l.y - y < 90 : Math.abs(l.y - y) <= HELD.level) && x > l.a - side && x < l.b + side)) return true;
+      if (slow && p.v(i) < 4) {
+        const L = spots.filter((s) => Math.abs(s.y - y) <= 6);
+        if (L.some((s) => s.id !== p.id && Math.abs(s.x - x) < 900) || L.filter((s) => s.id === p.id && Math.abs(s.x - X[i][0]) < 4).reduce((n, s) => n + s.n, 0) >= 3 * FPS) return true;
+      }
+      return things.some((q) => {
+        if (q === p || q.track !== p.track && !q.box || !q.V[i] || q.floats === true) return false;
+        const [qx, qy] = q.X[i];
+        if (x < qx + q.box.l - 10 || x > qx + q.box.r + 10) return false;
+        const top = qy + q.box.t, little = !q.big;
+        if (q.box.r - q.box.l > 1500 || q.track && !p.track) return false;
+        return y >= top - 14 && y <= (little ? qy + q.box.b + 6 : top + 30) && (!little || q.by[i] || !p.by[i]) && !(little && p.track && q.track && y < qy - 5);
+      });
+    };
+    let a = null, z = 0, px = Infinity, who = null, home = null;
+    const close = () => {
+      const beside = (i) => {
+        for (let j = i - 15; j <= i + 15; j++) if (p.by[j]) return true;
+        return false;
+      };
+      if (a != null && z - a + 1 >= (px <= HELD.reach * 1.5 ? HELD.secHand : HELD.sec) * FPS && (p.handled || px <= HELD.close) && !(p.track && (z - a > HELD.trackMax * FPS || !beside(a) && !beside(z)))) found.push({ kind: "air", id: p.id, who, from: a / FPS, to: (z + 1) / FPS, px });
+      a = null;
+      px = Infinity;
+      who = null;
+    };
+    for (let i = 0; i <= N; i++) {
+      if (i && Math.hypot(X[i][0] - X[i - 1][0], X[i][1] - X[i - 1][1]) > 1500) {
+        anchor = i;
+        home = null;
+      }
+      const [x, y] = X[i], view = V[i] && inView(i, x + (b.l + b.r) / 2, y + (b.t + b.b) / 2);
+      if (i > 1 && i < N - 1 && p.handled && view && V[i - 1] && !cutAt.has(i) && !change[i] && !free(i)) {
+        const d = Math.hypot(x - X[i - 1][0], y - X[i - 1][1]), va = Math.hypot(X[i - 1][0] - X[i - 2][0], X[i - 1][1] - X[i - 2][1]), vb = Math.hypot(X[i + 1][0] - x, X[i + 1][1] - y);
+        if (d > HELD.jump && d < 1500 && va < d / 3 && vb < d / 3 && inView(i - 1, ...X[i - 1])) found.push({ kind: "jump", id: p.id, from: i / FPS, to: i / FPS, px: d });
+      }
+      if (!home && V[i]) home = { x, y, free: !(p.near[i]?.d <= 160) };
+      const speed = p.v(i), slow = speed < HELD.slow, up = !view || p.by[i] || !slow || free(i) || home?.free && Math.hypot(x - home.x, y - home.y) < 14 || told(i) || rests(i, speed < 60);
+      if (!up) {
+        if (a == null) a = i;
+        z = i;
+        if (p.near[i] && p.near[i].d < px) {
+          px = p.near[i].d;
+          who = p.near[i].who;
+        }
+      } else if (a != null && (!view || i - z > 2)) close();
+    }
+    close();
+  }
+  const boxOf = (g, i) => dist.bind(null, { l: -45 * g.S, r: 45 * g.S, t: -400 * g.S, b: 0 }, ...g.P[i]);
+  const rope = (q) => /line|rope|chain|cable|leash|string|wire/i.test(`${q.o.type}:${q.o.kind || ""}`), graspable = things.filter((q) => (!q.track || q.handled) && q.box.r - q.box.l < 700);
+  for (const f of figs) {
+    const empty = [];
+    for (const s of f.mine.filter((q) => q.act === "pose" && HELD.pull.includes(q.pose) && !q.grips)) {
+      const next = f.mine.find((q) => q.t > s.t && (q.act === "pose" || q.act === "move" && q.gait && q.gait !== "none")), i0 = Math.round((s.t + 0.12) * FPS), i1 = Math.min(N, Math.round((next?.t ?? end) * FPS));
+      const gap = (q, i) => Math.min(...[f.H[i][0], f.H[i][1]].map(([hx, hy]) => q.H ? Math.min(boxOf(q, i)(hx, hy), ...[q.H[i][0], q.H[i][1]].map(([gx, gy]) => Math.hypot(gx - hx, gy - hy))) : dist(q.box, ...q.X[i], hx, hy)));
+      for (let i = i0; i < i1; i++) {
+        if (!f.V[i] || !inView(i, ...f.P[i])) continue;
+        let d = Infinity, w = null, mate = false, cord = false;
+        for (const q of [...figs, ...graspable]) {
+          if (q === f || !q.V[i]) continue;
+          if (!q.H && rope(q) && inView(i, ...q.X[i])) cord = true;
+          const g = gap(q, i);
+          if (q.H && g < 320 * f.K) mate = true;
+          if (g < d) {
+            d = g;
+            w = q.id;
+          }
+        }
+        if (d > 45 * f.K && mate && !cord) empty.push({ i, d, w });
+      }
+    }
+    for (let a = 0, longest = null; a <= empty.length; ) {
+      if (a === empty.length) {
+        if (longest) found.push(longest);
+        break;
+      }
+      let z = a;
+      while (z + 1 < empty.length && empty[z + 1].i - empty[z].i <= 6) z++;
+      if (z - a + 1 >= HELD.sec * FPS) {
+        const m = empty.slice(a, z + 1).reduce((p, q) => q.d < p.d ? q : p);
+        if (longest) longest.more = (longest.more || 0) + 1;
+        else longest = { kind: "pull", id: f.id, who: m.w, from: empty[a].i / FPS, to: (empty[z].i + 1) / FPS, px: m.d };
+      }
+      a = z + 1;
+    }
+  }
+  return { found: found.sort((p, q) => p.from - q.from), bad };
 }

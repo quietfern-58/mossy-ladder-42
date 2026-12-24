@@ -386,10 +386,15 @@ function lintSheet(sheet, data) {
       const { found, bad } = heldCheck(sheet, { poses: data.rig, variants: data.variantDefs, assetsDir: data.assetsDir, channelDir: data.channelDir, inView });
       for (const b of bad) warn("prop.held", `${b.bar ? `bar ${b.bar}: ` : ""}prop "${b.id}": ${b.msg}`);
       const span = (l) => l.slice(0, 4).map((h) => `${h.from.toFixed(1)}-${h.to.toFixed(1)} s`).join(", ") + (l.length > 4 ? ` and ${l.length - 4} more` : "");
+      const near = (l) => {
+        const h = l.reduce((p2, q) => q.px < p2.px ? q : p2);
+        return h.who && isFinite(h.px) ? `nearest hand ${h.who}, ${Math.round(h.px)} px` : "no hand near";
+      };
       for (const id of new Set(found.map((h) => h.id))) {
-        const walk = found.filter((h) => h.id === id && h.kind === "walk"), still = found.filter((h) => h.id === id && h.kind === "still");
-        if (walk.length) warn("prop.held", `"${id}" moves beside ${walk[0].who}, who walks, but the swinging hand slides ${Math.round(Math.max(...walk.map((h) => h.px)))} px out of it (${span(walk)}). Make it follow the hand, or say "held_by": "${walk[0].who}" if it is worn or carried another way`);
-        if (still.length) warn("prop.held", `"${id}" hangs in the air with no hand on it (${span(still)}; nearest hand ${still[0].who ? `${still[0].who}, ${Math.round(Math.min(...still.map((h) => h.px)))} px` : "far away"}). Look at a still. If it rests on something, say "on": "<prop id>" (or "floor", "wall", "air") or "held_by": "<cast id>"`);
+        const of = (kind) => found.filter((h) => h.id === id && h.kind === kind), air = of("air"), jump = of("jump"), pull = of("pull");
+        if (air.length) warn("prop.held", `"${id}" hangs or drifts in the air with nobody holding it (${span(air)}; ${near(air)}). Look at a still. If it is meant: "on": "<prop id>" | "floor" | "wall" | "air", "held_by": "<cast id>", or "floats": true`);
+        if (jump.length) warn("prop.jump", `"${id}" is suddenly somewhere else, without a cut (${jump.slice(0, 5).map((h) => `${h.from.toFixed(2)} s, ${Math.round(h.px)} px`).join("; ")}${jump.length > 5 ? `; and ${jump.length - 5} more` : ""}). Look at the stills before and after`);
+        for (const h of pull) warn("prop.pull", `${id} pulls, but the hands touch nothing (${span([h])}${h.more ? ` and ${h.more} more` : ""}; nearest is ${h.who}, ${Math.round(h.px)} px away). If the scene draws a rope there, put "grips": "rope" on the pose`);
       }
     } catch (e) {
       warn("prop.held", "floating-prop check skipped: " + e.message);
