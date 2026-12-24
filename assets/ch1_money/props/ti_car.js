@@ -79,7 +79,7 @@
     }
     later(function(tl) {
       steps(tl, G, s.keys, function(q) {
-        return { x: q[1], y: q[2], rotation: q[3], svgOrigin: "0 -60" };
+        return { attr: { transform: "translate(" + q[1] + " " + q[2] + ") rotate(" + q[3] + " 0 -60)" } };
       });
     });
     return { top: -160, w: 390, h: 160, noLabel: true, outline: [[-195, 0], [-195, -110], [195, -110], [195, 0]] };

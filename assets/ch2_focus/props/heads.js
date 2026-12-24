@@ -269,6 +269,13 @@
         put(cur, "cur", { transform: "translate(0 " + n1(-(mid + 800) * cz * cz) + ")", opacity: cz >= 1 ? 0 : 1 }, t);
         put(ph, "ph", { opacity: f >= s.phone[0] && f < s.phone[1] ? 1 : 0, transform: "translate(" + n1(hA.x + 960 + (f < s.phone[0] + 40 ? 5 * Math.sin(f * 2.4) : 0)) + " " + (hA.y + 960) + ")" }, t);
         var u = Math.min(1, Math.max(0, (f - s.pair[0]) / 9)), v = Math.min(1, Math.max(0, (f - s.pair[1]) / 8)), X1 = hA.x + 300 + 300 * u, Y1 = hA.y + 560 - 70 * u, X2 = hA.x + 300 + 400 * v, Y2 = hA.y + 640 - 100 * v;
+        if (s.pairTo) {
+          var h1 = Math.min(1, Math.max(0, (f - s.pair[1]) / 6)), wv = 4 * Math.sin(f / 5) * h1;
+          X1 += (s.pairTo[0] - X1) * h1;
+          Y1 += (key(s.pairTo[2], f) - Y1) * h1 + wv;
+          X2 += (s.pairTo[1] - X2) * v;
+          Y2 += (key(s.pairTo[2], f) - Y2) * v - wv;
+        }
         put(pr, "pr", { opacity: f >= s.pair[0] && f < s.pair[2] ? 1 : 0 }, t);
         put(pA, "pA", { transform: "translate(" + n1(X1) + " " + n1(Y1) + ") scale(1.5) rotate(-6)" }, t);
         put(pB, "pB", { transform: "translate(" + n1(X2) + " " + n1(Y2) + ") scale(1.5) rotate(9)" }, t);
@@ -280,6 +287,8 @@
   S.registerProp("ch2_focus/headfront", function(s, k) {
     var o = k.body, h = s.heads[1], fr = el("g", { opacity: 0 }, o), i;
     for (i = 0; i < 15; i++) page(el("g", { transform: "translate(" + (h.x + s.bury[2] - 170 + i % 8 * 50 - (i > 7 ? -25 : 0)) + " " + (h.y + 762 - (i > 7 ? 44 : 0)) + ") rotate(" + (i * 41 % 33 - 16) + ")" }, fr), i, 1);
+    var bl = s.blanket, bp = el("path", { fill: "#56627E", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round", opacity: 0 }, o), bf = el("path", { fill: "none", stroke: "#7C89A8", "stroke-width": 6, "stroke-linecap": "round", opacity: 0 }, o);
+    var HELD = [[-74, 0], [74, 0], [92, 196], [-92, 196]], LAID = [[-126, -66], [104, -60], [136, 0], [-146, 0]];
     Promise.resolve().then(function() {
       var tl = root.__timelines && root.__timelines.main;
       if (!tl) return;
@@ -287,6 +296,18 @@
       for (var f = 0; f < T.totalFrames; f++) {
         var t = Math.max(0, f / FPS - 6e-4);
         put(fr, "fr", { opacity: f >= s.bury[0] && f < s.bury[1] ? 1 : 0 }, t);
+        if (!bl) continue;
+        if (f < bl.from) {
+          put(bp, "bp", { opacity: 0 }, t);
+          continue;
+        }
+        var u = Math.min(1, Math.max(0, (f - bl.down[0]) / (bl.down[1] - bl.down[0]))), e = u * u * (3 - 2 * u), br = 9 * Math.sin((f - bl.down[1]) / 5) * u, sw = 7 * Math.sin(f / 3) * (1 - u), q = HELD.map(function(c, i2) {
+          return [bl.held[0] + c[0] + (i2 > 1 ? sw : 0) + (bl.on[0] + LAID[i2][0] - bl.held[0] - c[0]) * e, bl.held[1] + c[1] + (bl.on[1] + LAID[i2][1] - bl.held[1] - c[1]) * e - (i2 < 2 ? br : 0)];
+        }), P2 = function(a) {
+          return n1(a[0]) + " " + n1(a[1]);
+        }, mx = (q[0][0] + q[1][0]) / 2, my = (q[0][1] + q[1][1]) / 2;
+        put(bp, "bp", { opacity: 1, d: "M" + P2(q[0]) + "Q" + n1(mx) + " " + n1(my + 26 - 60 * e - br) + " " + P2(q[1]) + "L" + P2(q[2]) + "Q" + n1((q[2][0] + q[3][0]) / 2) + " " + n1(q[2][1] + 14 * (1 - e)) + " " + P2(q[3]) + "Z" }, t);
+        put(bf, "bf", { opacity: 1, d: "M" + n1(q[0][0] * 0.7 + q[1][0] * 0.3) + " " + n1(my + 34 - 26 * e - br) + "L" + n1(q[3][0] * 0.7 + q[2][0] * 0.3) + " " + n1(q[3][1] - 26) + "M" + n1(q[0][0] * 0.35 + q[1][0] * 0.65) + " " + n1(my + 34 - 26 * e - br) + "L" + n1(q[3][0] * 0.35 + q[2][0] * 0.65) + " " + n1(q[3][1] - 26) }, t);
       }
     });
     return { top: 0, outline: [[0, 0], [1480, 0], [1480, 3100], [0, 3100]] };

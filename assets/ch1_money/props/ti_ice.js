@@ -52,7 +52,7 @@
       t.P("M" + (-w / 2 + 16) + ",12 H" + w * 0.1 + " M" + w * 0.2 + ",22 H" + (w / 2 - 18), "none", { stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.9 });
       later(function(tl) {
         steps(tl, o, p.keys, function(q) {
-          return { x: q[1], y: q[2], rotation: q[3], svgOrigin: p.x + " 0" };
+          return { attr: { transform: "translate(" + q[1] + " " + q[2] + ") rotate(" + q[3] + " " + p.x + " 0)" } };
         });
         if (p.end) tl.set(o, { opacity: 0 }, p.end);
       });
