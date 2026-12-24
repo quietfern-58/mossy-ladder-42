@@ -39,7 +39,18 @@
       P("M0,-30 V-42 M0,-30 L9,-26", "none", { stroke: OL, "stroke-width": 4, "stroke-linecap": "round" });
       return box(60, 96);
     }
+    if (K === "stop") {
+      var arm = "#B04BD8";
+      [[-13, -40, -14], [-5, -47, -4], [4, -47, 5], [12, -41, 15]].forEach(function(f) {
+        R(f[0] - 4, f[1], 9, 32, arm, { rx: 5, stroke: OL, "stroke-width": 4, transform: "rotate(" + f[2] + " " + f[0] + " -16)" });
+      });
+      R(-26, -24, 20, 10, arm, { rx: 5, stroke: OL, "stroke-width": 4, transform: "rotate(38 -14 -18)" });
+      R(-17, -26, 34, 28, arm, { rx: 11, stroke: OL, "stroke-width": 4 });
+      R(-13, -34, 26, 24, arm, { rx: 6 });
+      return box(50, 52);
+    }
     if (K === "shades") {
+      if (s.tilt) t = T(el("g", { transform: "rotate(" + s.tilt + " 0 -12)" }, k.body)), R = t.R;
       R(-44, -22, 88, 9, "#E3B54A", st);
       R(-40, -26, 36, 26, "#1B1420", { rx: 7, stroke: "#E3B54A", "stroke-width": 5 });
       R(4, -26, 36, 26, "#1B1420", { rx: 7, stroke: "#E3B54A", "stroke-width": 5 });
