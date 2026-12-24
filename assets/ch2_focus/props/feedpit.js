@@ -41,6 +41,7 @@
       el("path", { d: "M" + h[0] + " " + h[1] + "h" + h[2] + "v14h-" + h[2] + "Z", fill: "#E8EEFF" }, o);
       for (var a = 0; a < Math.floor(h[2] / 46); a++) for (var b = 0; b < 9; b++) if ((a * 7 + b * 3 + q) % 4) el("rect", { x: h[0] + 16 + a * 46, y: h[1] + 40 + b * 66, width: 22, height: 32, rx: 3, fill: (a + b + q) % 5 ? "#FFE9F2" : TEAL, opacity: 0.85 }, o);
     });
+    var night = el("rect", { x: -700, y: -1400, width: 2500, height: R + 1400, fill: "#0E0820", opacity: 0 }, o);
     el("rect", { x: A - 10, y: R - 4, width: B - A + 20, height: BOT - R, fill: "#0E0820" }, o);
     el("rect", { x: A + 60, y: R, width: B - A - 120, height: BOT - R, fill: "#150C30" }, o);
     [-700, B].forEach(function(x, w) {
@@ -216,6 +217,7 @@
             put(a[0], "w" + i2 + "_" + j2, { d: "M" + n1(w.q[1] + a[1] * r0) + " " + n1(w.q[2] + a[2] * r0 + dy * 0.7) + "L" + n1(w.q[1] + a[1] * r1) + " " + n1(w.q[2] + a[2] * r1 + dy) }, t);
           });
         });
+        if (s.night) put(night, "ni", { opacity: f >= s.night[0] && f < s.night[1] ? 0.74 : 0 }, t);
         put(flash, "fl", { opacity: n1(fl * 100) / 100 }, t);
         F.forEach(function(q, i2) {
           put(q[0], "s" + i2, { cx: n1(q[1] + 24 * Math.sin(f / 24 + i2)), cy: n1((q[2] + f * q[3]) % (R + 300) - 320) }, t);
