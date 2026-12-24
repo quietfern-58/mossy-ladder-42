@@ -70,7 +70,7 @@
     });
     var hd = s.head, HP = el("g", {}, B);
     if (hd) {
-      var hz = 0.46, late = [], g1 = at(hd.a, 84, hz, function(u) {
+      var hz = 0.46, late = [], g1 = at(hd.a, 97, hz, function(u) {
         var arms = "M-54,8 Q-96,-40 -120,-8 M54,8 Q96,-40 120,-8";
         u.P(arms, "none", { stroke: OL, "stroke-width": 30, "stroke-linecap": "round" });
         u.P(arms, "none", { stroke: "#B04BD8", "stroke-width": 20, "stroke-linecap": "round" });

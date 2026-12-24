@@ -91,7 +91,8 @@
         var v = c[q[3]];
         if (!q[2][v]) q[2][v] = txt(o, q[0] - 16, 264, 170, q[1], String(v), { opacity: 0, "text-anchor": "end", stroke: INK, "stroke-width": 13, "paint-order": "stroke", "stroke-linejoin": "round" });
       });
-      txt(o, q[0] - 2, 264, 92, INK, "/12", { "text-anchor": "start" });
+      txt(o, q[0] - 2, 200, 78, INK, "/12", { "text-anchor": "start" });
+      txt(o, q[0] + 4, 262, 50, INK, "DONE", { "text-anchor": "start" });
     });
     el("path", { d: "M160 348H800", stroke: "#fff", "stroke-width": 26, "stroke-linecap": "round" }, o);
     el("path", { d: "M160 348H800", stroke: "#A9A3BD", "stroke-width": 14, "stroke-linecap": "round" }, o);
@@ -141,7 +142,7 @@
         });
         var rd = key(s.clock.map(function(q) {
           return [q[0], q[2]];
-        }), f), dx = n1(270 + 404 * Math.min(1, rd));
+        }), f), dx = n1(270 + 404 * Math.min(1, rd) + 186 * Math.max(0, Math.min(1, (rd - 0.99) / 0.01)));
         put(road, "road", { d: "M160 348H" + dx }, t);
         put(cg, "cg", { transform: "translate(" + dx + " 0)" }, t);
         var sk = key(s.sky, f);

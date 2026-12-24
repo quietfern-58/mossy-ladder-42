@@ -76,7 +76,7 @@
     el("path", { d: "M200 600V" + G + "M880 600V" + G, stroke: "#7FA6A2", "stroke-width": 12 }, o);
     el("rect", { x: 130, y: 236, width: 820, height: 372, rx: 32, fill: "#0C2E36", stroke: "#fff", "stroke-width": 11 }, o);
     el("rect", { x: 370, y: 196, width: 340, height: 84, rx: 22, fill: "#fff", stroke: INK, "stroke-width": 7 }, o);
-    txt(o, 540, 258, 58, INK, "RECALL");
+    txt(o, 540, 256, 52, INK, "MEMORY");
     var L = [[], []];
     ["JUNO", "ARI"].forEach(function(nm, w) {
       var y = 366 + w * 146;
