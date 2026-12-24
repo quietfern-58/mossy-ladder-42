@@ -65,7 +65,7 @@
       var rm = el("g", { "clip-path": "url(#" + uid + "c" + hi + ")" }, g);
       for (i = 0; i < 9; i++) el("path", { d: "M" + (110 + i * 90) + " 150V800", stroke: ari ? "#6F6CB4" : "#6C8D34", "stroke-width": 8 }, rm);
       el("rect", { x: 60, y: 776, width: 820, height: 30, fill: ari ? "#3B3870" : "#48651E" }, rm);
-      r.ex = el("g", { transform: "translate(712 372) rotate(4)" }, rm);
+      r.ex = el("g", { transform: "translate(" + (ari ? 610 : 712) + " 372) rotate(4)" }, rm);
       el("rect", { x: -88, y: -66, width: 176, height: 132, rx: 8, fill: "#FFF6DF", stroke: INK, "stroke-width": 7 }, r.ex);
       el("circle", { cx: 0, cy: -66, r: 12, fill: "#FF5F7A", stroke: INK, "stroke-width": 5 }, r.ex);
       txt(r.ex, 0, -4, 50, INK, "EXAM");
@@ -187,7 +187,7 @@
     el("rect", { x: -54, y: -88, width: 108, height: 176, rx: 18, fill: "#7B6CFF", stroke: INK, "stroke-width": 10 }, ph);
     txt(ph, 0, 34, 96, "#fff", "!");
     var pr = el("g", { opacity: 0 }, o), prS = el("path", { stroke: TEAL, "stroke-width": 8, fill: "none" }, pr), pA = page(el("g", {}, pr), 0), pB = page(el("g", {}, pr), 2);
-    var ccp = el("clipPath", { id: uid + "cur" }, df), CB = mid + 46;
+    var ccp = el("clipPath", { id: uid + "cur" }, df), CB = mid + 58;
     el("rect", { x: -300, y: -700, width: 2100, height: CB + 700 }, ccp);
     var cur = el("g", { "clip-path": "url(#" + uid + "cur)" }, o);
     el("rect", { x: -300, y: -700, width: 2100, height: CB + 700, fill: "#48651E" }, cur);

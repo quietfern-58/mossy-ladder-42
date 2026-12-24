@@ -5,6 +5,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { FPS, W, H, beatFrames, barFrames, frameOf, totalFrames, sections, beatGrid, HIT_KINDS } from "./lib/timing.mjs";
 import { resolveSheet } from "./lib/track.mjs";
+import { heldCheck } from "./lib/held.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const T = { minSec: 33, maxSec: 43, fadeMin: 4, fadeMax: 14, bpmMin: 84, bpmMax: 96, bpmMinReal: 60, bpmMaxReal: 115, safe: { x0: 80, x1: 1e3, y0: 260, y1: 1480 }, maxBubbles: 2, f0LumaFloor: 10, f0StdFloor: 8, stillMad: 0.03, flashMinAbs: 2, flashSigma: 6, flashStrengthReq: 0.5, decayMin: 8, decayMax: 14, decayResidual: 0.15, lastLuma: 4, audioTol: 0.2 };
@@ -56,10 +57,11 @@ function findChannelDir(assetsDir, channel) {
   return hit ? path.join(assetsDir, hit) : null;
 }
 function loadData(sheet, assetsDir) {
-  const d = { poses: null, gaits: GAITS, variants: null, propTypes: null, channelDir: findChannelDir(assetsDir, sheet.channel), variantRoles: {} };
+  const d = { assetsDir, rig: null, variantDefs: {}, poses: null, gaits: GAITS, variants: null, propTypes: null, channelDir: findChannelDir(assetsDir, sheet.channel), variantRoles: {} };
   const posesF = path.join(assetsDir, "shared/rigs/poses.json");
   if (fs.existsSync(posesF)) {
     const p = readJson(posesF);
+    d.rig = p;
     d.poses = /* @__PURE__ */ new Set([...Object.keys(p.poses || {}), "low", "rear", "leap", "latch", "dangle", "limp", "stretch", "bunch"]);
     if (p.gaits) d.gaits = [.../* @__PURE__ */ new Set([...GAITS, ...Object.keys(p.gaits), "crawl", "feed"])];
   } else add("WARN", "data", `poses.json missing (${posesF}): pose check skipped`);
@@ -67,6 +69,7 @@ function loadData(sheet, assetsDir) {
   if (fs.existsSync(varF)) {
     const v = readJson(varF);
     d.variants = new Set(Object.keys(v));
+    Object.assign(d.variantDefs, v);
     for (const [k, x] of Object.entries(v)) d.variantRoles[k] = x && x.role;
   } else add("WARN", "data", `shared variants.json missing: variant check skipped`);
   if (d.channelDir) {
@@ -74,6 +77,7 @@ function loadData(sheet, assetsDir) {
     if (fs.existsSync(cv)) {
       const v = readJson(cv);
       d.variants = d.variants || /* @__PURE__ */ new Set();
+      Object.assign(d.variantDefs, v);
       for (const [k, x] of Object.entries(v)) {
         d.variants.add(k);
         d.variantRoles[k] = x && x.role;
@@ -355,6 +359,24 @@ function lintSheet(sheet, data) {
     }
   }
   fallCheck();
+  if (data.rig && !isBattle(sheet)) {
+    const inView = (f, x, y) => {
+      const [sx, sy] = toScreen(cameraAt(sheet, f, camEv), x, y);
+      return sx > 0 && sx < W && sy > 0 && sy < H;
+    };
+    try {
+      const { found, bad } = heldCheck(sheet, { poses: data.rig, variants: data.variantDefs, assetsDir: data.assetsDir, channelDir: data.channelDir, inView });
+      for (const b of bad) warn("prop.held", `${b.bar ? `bar ${b.bar}: ` : ""}prop "${b.id}": ${b.msg}`);
+      const span = (l) => l.slice(0, 4).map((h) => `${h.from.toFixed(1)}-${h.to.toFixed(1)} s`).join(", ") + (l.length > 4 ? ` and ${l.length - 4} more` : "");
+      for (const id of new Set(found.map((h) => h.id))) {
+        const walk = found.filter((h) => h.id === id && h.kind === "walk"), still = found.filter((h) => h.id === id && h.kind === "still");
+        if (walk.length) warn("prop.held", `"${id}" moves beside ${walk[0].who}, who walks, but the swinging hand slides ${Math.round(Math.max(...walk.map((h) => h.px)))} px out of it (${span(walk)}). Make it follow the hand, or say "held_by": "${walk[0].who}" if it is worn or carried another way`);
+        if (still.length) warn("prop.held", `"${id}" hangs in the air with no hand on it (${span(still)}; nearest hand ${still[0].who ? `${still[0].who}, ${Math.round(Math.min(...still.map((h) => h.px)))} px` : "far away"}). Look at a still. If it rests on something, say "on": "<prop id>" (or "floor", "wall", "air") or "held_by": "<cast id>"`);
+      }
+    } catch (e) {
+      warn("prop.held", "floating-prop check skipped: " + e.message);
+    }
+  }
   for (const b of bars) {
     for (const a of b.do || []) {
       const where = `act ${a.act}`;
