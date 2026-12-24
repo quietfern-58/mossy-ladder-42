@@ -154,7 +154,7 @@
       }
       var G = s.glow, gy = G ? G[1] + (G[3] - G[1]) * (f - G[0]) / (G[2] - G[0]) : 0;
       pr.forEach(function(q2) {
-        var on = G && f >= G[0] && f < G[2] + 12 && q2.y <= gy && q2.y > gy - 460;
+        var on = G && f >= G[0] && f < G[2] + 12 && q2.y <= gy;
         put(q2.g, { opacity: f >= q2.f ? on ? 1 : 0.62 : 0, transform: q2.t + (on ? " scale(1.12)" : " scale(.8)") }, t);
       });
       bp.forEach(function(q2) {

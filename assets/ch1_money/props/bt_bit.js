@@ -108,6 +108,15 @@
       t.X(0, 34, 36, RED, "1 BACK", { "font-size": 32 });
       w = 124;
       h = 116;
+    } else if (K === "owed") {
+      t.R(-66, -62, 132, 124, "#FFF3B8", so({ rx: 7, "stroke-width": 5 }));
+      t.R(-66, -62, 132, 46, RED, { stroke: OL, "stroke-width": 4 });
+      t.X(0, -26, 38, "#FFFFFF", "OWED");
+      (s.lines || []).forEach(function(q, j) {
+        for (i = j ? s.lines[j - 1][1] : 0; i < q[1]; i++) show(t.P("M" + (-48 + i % 8 * 14) + "," + (2 + Math.floor(i / 8) * 28) + " v18", "none", { stroke: "#2B2140", "stroke-width": 5, "stroke-linecap": "round" }) || G.lastChild, q[0], null);
+      });
+      w = 132;
+      h = 124;
     } else if (K === "coin") {
       bot = true;
       w = 74;

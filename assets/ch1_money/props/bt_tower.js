@@ -79,8 +79,19 @@
   }
   S.registerProp("ch1_money/bt_tower", function(s, k) {
     var A = el("g", {}, k.body), h = s.fh, F = [], n = s.floors.length, t0 = s.fall[0], t1 = s.fall[1];
+    var Z0 = el("g", {}, k.body);
     s.floors.forEach(function(sec, i) {
-      var o = el("g", {}, A), p = el("g", { transform: "translate(0," + -i * h + ")" }, o), g = el("g", {}, p), t = T(g), j, xs = [-54, -19, 19, 54];
+      var o = el("g", {}, i ? A : Z0), p = el("g", { transform: "translate(0," + -i * h + ")" }, o), g = el("g", {}, p), t = T(g), j, xs = [-54, -19, 19, 54];
+      (s.wedge || []).forEach(function(q) {
+        if (q[1] === i) {
+          var v = el("g", {}, g);
+          card(v, q[2] * 91, -h * 0.62, 48, 108, -q[2] * q[3]);
+          show(v, q[0], null);
+          later(function(tl) {
+            tl.fromTo(v, { x: q[2] * 58, y: 26 }, { x: 0, y: 0, duration: 0.13, ease: "power3.out", immediateRender: false }, q[0]);
+          });
+        }
+      });
       el("rect", { x: -66, y: -h + 8, width: 132, height: h - 8, fill: "#2A1636", opacity: 0.35 }, g);
       for (j = 0; j < 4; j++) {
         var c = card(g, xs[j], -h / 2 + 3, 37, h - 9, (j % 2 ? -1 : 1) * 10);
@@ -92,15 +103,6 @@
       }
       t.R(-79, -h - 1, 158, 9, "#FFF6E8", { rx: 3, stroke: OL, "stroke-width": 3.5 });
       t.R(-70, -h + 2, 140, 3, RED);
-      (s.wedge || []).forEach(function(q) {
-        if (q[1] === i) {
-          var v = el("g", {}, p), c2 = card(v, q[2] * 108, -h * 0.2, 46, 104, q[2] * q[3]);
-          show(v, q[0], null);
-          later(function(tl) {
-            tl.fromTo(v, { x: q[2] * 46 }, { x: 0, duration: 0.16, ease: "back.out(2.5)", immediateRender: false }, q[0]);
-          });
-        }
-      });
       if (sec > 0) {
         o.style.opacity = "0";
         later(function(tl) {
@@ -113,8 +115,9 @@
         steps(tl, o, s.lean, function(q) {
           return { x: q[1] * Math.pow((i + 0.5) * h / s.H, 1.6) };
         });
-        var u = Math.sqrt(Math.min(1, i * h / s.H));
-        tl.set(o, { opacity: 0 }, t0 + (t1 - t0) * u + 0.02);
+        var u = Math.sqrt(Math.min(1, (i || 1) * h / s.H)), e = (t1 - t0) * u;
+        if (!i) tl.fromTo(p, { scaleY: 1, skewX: 0, svgOrigin: "0 0" }, { scaleY: 0.12, skewX: 38, svgOrigin: "0 0", duration: e, ease: "power1.in", immediateRender: false }, t0);
+        tl.set(o, { opacity: 0 }, t0 + e + 0.02);
       });
     });
     later(function(tl) {

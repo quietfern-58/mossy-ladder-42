@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Reads the workflow inputs, checks them, validates every scene, and writes the job list. Nothing renders when a scene fails.
+// Two places are kept free for still pictures (stills.yml).
 // Several runs may go at once: each takes only the job places that earlier runs leave free, so all runs together stay within MAX jobs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,7 @@ if (bad) die(`${bad} scene(s) are not ready, nothing was rendered`);
 const include = sheets.flatMap((sheet) => workers.map((w) => ({ sheet, workers: w, seconds })));
 if (include.length > 256) die('too many jobs for one run (at most 256)');
 
-const MAX = 14, repo = process.env.GITHUB_REPOSITORY, self = Number(process.env.GITHUB_RUN_ID), base = process.env.GITHUB_API_URL || 'https://api.github.com';
+const MAX = 12, repo = process.env.GITHUB_REPOSITORY, self = Number(process.env.GITHUB_RUN_ID), base = process.env.GITHUB_API_URL || 'https://api.github.com';
 const pause = Number(process.env.POLL_SECONDS || 15) * 1000, wait = () => new Promise((r) => setTimeout(r, pause));
 async function api(url) {
   const r = await fetch(`${base}/repos/${repo}/actions/${url}`, { headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(20000) });
