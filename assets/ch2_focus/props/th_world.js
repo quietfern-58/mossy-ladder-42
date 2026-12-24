@@ -93,18 +93,18 @@
     el("path", { d: "M560 -900V" + (F - 50), stroke: INK, "stroke-width": 14 }, o);
     var B = s.big, bg = el("g", { transform: "translate(" + B.x + " " + B.y + ")" }, o);
     el("path", { d: "M-150 -170V-1200M150 -170V-1200", stroke: INK, "stroke-width": 9 }, bg);
-    el("rect", { x: -205, y: -170, width: 410, height: 340, rx: 18, fill: "#22363A", stroke: "#C98A72", "stroke-width": 20 }, bg);
-    el("rect", { x: -215, y: -180, width: 430, height: 360, rx: 24, fill: "none", stroke: INK, "stroke-width": 9 }, bg);
+    el("rect", { x: -215, y: -170, width: 430, height: 340, rx: 18, fill: "#22363A", stroke: "#C98A72", "stroke-width": 20 }, bg);
+    el("rect", { x: -225, y: -180, width: 450, height: 360, rx: 24, fill: "none", stroke: INK, "stroke-width": 9 }, bg);
     el("path", { d: "M-160 4H160", stroke: "#4E6B6E", "stroke-width": 7 }, bg);
-    txt(bg, "TAKE", -166, -52, 78, "#D4F25A", "start");
-    var bT = txt(bg, "TAKE", -166, 116, 78, "#2EE6D6", "start");
+    txt(bg, "TAKE", -190, -54, 64, "#D4F25A", "start");
+    var bT = txt(bg, "TAKE", -190, 114, 64, "#2EE6D6", "start");
     var junk = el("g", {}, o);
     [[1010, 1310, 18], [1830, 1290, -22]].forEach(function(q) {
       var h = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, junk);
       el("path", { d: "M-16 170V-130M16 170V-130M-34 -134H34M-16 0H16", stroke: INK, "stroke-width": 24, "stroke-linecap": "round" }, h);
       el("path", { d: "M-16 170V-130M16 170V-130M-34 -134H34M-16 0H16", stroke: "#C98A72", "stroke-width": 11, "stroke-linecap": "round" }, h);
     });
-    [[1130, 1130, -20], [1700, 1150, 26]].forEach(function(q) {
+    [[1235, 1120, -14], [1700, 1150, 26]].forEach(function(q) {
       var h = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, junk);
       el("path", { d: "M-70 0a78 170 0 1 0 60 -164", stroke: INK, "stroke-width": 26, fill: "none" }, h);
       el("path", { d: "M-70 0a78 170 0 1 0 60 -164", stroke: "#E4637C", "stroke-width": 13, fill: "none" }, h);
@@ -177,8 +177,8 @@
         nums.push({ t: txt(g, q[1], x2, y2, z, c, an), a: q[0], b: i2 + 1 < ks.length ? ks[i2 + 1][0] : 1e6 });
       });
     }
-    mk(B.a, bg, 166, -46, 106, "#D4F25A", "end");
-    mk(B.b, bg, 166, 122, 106, "#2EE6D6", "end");
+    mk(B.a, bg, 190, -44, 104, "#D4F25A", "end");
+    mk(B.b, bg, 190, 124, 104, "#2EE6D6", "end");
     mk(A.n, ag, 0, 84, 128, "#2EE6D6");
   });
   S.registerProp("ch2_focus/th_front", function(s, k) {
@@ -212,7 +212,7 @@
       return { g: g2, k: q.k };
     });
     var sc = [];
-    for (i = 0; i < 26; i++) sc.push(el("path", { d: "M-24 -16L18 -24L26 12L-10 24Z", fill: i % 4 ? "#F6EFF8" : "#DCD0E6", stroke: INK, "stroke-width": 6, opacity: 0 }, o));
+    for (i = 0; i < 17; i++) sc.push(el("path", { d: "M-24 -16L18 -24L26 12L-10 24Z", fill: i % 4 ? "#F6EFF8" : "#DCD0E6", stroke: INK, "stroke-width": 6, opacity: 0 }, o));
     var du = s.dust.map(function(q) {
       var g2 = el("g", { opacity: 0 }, o), c2 = [];
       for (var m = 0; m < 8; m++) c2.push(el("circle", { fill: "#CDBFD6", r: 1 }, g2));
@@ -238,7 +238,7 @@
         put(r.a, { d }, t);
         put(r.b, { d }, t);
         put(r.g, { transform: "translate(" + n1(q.x + dx) + " " + n1(y) + ")" }, t);
-        put(r.t, { transform: "translate(" + n1(q.x + q.tx + dx * 0.7) + " " + n1(q.ty + dy) + ")" }, t);
+        put(r.t, { transform: "translate(" + n1(q.x + q.tx + dx * 0.7) + " " + n1(q.ty + dy + Math.max(0, dy - 60) * 1.7) + ")" }, t);
       });
       putBalls(L, f, t, put);
       put(ch, { opacity: key(s.chalk, f, 3) > 0.5 ? 1 : 0, transform: "translate(" + n1(key(s.chalk, f, 1)) + " " + n1(key(s.chalk, f, 2)) + ")" }, t);
@@ -265,7 +265,7 @@
           put(p, { opacity: 0 }, t);
           return;
         }
-        var vx = 120 + i2 * 97 % 520, vy = -(180 + i2 * 131 % 620), X = q.x + vx * (1 - Math.exp(-1.6 * u)) / 1.6 + 14 * Math.sin(u * 5 + i2), Y = q.y - 150 + i2 * 47 % 300 + vy * (1 - Math.exp(-2 * u)) / 2 + 150 * u * Math.min(1, u);
+        var vx = 60 + i2 * 197 % 1150, vy = -(260 + i2 * 331 % 900), X = q.x + vx * (1 - Math.exp(-1.6 * u)) / 1.6 + 14 * Math.sin(u * 5 + i2), Y = q.y - 150 + i2 * 47 % 300 + vy * (1 - Math.exp(-2 * u)) / 2 + 150 * u * Math.min(1, u);
         Y = Math.min(Y, F - 14 + i2 % 5 * 18);
         put(p, { opacity: 1, transform: "translate(" + n1(X) + " " + n1(Y) + ") rotate(" + n1(Y < F - 14 ? i2 * 50 + u * (i2 % 2 ? 240 : -200) : i2 * 77) + ") scale(" + (0.7 + i2 % 4 * 0.22) + ")" }, t);
       });

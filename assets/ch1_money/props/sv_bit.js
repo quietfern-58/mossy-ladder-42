@@ -82,6 +82,20 @@
       B = [430, 40];
     } else if (K === "ejar") {
       P("M-50,-46 Q-55,-60 -34,-64 H34 Q55,-60 50,-46 V60 Q50,72 36,72 H-36 Q-50,72 -50,60 Z", "#CFE6F2", { opacity: 0.45 });
+      if (s.level) {
+        var cid = "svj" + Math.round(s.level[1][0] * 1e3), cp = el("clipPath", { id: cid }, G);
+        el("path", { d: "M-42,-46 Q-46,-54 -34,-56 H34 Q46,-54 42,-46 V60 Q42,64 36,64 H-36 Q-42,64 -42,60 Z" }, cp);
+        var ci = el("g", {}, el("g", { "clip-path": "url(#" + cid + ")" }, G)), cl = el("g", {}, ci);
+        for (i = 0; i < 16; i++) T(cl).R(-120, i * 9.8 + 1, 240, 7.8, "#F2B33D", { rx: 3, stroke: "#A97A22", "stroke-width": 1.5 });
+        later(function(tl) {
+          steps(tl, ci, s.spin || [[0, 0]], function(q) {
+            return { rotation: -q[1], svgOrigin: "0 0" };
+          });
+          steps(tl, cl, s.level, function(q) {
+            return { y: 64 - 98 * q[1] };
+          });
+        });
+      }
       P("M-50,-46 Q-55,-60 -34,-64 H34 Q55,-60 50,-46 V60 Q50,72 36,72 H-36 Q-50,72 -50,60 Z", "none", { stroke: "#F4FAFF", "stroke-width": 7, "stroke-linejoin": "round" });
       R(-40, -76, 80, 14, "#DCE6F5", Object.assign({ rx: 6 }, st));
       P("M-34,-30 V44", "none", { stroke: "#FFFFFF", "stroke-width": 7, "stroke-linecap": "round", opacity: 0.8 });

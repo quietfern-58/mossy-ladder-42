@@ -181,7 +181,10 @@
       var g = el("g", {}, o);
       el("rect", { x: r.x - 62, y: Y - 12, width: 124, height: 18, rx: 8, fill: "#2B3440", stroke: INK, "stroke-width": 6 }, g);
       var fl = el("g", {}, g), i2;
-      for (i2 = -2; i2 <= 2; i2++) el("path", { d: "M" + (r.x + i2 * 27 - 14) + " " + (Y - 10) + "Q" + (r.x + i2 * 32 - 14) + " " + (Y - 34) + " " + (r.x + i2 * 36) + " " + (Y - 56) + "Q" + (r.x + i2 * 32 + 14) + " " + (Y - 34) + " " + (r.x + i2 * 27 + 14) + " " + (Y - 10) + "Z", fill: "#5FC8FF", stroke: "#1C5FA8", "stroke-width": 4 }, fl);
+      for (i2 = -2; i2 <= 2; i2++) {
+        var hh = [84, 98, 122][Math.abs(i2)];
+        el("path", { d: "M" + (r.x + i2 * 27 - 15) + " " + (Y - 10) + "Q" + (r.x + i2 * 33 - 15) + " " + (Y - hh * 0.6) + " " + (r.x + i2 * 33) + " " + (Y - hh) + "Q" + (r.x + i2 * 33 + 15) + " " + (Y - hh * 0.6) + " " + (r.x + i2 * 27 + 15) + " " + (Y - 10) + "Z", fill: "#5FC8FF", stroke: "#1C5FA8", "stroke-width": 4 }, fl);
+      }
       var kn = el("g", {}, g);
       el("circle", { r: 19, fill: "#22303A", stroke: INK, "stroke-width": 6 }, kn);
       el("path", { d: "M0 2V-15", stroke: "#fff", "stroke-width": 7, "stroke-linecap": "round" }, kn);
@@ -266,6 +269,11 @@
       });
       return g;
     });
+    var PF = (s.tick || []).map(function() {
+      return [0, 1, 2, 3].map(function() {
+        return el("circle", { r: 26, fill: "#DCE6EA", stroke: INK, "stroke-width": 5, opacity: 0 }, o);
+      });
+    });
     var CR = s.crumbs.map(function() {
       var a = [];
       for (var i2 = 0; i2 < 9; i2++) a.push(el("rect", { x: -7, y: -6, width: 14, height: 12, rx: 3, fill: "#2A2A33", stroke: INK, "stroke-width": 3, opacity: 0 }, o));
@@ -273,7 +281,10 @@
     });
     bake(function(f, t, put) {
       s.rings.forEach(function(r, i2) {
-        put(RG[i2].fl, { opacity: f < r.off ? 1 : 0, transform: "translate(0 " + n1((Y - 10) * (1 - (0.94 + 0.1 * Math.sin(f * 1.3 + i2)))) + ") scale(1 " + n2(0.94 + 0.1 * Math.sin(f * 1.3 + i2)) + ")" }, t);
+        put(RG[i2].fl, (function() {
+          var q = (0.92 + 0.12 * Math.sin(f * 1.3 + i2)) * (f < r.off ? 1 : Math.max(0, 1 - (f - r.off) / 4));
+          return { opacity: q > 0 ? 1 : 0, transform: "translate(0 " + n1((Y - 10) * (1 - q)) + ") scale(1 " + n2(q) + ")" };
+        })(), t);
         put(RG[i2].kn, { transform: "translate(" + r.kx + " " + (Y - 14) + ") rotate(" + (f < r.off ? 90 : n1(90 * Math.max(0, 1 - (f - r.off) / 4))) + ")" }, t);
       });
       s.pans.forEach(function(p, i2) {
@@ -319,6 +330,10 @@
       });
       (s.tick || []).forEach(function(q, i2) {
         var u = f - q[0];
+        PF[i2].forEach(function(c, j) {
+          var w = u - j * 1.5;
+          put(c, w >= 0 && w < 18 ? { opacity: n2(0.95 * (1 - w / 18)), transform: "translate(" + n1(q[1] - 70 + [-44, 40, -12, 18][j] * (1 + w / 20)) + " " + n1(q[2] - 60 - w * 6) + ") scale(" + n2(0.6 + w * 0.05) + ")" } : { opacity: 0 }, t);
+        });
         put(TK[i2], u >= 0 && u < 9 ? { opacity: n2(1 - u / 9), transform: "translate(" + q[1] + " " + q[2] + ") scale(" + n2(0.9 + u * 0.05) + ")" } : { opacity: 0 }, t);
       });
       s.crumbs.forEach(function(q, i2) {
