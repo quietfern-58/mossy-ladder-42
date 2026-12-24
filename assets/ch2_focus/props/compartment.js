@@ -36,6 +36,9 @@
     el("path", { d: "M-300 500H1080v20H-300Z", fill: "#7A4C8C" }, o);
     el("rect", { x: -300, y: Fl, width: 1380, height: 900, fill: "#24163A" }, o);
     el("rect", { x: -300, y: Fl, width: 1380, height: 14, fill: "#7A4C8C" }, o);
+    el("rect", { x: -300, y: Fl + 60, width: 1380, height: 190, fill: "#4A2458" }, o);
+    el("path", { d: "M-300 " + (Fl + 78) + "H1080M-300 " + (Fl + 232) + "H1080", stroke: "#8E3D6B", "stroke-width": 8 }, o);
+    for (i = 0; i < 9; i++) el("path", { d: "M" + (-190 + i * 150) + " " + (Fl + 155) + "l34 -26l34 26l-34 26Z", fill: "#6B3472" }, o);
     el("path", { d: "M-300 1120H92M422 1120H872", stroke: "#573670", "stroke-width": 10 }, o);
     var view = el("g", { "clip-path": "url(#" + id + ")" }, o);
     el("rect", { x: 92, y: 690, width: 330, height: 300, fill: "#1B2656" }, view);
@@ -51,8 +54,8 @@
     el("path", { d: "M500 520h110l60 880h-230Z", fill: "#FFE9F2", opacity: 0.1 }, lampG);
     el("rect", { x: 505, y: 520, width: 100, height: 22, rx: 8, fill: "#FFE9F2" }, lampG);
     var pink = el("rect", { x: Lx, y: Ce, width: Rx - Lx, height: Fl - Ce, fill: PINK, opacity: 0 }, o);
-    el("rect", { x: 640, y: 560, width: 366, height: 62, rx: 10, fill: INK, stroke: "#7A4C8C", "stroke-width": 5 }, o);
-    txt(o, 823, 603, 34, "#FFD9E6", "NEXT: SCHOOL");
+    el("rect", { x: 590, y: 560, width: 366, height: 62, rx: 10, fill: INK, stroke: "#7A4C8C", "stroke-width": 5 }, o);
+    txt(o, 773, 603, 34, "#FFD9E6", "NEXT: SCHOOL");
     el("rect", { x: 444, y: 1236, width: 420, height: 60, rx: 16, fill: "#8E3D6B", stroke: INK, "stroke-width": 6 }, o);
     el("path", { d: "M480 1296v104M828 1296v104", stroke: INK, "stroke-width": 14 }, o);
     el("rect", { x: 34, y: 1128, width: 350, height: 26, rx: 6, fill: "#C9A9BC", stroke: INK, "stroke-width": 6 }, o);
@@ -95,6 +98,9 @@
       else el("path", { d: "M-22 14Q0 50 22 14Z", fill: "#fff", stroke: INK, "stroke-width": 4 }, b);
       B.push({ g, b, pu, r: 58 + i * 7 % 17, on: -1, x: 0, y: 0, vx: 0, vy: 0, R: 0 });
     }
+    var ask = el("g", { opacity: 0 }, o);
+    el("path", { d: "M-66 -78H66Q92 -78 92 -52V42Q92 68 66 68H4L-30 108L-26 68H-66Q-92 68 -92 42V-52Q-92 -78 -66 -78Z", fill: PINK, stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, ask);
+    txt(ask, 0, 48, 148, "#fff", "?");
     var badge = el("g", { transform: "translate(540 390)" }, o);
     el("rect", { x: -112, y: -74, width: 224, height: 134, rx: 46, fill: PINK, stroke: INK, "stroke-width": 9 }, badge);
     var nums = {};
@@ -246,13 +252,18 @@
           put(shots[i2], "s" + i2, u >= 0 && u < 1 ? { opacity: 1, transform: "translate(" + n1(h[1] + (tg.x - h[1]) * u) + " " + n1(h[2] + (tg.y - h[2]) * u - 60 * Math.sin(Math.PI * u)) + ") scale(1.9)" } : { opacity: 0 }, t);
         });
         for (var q2 in nums) put(nums[q2], "n" + q2, { opacity: +q2 === want ? 1 : 0 }, t);
-        put(badge, "badge", { transform: "translate(540 390) scale(" + (function() {
+        var vw = s.view ? s.view[Math.min(f, s.view.length - 1)] : [540, 960, 1];
+        put(badge, "badge", { transform: "translate(" + n1(vw[0]) + " " + n1(vw[1] - (s.view ? 590 : 570) / vw[2]) + ") scale(" + (function() {
           var z = 9;
           s.count.forEach(function(c2) {
             if (f >= c2[0]) z = f - c2[0];
           });
-          return n1((1 + 0.22 * Math.max(0, 1 - z / 9)) * 100) / 100;
+          return Math.round((1 + 0.22 * Math.max(0, 1 - z / 9)) / vw[2] * 1e3) / 1e3;
         })() + ")", opacity: f >= s.open + 34 ? 0 : 1 }, t);
+        if (s.ask) {
+          var qf = f - s.ask.at, qz = qf < 0 ? 0 : qf < 5 ? 1.25 * qf / 5 : 1 + 0.25 * Math.max(0, 1 - (qf - 5) / 5);
+          put(ask, "ask", qf < 0 ? { opacity: 0 } : { opacity: 1, transform: "translate(" + n1(key(s.ask.k, f, 1)) + " " + n1(key(s.ask.k, f, 2) + 6 * Math.sin(f / 6)) + ") scale(" + Math.round(Math.max(0.01, qz) * 100) / 100 + ") rotate(" + n1(7 * Math.sin(f / 5)) + ")" }, t);
+        }
         PG.forEach(function(p2, i2) {
           var ks = s.pages[i2].k;
           put(p2.g, "pg" + i2, { transform: "translate(" + n1(key(ks, f, 1)) + " " + n1(key(ks, f, 2)) + ") rotate(" + n1(key(ks, f, 3)) + ")", opacity: s.pages[i2].gone && f >= s.pages[i2].gone ? 0 : 1 }, t);
