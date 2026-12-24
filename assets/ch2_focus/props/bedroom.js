@@ -136,8 +136,14 @@
             c = [a[1] + ((b[1] == null ? a[1] : b[1]) - a[1]) * u, a[2] + ((b[1] == null ? a[2] : b[2]) - a[2]) * u];
           }
         }
+        var ce = s.cloth[s.cloth.length - 1][0], cl2 = s.cloth[s.cloth.length - 2], cy = 0;
+        if (!c && f >= ce && f < ce + 14) {
+          cy = 850 * Math.pow((f - ce) / 13, 2);
+          c = [cl2[1] + 10, Math.min(1290, cl2[2] + cy)];
+        }
+        var ct = Math.min(1290, 430 + cy);
         if (c) {
-          var dd = "M" + LX + " 430Q" + n1((LX + c[0]) / 2 + 16 * Math.sin(f / 5)) + " " + n1((430 + c[1]) / 2) + " " + n1(c[0]) + " " + n1(c[1]);
+          var dd = "M" + LX + " " + n1(ct) + "Q" + n1((LX + c[0]) / 2 + 16 * Math.sin(f / 5)) + " " + n1((ct + c[1]) / 2) + " " + n1(c[0]) + " " + n1(c[1]);
           put(c0, "c0", { opacity: 1, d: dd }, t);
           put(c1, "c1", { opacity: 1, d: dd }, t);
         } else {

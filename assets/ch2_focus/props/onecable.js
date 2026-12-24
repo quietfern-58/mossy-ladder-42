@@ -26,10 +26,11 @@
     var o = k.body, G = s.floor, Y = s.bed, i, id = "onc" + N++, df = el("defs", {}, o);
     var bed = el("g", {}, o);
     root.CH2_BED(bed, Y, G);
-    el("path", { d: "M560 " + (Y + 30) + "Q560 " + (Y - 66) + " 640 " + (Y - 72) + "Q760 " + (Y - 92) + " 880 " + (Y - 58) + "Q934 " + (Y - 40) + " 930 " + (Y + 60) + "V" + (Y + 176) + "q-60 22 -120 0t-120 0t-120 0q-22 -80 -10 -146Z", fill: "#4FA3E8", stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, bed);
-    el("path", { d: "M600 " + (Y + 20) + "V" + (Y + 150) + "M690 " + (Y - 40) + "V" + (Y + 156) + "M780 " + (Y - 40) + "V" + (Y + 150) + "M868 " + (Y - 20) + "V" + (Y + 156), stroke: "#7CC0F4", "stroke-width": 16, "stroke-linecap": "round" }, bed);
-    el("path", { d: "M560 " + (Y + 30) + "Q560 " + (Y - 66) + " 640 " + (Y - 72) + "l22 6q-60 20 -58 96Z", fill: "#fff", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, bed);
-    var bs = el("path", { d: "M318 " + Y + "H560Q560 " + (Y - 66) + " 640 " + (Y - 72) + "Q760 " + (Y - 92) + " 880 " + (Y - 58) + "Q934 " + (Y - 40) + " 930 " + (Y + 60) + "V" + (G + 14) + "H316Z", fill: "#1B2370", opacity: 0.42 }, bed);
+    var bl = el("g", {}, o);
+    el("path", { d: "M560 " + (Y + 30) + "Q560 " + (Y - 66) + " 640 " + (Y - 72) + "Q760 " + (Y - 92) + " 880 " + (Y - 58) + "Q934 " + (Y - 40) + " 930 " + (Y + 60) + "V" + (Y + 176) + "q-60 22 -120 0t-120 0t-120 0q-22 -80 -10 -146Z", fill: "#4FA3E8", stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, bl);
+    el("path", { d: "M600 " + (Y + 20) + "V" + (Y + 150) + "M690 " + (Y - 40) + "V" + (Y + 156) + "M780 " + (Y - 40) + "V" + (Y + 150) + "M868 " + (Y - 20) + "V" + (Y + 156), stroke: "#7CC0F4", "stroke-width": 16, "stroke-linecap": "round" }, bl);
+    el("path", { d: "M560 " + (Y + 30) + "Q560 " + (Y - 66) + " 640 " + (Y - 72) + "l22 6q-60 20 -58 96Z", fill: "#fff", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, bl);
+    var bs = el("path", { d: "M318 " + Y + "H560Q560 " + (Y - 66) + " 640 " + (Y - 72) + "Q760 " + (Y - 92) + " 880 " + (Y - 58) + "Q934 " + (Y - 40) + " 930 " + (Y + 60) + "V" + (G + 14) + "H316Z", fill: "#1B2370", opacity: 0.42 }, o);
     var CC = [PINK, TEAL, V, LIME, "#5AB4FF"], cards = [];
     for (i = 0; i < 26; i++) {
       var g = el("g", { opacity: 0 }, o), c = CC[i % 5];
@@ -102,7 +103,9 @@
         var w = w2;
         var t = Math.max(0, f / FPS - 6e-4), d = Math.max(0, Math.min(1, (f - s.day[0]) / (s.day[1] - s.day[0])));
         put(bed, "bed", { opacity: f >= s.down ? 0 : 1 }, t);
-        put(bs, "bs", { opacity: Math.round(42 * (1 - d)) / 100 }, t);
+        put(bs, "bs", { opacity: f >= s.down ? 0 : Math.round(42 * (1 - d)) / 100 }, t);
+        var kb = Math.max(0, Math.min(1, (f - s.down) / 9)), ks2 = 1 - 0.66 * kb * (2 - kb);
+        put(bl, "bl", { transform: "translate(930 " + (Y + 176) + ") scale(" + ks2.toFixed(3) + " " + (1 - 0.16 * kb + 0.35 * Math.sin(Math.PI * kb)).toFixed(3) + ") translate(-930 " + (-Y - 176) + ")" }, t);
         put(sg, "sg", { opacity: 1 }, t);
         var p = at(s.phone, f, 3), m = p[4], X = p[1], Yp = p[2] - (p.arc ? 4 * p.u * (1 - p.u) * p.arc : 0), hop = m === "dance" ? Math.abs(Math.sin(f / 4)) * 26 : m === "ping" ? Math.abs(Math.sin(f * 0.9)) * 7 : 0, R0 = p[3] + (m === "dance" ? 11 * Math.sin(f / 4) : m === "ping" ? 4 * Math.sin(f * 2) : m === "tug" ? 5 * Math.sin(f / 2) : 0), rad = R0 * Math.PI / 180, dead = m === "dead", lv = 0;
         s.level.forEach(function(q2) {
@@ -180,7 +183,7 @@
         put(hv, "hv", { opacity: on ? 1 : 0 }, t);
         if (on) {
           put(fd, "fd", { transform: "translate(0 " + n1(-(hf * 7) % 930) + ")" }, t);
-          var rise = Math.max(0, 1 - hf / 9), fl = hf < 20 ? 1 : hf < 30 ? hf % 4 < 2 ? 0.35 : 1 : hf < 40 ? 0.6 : hf < 48 ? hf % 4 < 2 ? 0.15 : 0.5 : 0.14, mv = "translate(" + n1(14 * Math.sin(hf / 8)) + " " + n1(1100 * rise * rise) + ")";
+          var rise = Math.max(0, 1 - hf / 9), fl = hf < 20 ? 1 : hf < 30 ? [0.4, 0.55, 0.7, 0.85][hf % 4] : hf < 40 ? 0.6 : hf < 48 ? hf % 4 < 2 ? 0.15 : 0.5 : 0.14, mv = "translate(" + n1(14 * Math.sin(hf / 8)) + " " + n1(1100 * rise * rise) + ")";
           put(hd, "hd", { opacity: fl, transform: mv }, t);
           put(ho, "ho", { opacity: hf > 20 ? 1 : 0, transform: mv }, t);
         }
