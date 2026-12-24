@@ -103,14 +103,19 @@
     });
     R(-700, -2420, W + 1400, 34, "#8A5A3A", { stroke: OL, "stroke-width": 4 });
     R(-700, -3e3, W + 1400, 582, "#1F102A");
-    R(-700, 86, W + 1400, 900, k.vgrad("#241230", "#150A1E"));
+    R(-700, 86, W + 1400, 900, "#3B2044");
+    for (i = -3; i < W / 240 + 3; i++) R(i * 240 + 30, 60, 180, 300, "none", { rx: 8, stroke: "#55305F", "stroke-width": 6 });
+    R(-700, 404, W + 1400, 24, "#8A5A3A", { stroke: OL, "stroke-width": 4 });
+    R(-700, 428, W + 1400, 700, k.vgrad("#7A4A52", "#4A2A3A"));
+    for (i = 0; i < 5; i++) R(-700, 470 + i * i * 16 + i * 34, W + 1400, 5, "#5E3644");
+    R(-700, 198, W + 1400, 60, OL, { opacity: 0.28 });
     P("M-700,-26 H" + (W + 700) + " V130 H-700 Z", k.vgrad("#1E7A4C", "#2FA268"), so());
     P("M-700,6 H" + (W + 700), "none", { stroke: "#5CC78C", "stroke-width": 4, opacity: 0.45, "stroke-dasharray": "70 40" });
     R(-700, 124, W + 1400, 74, k.vgrad("#A8683A", "#7A4526"), so({ "stroke-width": 6 }));
     R(-700, 140, W + 1400, 9, "#D79A5E", { opacity: 0.7 });
     for (i = -3; i < W / 190 + 4; i++) C(i * 190 + 40, 168, 8, "#F0C46A", { stroke: OL, "stroke-width": 3 });
     [90, W - 110].forEach(function(q) {
-      P("M" + (q - 46) + ",198 H" + (q + 46) + " L" + (q + 26) + ",900 H" + (q - 26) + " Z", "#6B3B22", so({ "stroke-width": 6 }));
+      P("M" + (q - 46) + ",198 H" + (q + 46) + " L" + (q + 26) + ",560 H" + (q - 26) + " Z", "#6B3B22", so({ "stroke-width": 6 }));
     });
     return { top: -3e3, noLabel: true, outline: [[-700, 900], [-700, -3e3], [W + 700, -3e3], [W + 700, 900]] };
   });
