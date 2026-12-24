@@ -47,7 +47,7 @@
       }
       for (var f = 0; f < T.totalFrames; f++) {
         var t = Math.max(0, f / FPS - 6e-4), op = key(s.locker.k, f, 1), kx = 1 - 2 * op, w = Math.abs(kx) < 0.05 ? 0.05 : kx;
-        put(lk, "lk", { transform: "translate(" + (s.locker.x + 56) + " 0) scale(" + n1(-w * 1e3) / 1e3 + " 1)" }, t);
+        put(lk, "lk", { opacity: f >= s.locker.front[0] && f < s.locker.front[1] + 14 ? 1 : 0, transform: "translate(" + (s.locker.x + 56) + " 0) scale(" + n1(-w * 1e3) / 1e3 + " 1)" }, t);
         var p = s.pad[0];
         for (var i = 1; i < s.pad.length; i++) if (f >= s.pad[i][0]) p = s.pad[i];
         var nx = null;

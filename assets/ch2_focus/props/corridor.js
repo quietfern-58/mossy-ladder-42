@@ -45,7 +45,7 @@
       el("stop", { offset: c[0], "stop-color": c[1] }, gr);
     });
     var dawnW = [];
-    [[610, 300]].forEach(function(w) {
+    [[130, 330]].forEach(function(w) {
       var x2 = w[0], y = w[1];
       el("rect", { x: x2 - 100, y, width: 200, height: 420, fill: "#9FD9FF" }, o);
       el("circle", { cx: x2 + 30, cy: y + 130, r: 44, fill: "#FFF9F0" }, o);
@@ -66,6 +66,10 @@
     }
     el("rect", { x: s.locker.x - 53, y: 1016, width: 106, height: G - 1016, fill: "#235F57" }, o);
     el("path", { d: "M" + (s.locker.x - 53) + " 1070h106", stroke: INK, "stroke-width": 5 }, o);
+    var ld = el("g", {}, o);
+    el("rect", { x: s.locker.x - 56, y: 1013, width: 112, height: G - 1013, fill: "#74CDBB", stroke: INK, "stroke-width": 6 }, ld);
+    for (j = 0; j < 3; j++) el("path", { d: "M" + (s.locker.x - 24) + " " + (1046 + j * 16) + "h50", stroke: "#2F7F73", "stroke-width": 6, "stroke-linecap": "round" }, ld);
+    el("rect", { x: s.locker.x + 30, y: 1210, width: 12, height: 40, rx: 5, fill: "#F4F7FA", stroke: INK, "stroke-width": 4 }, ld);
     el("rect", { x: -400, y: G, width: 1900, height: 900, fill: "#BFD0E4" }, o);
     el("rect", { x: -400, y: G, width: 1900, height: 14, fill: "#fff" }, o);
     for (i = 0; i < 9; i++) el("path", { d: "M" + (-300 + i * 210) + " " + (G + 14) + "l" + (i - 4) * 60 + " 480", stroke: "#A9BDD5", "stroke-width": 6 }, o);
@@ -83,8 +87,8 @@
     el("circle", { cx: 24, cy: 1230, r: 12, fill: "#fff", stroke: INK, "stroke-width": 5 }, leaf);
     el("rect", { x: DX - 125, y: 846, width: 250, height: 92, rx: 12, fill: INK, stroke: TEAL, "stroke-width": 8 }, o);
     txt(o, DX, 914, 64, "#fff", "EXAM");
-    var beam = el("path", { d: "M510 720H710L980 " + (G + 200) + "H560Z", fill: "#fff", opacity: 0 }, o), dark = el("rect", { x: -400, y: -400, width: 1900, height: 2900, fill: "#2B1550", opacity: 0 }, o);
-    var CX = 292, CY = 470, cal = el("g", { transform: "translate(" + CX + " " + CY + ")" }, o);
+    var beam = el("path", { d: "M30 750H230L620 " + (G + 200) + "H200Z", fill: "#fff", opacity: 0 }, o), dark = el("rect", { x: -400, y: -400, width: 1900, height: 2900, fill: "#2B1550", opacity: 0 }, o);
+    var CX = 402, CY = 470, cal = el("g", { transform: "translate(" + CX + " " + CY + ")" }, o);
     el("rect", { x: -142, y: -20, width: 284, height: 330, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 8 }, cal);
     el("path", { d: "M-138 60V-4a12 12 0 0 1 12 -12H126a12 12 0 0 1 12 12V60Z", fill: RED }, cal);
     txt(cal, 0, 42, 46, "#fff", "DAYS");
@@ -189,7 +193,7 @@
           if (u >= -6 && u < 0) sq = 1.12;
           if (u >= 0 && u < 6) sq = 0.86 + u * 0.023;
         });
-        var hr = H * (0.115 + 0.13 * c), roof = Math.min(H, G - 190), bend = Math.max(0, (H - roof) / 1), nx = x2 - bend * 0.9, top = y - Math.min(H * sq, G - 190), hy = top + hr * 1.15, sy = hy + hr * 0.75, sw = H * (0.13 + 0.04 * c), hem = H * (0.12 + 0.05 * c), mid = (sy + y) / 2, st = Math.max(3.5, H * 7e-3 + 2);
+        var hr = H * (0.115 + 0.13 * c), roof = Math.min(H, G - 190), bend = Math.max(0, (H - roof) / 1), nx = x2 - bend * 0.62, top = y - Math.min(H * sq, G - 190), hy = top + hr * 1.15, sy = hy + hr * 0.75, sw = H * (0.13 + 0.04 * c), hem = H * (0.12 + 0.05 * c), mid = (sy + y) / 2, st = Math.max(3.5, H * 7e-3 + 2);
         var d = "M" + n1(x2 - hem) + " " + n1(y);
         for (var q = 0; q < 5; q++) {
           var a0 = x2 - hem + 2 * hem * (q + 0.5) / 5, a1 = x2 - hem + 2 * hem * (q + 1) / 5;
@@ -211,7 +215,8 @@
         put(face, "face", { transform: "translate(" + 16 * step(R.look, f) + " 0)" }, t);
         var mo = step(R.mood, f);
         for (var m in M) put(M[m], "m" + m, { opacity: m === mo ? 1 : 0 }, t);
-        put(dark, "dark", { opacity: Math.round(Math.max(0, Math.min(1, (H - 260) / 900)) * 50) / 100 }, t);
+        put(dark, "dark", { opacity: Math.round(Math.max(0, Math.min(1, (H - 260) / 900)) * 38) / 100 }, t);
+        put(ld, "ld", { opacity: f >= s.locker.front[0] && f < s.locker.front[1] + 14 ? 0 : 1 }, t);
         sl.forEach(function(g, i2) {
           var q2 = s.slices[i2], u = f - q2[0];
           if (u < 0 || u > 26) {

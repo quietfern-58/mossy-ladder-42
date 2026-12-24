@@ -1,0 +1,1918 @@
+{
+ "spec": "p3-beatsheet/1",
+ "id": "ch2_ep04_talent",
+ "channel": "ch2_focus",
+ "title": "ch2_ep04_talent",
+ "format": "other",
+ "look": "lean2d",
+ "track": {
+  "file": null,
+  "bpm": 62,
+  "offset_frames": 0,
+  "bars": 11,
+  "sections": {
+   "drop": 7,
+   "break": 11,
+   "outro": 11
+  }
+ },
+ "set": {
+  "preset": "void",
+  "world": [
+   1080,
+   1920
+  ],
+  "palette": "ink",
+  "accent": "#2EE6D6",
+  "fit": false,
+  "fog": 0,
+  "light_cones": [],
+  "god_rays": {
+   "x": 540,
+   "y": -200,
+   "angle": 0,
+   "intensity": 0
+  },
+  "camera": {
+   "x": 540,
+   "y": 960,
+   "zoom": 1,
+   "drift": true
+  }
+ },
+ "cast": [
+  {
+   "id": "ari",
+   "variant": "ch2_ari",
+   "label": "ARI",
+   "x": 150,
+   "y": 820,
+   "scale": 0.8,
+   "facing": -1,
+   "pose": "idle"
+  },
+  {
+   "id": "tal",
+   "variant": "ch2_juno",
+   "label": "TALENT",
+   "x": 170,
+   "y": 1300,
+   "scale": 0.8,
+   "facing": 1,
+   "pose": "idle",
+   "style": {
+    "accessories": [
+     {
+      "name": "ponytail",
+      "color": "#E9ECE2"
+     },
+     "glasses",
+     {
+      "name": "phone_glow",
+      "state": "off",
+      "color": "#7B6CFF"
+     }
+    ]
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "world",
+   "type": "ch2_focus/bridges",
+   "x": 540,
+   "y": 0,
+   "x0": 230,
+   "pw": 62,
+   "lanes": [
+    {
+     "y": 820,
+     "color": "#2EE6D6",
+     "slots": [
+      [
+       [
+        87,
+        "lay"
+       ]
+      ],
+      [
+       [
+        174,
+        "lay"
+       ]
+      ],
+      [
+       [
+        232,
+        "lay"
+       ],
+       [
+        261,
+        "break"
+       ],
+       [
+        316,
+        "lay"
+       ]
+      ],
+      [
+       [
+        406,
+        "lay"
+       ]
+      ],
+      [
+       [
+        488,
+        "lay"
+       ]
+      ],
+      [
+       [
+        598,
+        "lay"
+       ]
+      ],
+      [
+       [
+        842,
+        "lay"
+       ]
+      ],
+      [
+       [
+        964,
+        "lay"
+       ]
+      ],
+      [
+       [
+        1057,
+        "lay"
+       ]
+      ],
+      [
+       [
+        1161,
+        "lay"
+       ]
+      ]
+     ]
+    },
+    {
+     "y": 1300,
+     "color": "#D4F25A",
+     "slots": [
+      [
+       [
+        17,
+        "lay"
+       ]
+      ],
+      [
+       [
+        25,
+        "lay"
+       ],
+       [
+        261,
+        "peel"
+       ],
+       [
+        379,
+        "lay"
+       ]
+      ],
+      [
+       [
+        32,
+        "lay"
+       ],
+       [
+        523,
+        "peel"
+       ],
+       [
+        830,
+        "lay"
+       ]
+      ],
+      [
+       [
+        131,
+        "lay"
+       ]
+      ],
+      [
+       [
+        138,
+        "lay"
+       ],
+       [
+        705,
+        "tear"
+       ],
+       [
+        839,
+        "lay"
+       ]
+      ],
+      [
+       [
+        395,
+        "lay"
+       ],
+       [
+        697,
+        "tear"
+       ],
+       [
+        848,
+        "lay"
+       ]
+      ],
+      [
+       [
+        868,
+        "lay"
+       ]
+      ],
+      [
+       [
+        888,
+        "lay"
+       ]
+      ],
+      [
+       [
+        932,
+        "lay"
+       ]
+      ],
+      []
+     ]
+    }
+   ],
+   "clock": [
+    [
+     0,
+     8
+    ],
+    [
+     1074,
+     25
+    ],
+    [
+     1080,
+     28
+    ],
+    [
+     1161,
+     29.4
+    ],
+    [
+     1190,
+     30
+    ]
+   ],
+   "tip": [
+    1,
+    2,
+    65,
+    86,
+    24
+   ],
+   "bell": 1190,
+   "shut": 1185,
+   "drawer": 9,
+   "wind": [
+    697,
+    813
+   ],
+   "likes": [
+    [
+     232,
+     549,
+     1110
+    ],
+    [
+     258,
+     549,
+     1110
+    ],
+    [
+     285,
+     549,
+     1110
+    ],
+    [
+     311,
+     549,
+     1110
+    ],
+    [
+     479,
+     611,
+     1110
+    ],
+    [
+     505,
+     611,
+     1110
+    ],
+    [
+     531,
+     611,
+     1110
+    ],
+    [
+     557,
+     611,
+     1110
+    ],
+    [
+     581,
+     611,
+     1110
+    ],
+    [
+     610,
+     611,
+     1110
+    ],
+    [
+     1045,
+     787,
+     1110
+    ],
+    [
+     1060,
+     787,
+     1110
+    ],
+    [
+     1074,
+     787,
+     1110
+    ],
+    [
+     1089,
+     787,
+     1110
+    ],
+    [
+     1103,
+     787,
+     1110
+    ],
+    [
+     1118,
+     787,
+     1110
+    ],
+    [
+     1132,
+     787,
+     1110
+    ],
+    [
+     1231,
+     769,
+     1410
+    ],
+    [
+     1245,
+     769,
+     1410
+    ],
+    [
+     1257,
+     769,
+     1410
+    ],
+    [
+     1266,
+     769,
+     1410
+    ]
+   ]
+  },
+  {
+   "id": "snow",
+   "type": "ch2_focus/snowdump",
+   "x": 0,
+   "y": 0,
+   "z": 1,
+   "at": [
+    819,
+    1430
+   ],
+   "from": [
+    860,
+    1294
+   ],
+   "drops": [
+    [
+     1209,
+     1219,
+     1
+    ],
+    [
+     1247,
+     1256,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "bar": 1,
+   "note": "bar 1",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "shove"
+    },
+    {
+     "act": "pose",
+     "at": 1.1,
+     "beats": 0.15,
+     "who": "tal",
+     "pose": "swing_up"
+    },
+    {
+     "act": "pose",
+     "at": 1.45,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "face",
+     "at": 1.6,
+     "who": "ari",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 1.7,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "idle"
+    },
+    {
+     "act": "move",
+     "at": 1.8,
+     "beats": 0.6,
+     "who": "ari",
+     "to": [
+      165,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "move",
+     "at": 2,
+     "beats": 1,
+     "who": "tal",
+     "to": [
+      385,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2.5,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.15,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3.27,
+     "beats": 0.1,
+     "who": "tal",
+     "pose": "tug_slip"
+    },
+    {
+     "act": "move",
+     "at": 3.27,
+     "beats": 0.3,
+     "who": "tal",
+     "to": [
+      401,
+      1320
+     ],
+     "gait": "none",
+     "ease": "power2.in"
+    },
+    {
+     "act": "pose",
+     "at": 3.7,
+     "beats": 0.1,
+     "who": "tal",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 3.7,
+     "beats": 0.16,
+     "who": "tal",
+     "to": [
+      337,
+      1274
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3.86,
+     "beats": 0.16,
+     "who": "tal",
+     "to": [
+      329,
+      1300
+     ],
+     "gait": "none",
+     "ease": "power2.in",
+     "land": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "pose",
+     "at": 4.25,
+     "beats": 0.15,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "move",
+     "at": 4.45,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      261,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 4.7,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "bar": 2,
+   "note": "bar 2",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "swing_up"
+    },
+    {
+     "act": "pose",
+     "at": 1.4,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "pose",
+     "at": 1.5,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 1.8,
+     "beats": 0.6,
+     "who": "tal",
+     "to": [
+      509,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2.1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 2.9,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 3.45,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      323,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "accessory",
+     "at": 3.6,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "on"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "camera",
+     "at": 4.2,
+     "beats": 0.8,
+     "to": {
+      "x": 470,
+      "y": 1000,
+      "zoom": 1.42
+     },
+     "ease": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "bar": 3,
+   "note": "bar 3",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 485,
+      "y": 1000,
+      "zoom": 1.45
+     },
+     "ease": "none"
+    },
+    {
+     "act": "move",
+     "at": 1.4,
+     "beats": 0.35,
+     "who": "ari",
+     "to": [
+      371,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "hit",
+     "at": 2,
+     "kind": "shake",
+     "strength": 0.3
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "hang_top"
+    },
+    {
+     "act": "move",
+     "at": 2,
+     "beats": 0.15,
+     "who": "ari",
+     "to": [
+      373,
+      1010
+     ],
+     "gait": "none",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "climb"
+    },
+    {
+     "act": "move",
+     "at": 2.7,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      323,
+      820
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 3.9,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 4.35,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      385,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    }
+   ]
+  },
+  {
+   "bar": 4,
+   "note": "bar 4",
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "off"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "look_up"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 8,
+     "to": {
+      "x": 520,
+      "y": 1000,
+      "zoom": 1.45
+     },
+     "ease": "none"
+    },
+    {
+     "act": "face",
+     "at": 1.2,
+     "who": "tal",
+     "dir": -1
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 1.5,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "slump"
+    },
+    {
+     "act": "face",
+     "at": 2.4,
+     "who": "tal",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 2.5,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "move",
+     "at": 2.9,
+     "beats": 0.4,
+     "who": "tal",
+     "to": [
+      571,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "move",
+     "at": 3.45,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      447,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 4.3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "point"
+    },
+    {
+     "act": "pose",
+     "at": 4.3,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    }
+   ]
+  },
+  {
+   "bar": 5,
+   "note": "bar 5",
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "on"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "hit",
+     "at": 1,
+     "kind": "shake",
+     "strength": 0.2
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "to": [
+      571,
+      1300
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 1.8,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 1.8,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 2.25,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      509,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 3.8,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "pose",
+     "at": 4.1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 4.4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    }
+   ]
+  },
+  {
+   "bar": 6,
+   "note": "bar 6",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "pose",
+     "at": 1.6,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 2.0500000000000003,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      571,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "camera",
+     "at": 2.6,
+     "beats": 1.8,
+     "to": {
+      "x": 540,
+      "y": 960,
+      "zoom": 1
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 4.3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "pose",
+     "at": 4.4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    }
+   ]
+  },
+  {
+   "bar": 7,
+   "note": "bar 7",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.7
+   },
+   "do": [
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "off"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.1,
+     "who": "tal",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.35,
+     "who": "tal",
+     "to": [
+      509,
+      1275
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "to": [
+      446,
+      820
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "plank_low"
+    },
+    {
+     "act": "move",
+     "at": 1.35,
+     "beats": 0.35,
+     "who": "tal",
+     "to": [
+      447,
+      1300
+     ],
+     "gait": "none",
+     "ease": "power2.in",
+     "land": "crouch"
+    },
+    {
+     "act": "camera",
+     "at": 1.6,
+     "beats": 0.9,
+     "to": {
+      "x": 465,
+      "y": 984,
+      "zoom": 1.48
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 2.3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "resist"
+    },
+    {
+     "act": "pose",
+     "at": 2.4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 2.9,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "plank_low"
+    },
+    {
+     "act": "camera",
+     "at": 3,
+     "beats": 1.8,
+     "to": {
+      "x": 455,
+      "y": 984,
+      "zoom": 1.5
+     },
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "crouch"
+    },
+    {
+     "act": "face",
+     "at": 3.2,
+     "who": "tal",
+     "dir": 1
+    },
+    {
+     "act": "pose",
+     "at": 3.8,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "look_up"
+    },
+    {
+     "act": "move",
+     "at": 4.2,
+     "beats": 0.5,
+     "who": "ari",
+     "to": [
+      571,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    }
+   ]
+  },
+  {
+   "bar": 8,
+   "note": "bar 8",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.15,
+     "who": "tal",
+     "pose": "pocket_pat"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 1.4,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_up"
+    },
+    {
+     "act": "camera",
+     "at": 1.4,
+     "beats": 2.4,
+     "to": {
+      "x": 590,
+      "y": 986,
+      "zoom": 1.46
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 1.6,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 2.2,
+     "beats": 0.5,
+     "who": "tal",
+     "to": [
+      571,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "move",
+     "at": 2.45,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      633,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2.8,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "move",
+     "at": 3.1,
+     "beats": 0.3,
+     "who": "tal",
+     "to": [
+      633,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3.5,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "move",
+     "at": 3.8,
+     "beats": 0.3,
+     "who": "tal",
+     "to": [
+      695,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 4.3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "camera",
+     "at": 4.6,
+     "beats": 1.2,
+     "to": {
+      "x": 540,
+      "y": 960,
+      "zoom": 1
+     },
+     "ease": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "bar": 9,
+   "note": "bar 9",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "swing_down"
+    },
+    {
+     "act": "pose",
+     "at": 1.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "slump"
+    },
+    {
+     "act": "move",
+     "at": 1.4,
+     "beats": 0.4,
+     "who": "tal",
+     "to": [
+      757,
+      1300
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 2,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 2.6500000000000004,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      695,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "pocket_pat"
+    },
+    {
+     "act": "hit",
+     "at": 3,
+     "kind": "shake",
+     "strength": 0.2
+    },
+    {
+     "act": "pose",
+     "at": 3.4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 3.6,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "slump"
+    },
+    {
+     "act": "pose",
+     "at": 4.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "camera",
+     "at": 4.2,
+     "beats": 0.8,
+     "to": {
+      "x": 640,
+      "y": 992,
+      "zoom": 1.26
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "pose",
+     "at": 4.4,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "accessory",
+     "at": 4.4,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "on"
+    }
+   ]
+  },
+  {
+   "bar": 10,
+   "note": "bar 10",
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "camera",
+     "at": 1,
+     "beats": 4,
+     "to": {
+      "x": 640,
+      "y": 994,
+      "zoom": 1.28
+     },
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 1.4,
+     "beats": 0.15,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "move",
+     "at": 1.8499999999999999,
+     "beats": 0.4,
+     "who": "ari",
+     "to": [
+      757,
+      820
+     ],
+     "gait": "walk",
+     "ease": "none"
+    },
+    {
+     "act": "pose",
+     "at": 1.9,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "look_up"
+    },
+    {
+     "act": "pose",
+     "at": 3,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "hooked"
+    },
+    {
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "kneel"
+    },
+    {
+     "act": "pose",
+     "at": 4,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "tap"
+    },
+    {
+     "act": "pose",
+     "at": 4.1,
+     "beats": 0.2,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "pose",
+     "at": 4.6,
+     "beats": 0.2,
+     "who": "ari",
+     "pose": "swing_up"
+    }
+   ]
+  },
+  {
+   "bar": 11,
+   "note": "bar 11",
+   "hit": {
+    "kind": "shake",
+    "strength": 0.6
+   },
+   "do": [
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.1,
+     "who": "ari",
+     "pose": "swing_down"
+    },
+    {
+     "act": "accessory",
+     "at": 1,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "off"
+    },
+    {
+     "act": "pose",
+     "at": 1,
+     "beats": 0.12,
+     "who": "tal",
+     "pose": "look_up"
+    },
+    {
+     "act": "move",
+     "at": 1.12,
+     "beats": 0.55,
+     "who": "ari",
+     "to": [
+      965,
+      820
+     ],
+     "gait": "run",
+     "ease": "none"
+    },
+    {
+     "act": "label_off",
+     "at": 1.35,
+     "who": "ari"
+    },
+    {
+     "act": "pose",
+     "at": 1.4,
+     "beats": 0.15,
+     "who": "tal",
+     "pose": "crouch"
+    },
+    {
+     "act": "pose",
+     "at": 1.62,
+     "beats": 0.1,
+     "who": "ari",
+     "pose": "celebrate"
+    },
+    {
+     "act": "pose",
+     "at": 1.72,
+     "beats": 0.08,
+     "who": "tal",
+     "pose": "jump"
+    },
+    {
+     "act": "move",
+     "at": 1.72,
+     "beats": 0.28,
+     "who": "tal",
+     "to": [
+      854,
+      1226
+     ],
+     "gait": "none",
+     "ease": "power1.out"
+    },
+    {
+     "act": "remove",
+     "at": 1.8,
+     "id": "ari",
+     "fx": "fade"
+    },
+    {
+     "act": "hit",
+     "at": 2,
+     "kind": "shake",
+     "strength": 0.55
+    },
+    {
+     "act": "fx",
+     "at": 2,
+     "beats": 0.5,
+     "kind": "dust",
+     "where": [
+      880,
+      1130
+     ]
+    },
+    {
+     "act": "pose",
+     "at": 2.02,
+     "beats": 0.06,
+     "who": "tal",
+     "pose": "shoved"
+    },
+    {
+     "act": "move",
+     "at": 2.02,
+     "beats": 0.16,
+     "who": "tal",
+     "to": [
+      819,
+      1248
+     ],
+     "gait": "none",
+     "ease": "power1.out"
+    },
+    {
+     "act": "pose",
+     "at": 2.18,
+     "beats": 0.1,
+     "who": "tal",
+     "pose": "hang"
+    },
+    {
+     "act": "move",
+     "at": 2.18,
+     "beats": 0.46,
+     "who": "tal",
+     "to": [
+      819,
+      1580
+     ],
+     "gait": "none",
+     "ease": "power2.in"
+    },
+    {
+     "act": "label_off",
+     "at": 2.2,
+     "who": "tal"
+    },
+    {
+     "act": "pose",
+     "at": 2.6,
+     "beats": 0.06,
+     "who": "tal",
+     "pose": "sit"
+    },
+    {
+     "act": "camera",
+     "at": 2.62,
+     "beats": 0.9,
+     "to": {
+      "x": 655,
+      "y": 1235,
+      "zoom": 1.7
+     },
+     "ease": "sine.inOut"
+    },
+    {
+     "act": "fx",
+     "at": 2.64,
+     "beats": 0.8,
+     "kind": "dust",
+     "where": [
+      819,
+      1574
+     ]
+    },
+    {
+     "act": "accessory",
+     "at": 2.85,
+     "who": "tal",
+     "name": "phone_glow",
+     "state": "on"
+    },
+    {
+     "act": "hit",
+     "at": 3,
+     "kind": "shake",
+     "strength": 0.4
+    },
+    {
+     "act": "move",
+     "at": 3,
+     "beats": 0.12,
+     "who": "tal",
+     "to": [
+      819,
+      1598
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 3.2,
+     "beats": 0.3,
+     "who": "tal",
+     "to": [
+      819,
+      1580
+     ],
+     "gait": "none",
+     "ease": "sine.out"
+    },
+    {
+     "act": "move",
+     "at": 3.9,
+     "beats": 0.15,
+     "who": "tal",
+     "to": [
+      814,
+      1580
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 4.1,
+     "beats": 0.15,
+     "who": "tal",
+     "to": [
+      824,
+      1580
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    },
+    {
+     "act": "move",
+     "at": 4.3,
+     "beats": 0.15,
+     "who": "tal",
+     "to": [
+      819,
+      1580
+     ],
+     "gait": "none",
+     "ease": "power2.out"
+    }
+   ]
+  }
+ ],
+ "payoff": {
+  "winner": "ari",
+  "start_at": 3,
+  "light": "none",
+  "push_in": 1,
+  "fade_frames": 12,
+  "end": "black"
+ }
+}
