@@ -253,7 +253,7 @@
         });
         for (var q2 in nums) put(nums[q2], "n" + q2, { opacity: +q2 === want ? 1 : 0 }, t);
         var vw = s.view ? s.view[Math.min(f, s.view.length - 1)] : [540, 960, 1];
-        put(badge, "badge", { transform: "translate(" + n1(vw[0]) + " " + n1(vw[1] - (s.view ? 590 : 570) / vw[2]) + ") scale(" + (function() {
+        put(badge, "badge", { transform: "translate(" + n1(vw[0] - (s.view ? 300 : 0) / vw[2]) + " " + n1(vw[1] - (s.view ? 590 : 570) / vw[2]) + ") scale(" + (function() {
           var z = 9;
           s.count.forEach(function(c2) {
             if (f >= c2[0]) z = f - c2[0];

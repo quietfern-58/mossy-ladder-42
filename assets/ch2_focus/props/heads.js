@@ -270,11 +270,11 @@
         put(ph, "ph", { opacity: f >= s.phone[0] && f < s.phone[1] ? 1 : 0, transform: "translate(" + n1(hA.x + 960 + (f < s.phone[0] + 40 ? 5 * Math.sin(f * 2.4) : 0)) + " " + (hA.y + 960) + ")" }, t);
         var u = Math.min(1, Math.max(0, (f - s.pair[0]) / 9)), v = Math.min(1, Math.max(0, (f - s.pair[1]) / 8)), X1 = hA.x + 300 + 300 * u, Y1 = hA.y + 560 - 70 * u, X2 = hA.x + 300 + 400 * v, Y2 = hA.y + 640 - 100 * v;
         if (s.pairTo) {
-          var h1 = Math.min(1, Math.max(0, (f - s.pair[1]) / 6)), wv = 4 * Math.sin(f / 5) * h1;
+          var h1 = Math.min(1, Math.max(0, (f - s.pair[1]) / 6)), wv = 3 * Math.sin(f / 5) * h1;
           X1 += (s.pairTo[0] - X1) * h1;
           Y1 += (key(s.pairTo[2], f) - Y1) * h1 + wv;
           X2 += (s.pairTo[1] - X2) * v;
-          Y2 += (key(s.pairTo[2], f) - Y2) * v - wv;
+          Y2 += (key(s.pairTo[2], f) + (s.pairTo[3] || 0) - Y2) * v - wv * 0.5;
         }
         put(pr, "pr", { opacity: f >= s.pair[0] && f < s.pair[2] ? 1 : 0 }, t);
         put(pA, "pA", { transform: "translate(" + n1(X1) + " " + n1(Y1) + ") scale(1.5) rotate(-6)" }, t);
@@ -288,7 +288,7 @@
     var o = k.body, h = s.heads[1], fr = el("g", { opacity: 0 }, o), i;
     for (i = 0; i < 15; i++) page(el("g", { transform: "translate(" + (h.x + s.bury[2] - 170 + i % 8 * 50 - (i > 7 ? -25 : 0)) + " " + (h.y + 762 - (i > 7 ? 44 : 0)) + ") rotate(" + (i * 41 % 33 - 16) + ")" }, fr), i, 1);
     var bl = s.blanket, bp = el("path", { fill: "#56627E", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round", opacity: 0 }, o), bf = el("path", { fill: "none", stroke: "#7C89A8", "stroke-width": 6, "stroke-linecap": "round", opacity: 0 }, o);
-    var HELD = [[-74, 0], [74, 0], [92, 196], [-92, 196]], LAID = [[-126, -66], [104, -60], [136, 0], [-146, 0]];
+    var HELD = [[-74, 0], [74, 0], [90, 166], [-90, 166]], LAID = [[-126, -66], [104, -60], [136, 0], [-146, 0]];
     Promise.resolve().then(function() {
       var tl = root.__timelines && root.__timelines.main;
       if (!tl) return;
