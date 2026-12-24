@@ -1006,7 +1006,7 @@
       var htg = mk("g", null, L.b_body.hs);
       counterFlip.push({ el: htg, x: htx });
       var hts = String(v.head_text);
-      mk("text", { x: htx, y: hty, "text-anchor": "middle", "font-family": "Arial, Helvetica, sans-serif", "font-weight": 900, "font-size": hts.length > 2 ? 15 : 19, fill: "#FFFFFF" }, htg).textContent = hts;
+      mk("text", { x: htx, y: hty, "text-anchor": "middle", "font-family": "Inter, Arial, sans-serif", "font-weight": 900, "font-size": hts.length > 2 ? 15 : 19, fill: "#FFFFFF" }, htg).textContent = hts;
     }
     function outlined(parent, d, fill, w) {
       shape(parent, d, v.outline, v.outline, 2 * OW + (w || 0));
@@ -1120,7 +1120,7 @@
       shape(g, circleD(cx, cy - 2.5, 19.5), c);
       var tg = mk("g", null, g);
       counterFlip.push({ el: tg, x: cx });
-      mk("text", { x: cx, y: cy + 3, "text-anchor": "middle", "font-family": "Arial, Helvetica, sans-serif", "font-weight": 900, "font-size": 14, fill: "#FFFFFF" }, tg).textContent = it.text || "BUY";
+      mk("text", { x: cx, y: cy + 3, "text-anchor": "middle", "font-family": "Inter, Arial, sans-serif", "font-weight": 900, "font-size": 14, fill: "#FFFFFF" }, tg).textContent = it.text || "BUY";
       mk("circle", { cx: 0, cy: faN, r: LW / 2, fill: v.body }, g);
     }, card: function(it, c) {
       var g = stateGroup("card", "on", held("card", it, c, drawCard));
@@ -1246,7 +1246,7 @@
         shape(g, rrectD(-16, y + 18, 32, 10, 2), c, v.outline, 1.5);
         var tg = mk("g", null, g);
         counterFlip.push({ el: tg, x: 0 });
-        mk("text", { x: 0, y: y + 26, "text-anchor": "middle", "font-family": "Arial, Helvetica, sans-serif", "font-weight": 900, "font-size": 7.6, fill: v.outline }, tg).textContent = it.text || "HOURS";
+        mk("text", { x: 0, y: y + 26, "text-anchor": "middle", "font-family": "Inter, Arial, sans-serif", "font-weight": 900, "font-size": 7.6, fill: v.outline }, tg).textContent = it.text || "HOURS";
       }
       mk("circle", { cx: 0, cy: y, r: LW / 2, fill: v.body }, g);
     }

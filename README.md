@@ -6,7 +6,7 @@ A small 2D stick-figure animation engine. A scene is described in one JSON file 
 
 1. Put the scene files in `sheets/`, for example `sheets/example.json`.
 2. Open **Actions → Render scenes → Run workflow** and type the file names without `.json`, separated by spaces.
-3. Download the artifacts when they finish. Each holds the MP4 and a check report, and is deleted after one day.
+3. Download the artifacts when they finish. Each holds the MP4, a small AV1 version of it (`_av1.mp4`) and a check report, and is deleted after one day.
 
 The workflow only runs when someone starts it. Each scene is its own job, with a 60-minute limit, and one failed scene does not stop the others.
 
@@ -26,6 +26,7 @@ Needs Node 22.19 or later and ffmpeg.
     node studio/tools/validate.mjs --sheet sheets/example.json
     node studio/tools/build_short.mjs sheets/example.json --render --no-gpu --output out/example.mp4
     node studio/tools/check.mjs out/example.mp4 --sheet sheets/example.json
+    node studio/tools/upload.mjs out/example.mp4      # the AV1 version; needs an ffmpeg with SVT-AV1
 
 `--snapshot 0,5,12` instead of `--render` makes still pictures at those seconds.
 
@@ -35,7 +36,7 @@ Needs Node 22.19 or later and ffmpeg.
 |---|---|
 | `sheets/` | scene files |
 | `studio/template/` | the engine and page |
-| `studio/tools/` | validate, build, check |
+| `studio/tools/` | validate, build, check, AV1 version |
 | `assets/shared/` | character rigs, poses, sets, effects |
 | `assets/ch1_money/`, `assets/ch2_focus/` | extra props and characters for two scene families |
 

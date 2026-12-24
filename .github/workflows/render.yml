@@ -130,6 +130,9 @@ jobs:
           [[ -z "$SECONDS_ONLY" ]] || args+=(--end "$SECONDS_ONLY")
           node studio/tools/check.mjs "out/$SHEET.mp4" "${args[@]}"
 
+      - name: Small AV1 version
+        run: node studio/tools/upload.mjs "out/$SHEET.mp4"
+
       - name: Summary
         if: always()
         run: if [[ -f out/report.md ]]; then cat out/report.md >> "$GITHUB_STEP_SUMMARY"; fi

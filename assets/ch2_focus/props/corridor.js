@@ -45,7 +45,7 @@
       el("stop", { offset: c[0], "stop-color": c[1] }, gr);
     });
     var dawnW = [];
-    [[130, 330]].forEach(function(w) {
+    [[80, 330]].forEach(function(w) {
       var x2 = w[0], y = w[1];
       el("rect", { x: x2 - 100, y, width: 200, height: 420, fill: "#9FD9FF" }, o);
       el("circle", { cx: x2 + 30, cy: y + 130, r: 44, fill: "#FFF9F0" }, o);
@@ -87,8 +87,8 @@
     el("circle", { cx: 24, cy: 1230, r: 12, fill: "#fff", stroke: INK, "stroke-width": 5 }, leaf);
     el("rect", { x: DX - 125, y: 846, width: 250, height: 92, rx: 12, fill: INK, stroke: TEAL, "stroke-width": 8 }, o);
     txt(o, DX, 914, 64, "#fff", "EXAM");
-    var beam = el("path", { d: "M30 750H230L620 " + (G + 200) + "H200Z", fill: "#fff", opacity: 0 }, o), dark = el("rect", { x: -400, y: -400, width: 1900, height: 2900, fill: "#2B1550", opacity: 0 }, o);
-    var CX = 402, CY = 470, cal = el("g", { transform: "translate(" + CX + " " + CY + ")" }, o);
+    var beam = el("path", { d: "M-20 750H180L570 " + (G + 200) + "H150Z", fill: "#fff", opacity: 0 }, o), dark = el("rect", { x: -400, y: -400, width: 1900, height: 2900, fill: "#2B1550", opacity: 0 }, o);
+    var CX = 345, CY = 470, cal = el("g", { transform: "translate(" + CX + " " + CY + ")" }, o);
     el("rect", { x: -142, y: -20, width: 284, height: 330, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 8 }, cal);
     el("path", { d: "M-138 60V-4a12 12 0 0 1 12 -12H126a12 12 0 0 1 12 12V60Z", fill: RED }, cal);
     txt(cal, 0, 42, 46, "#fff", "DAYS");

@@ -11,6 +11,13 @@
         font-weight: 700;
         font-style: normal;
       }
+      /* every sign, badge and price tag: one bundled file, so all computers draw the same letters */
+      @font-face {
+        font-family: "Inter";
+        src: url("fonts/Inter-900.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
       html, body { margin: 0; padding: 0; background: #000; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090d; }
       .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
