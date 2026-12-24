@@ -37,9 +37,9 @@
       tl.set(nd, u, t);
     };
   }
-  function page(g, i) {
-    el("rect", { x: -36, y: -25, width: 72, height: 50, rx: 4, fill: ["#FBFCFE", "#E8EDF6", "#F4F1FA"][i % 3], stroke: INK, "stroke-width": 4.5 }, g);
-    el("path", { d: "M-25 -10H25M-25 2H25M-25 14H" + (i % 2 ? 4 : 16), stroke: "#8FA3C8", "stroke-width": 4 }, g);
+  function page(g, i, dk) {
+    el("rect", { x: -36, y: -25, width: 72, height: 50, rx: 4, fill: (dk ? ["#869B6C", "#788E5F", "#92A678"] : ["#FBFCFE", "#E8EDF6", "#F4F1FA"])[i % 3], stroke: INK, "stroke-width": 4.5 }, g);
+    el("path", { d: "M-25 -10H25M-25 2H25M-25 14H" + (i % 2 ? 4 : 16), stroke: dk ? "#4E6238" : "#8FA3C8", "stroke-width": 4 }, g);
     return g;
   }
   S.registerProp("ch2_focus/heads", function(s, k) {
@@ -61,9 +61,9 @@
       if (ari) el("path", { d: "M250 1120C190 990 60 900 20 700C-30 380 90 40 480 36C640 32 780 70 860 150", fill: "none", stroke: INK, "stroke-width": 66, "stroke-linecap": "round" }, g), el("path", { d: "M250 1120C190 990 60 900 20 700C-30 380 90 40 480 36C640 32 780 70 860 150", fill: "none", stroke: "#1E8F8C", "stroke-width": 46, "stroke-linecap": "round" }, g);
       el("path", { d: OUT, fill: skin, stroke: INK, "stroke-width": 14, "stroke-linejoin": "round" }, g);
       r.mouth = el("path", { fill: "none", stroke: INK, "stroke-width": 10, "stroke-linecap": "round" }, g);
-      el("path", { d: CAV, fill: ari ? "#5D5A9E" : "#6E8F33" }, g);
+      el("path", { d: CAV, fill: ari ? "#5D5A9E" : "#5F7F2A" }, g);
       var rm = el("g", { "clip-path": "url(#" + uid + "c" + hi + ")" }, g);
-      for (i = 0; i < 9; i++) el("path", { d: "M" + (110 + i * 90) + " 150V800", stroke: ari ? "#6F6CB4" : "#7FA23F", "stroke-width": 8 }, rm);
+      for (i = 0; i < 9; i++) el("path", { d: "M" + (110 + i * 90) + " 150V800", stroke: ari ? "#6F6CB4" : "#6C8D34", "stroke-width": 8 }, rm);
       el("rect", { x: 60, y: 776, width: 820, height: 30, fill: ari ? "#3B3870" : "#48651E" }, rm);
       r.dawn = el("path", { d: CAV, fill: "#FFC9A8", opacity: 0 }, rm);
       if (ari) {
@@ -109,7 +109,7 @@
       P = P.slice(0, MX);
       var hg = el("g", {}, rm);
       r.P = P.map(function(p, i2) {
-        var q = page(el("g", { opacity: 0 }, hg), i2);
+        var q = page(el("g", { opacity: 0 }, hg), i2, hi);
         p.g = q;
         p.r = i2 * 47 % 37 - 18;
         p.on = -99;
@@ -128,6 +128,7 @@
         if (!st) p.on = 1e9;
         return p;
       });
+      r.shade = el("path", { d: CAV, fill: ari ? "#141440" : "#0C1406", opacity: 0 }, rm);
       el("path", { d: CAV, fill: "none", stroke: INK, "stroke-width": 12 }, g);
       if (ari) {
         el("circle", { cx: 440, cy: 892, r: 84, fill: TEAL, stroke: INK, "stroke-width": 12 }, g);
@@ -138,7 +139,7 @@
       }
       r.fall = el("g", {}, g);
       r.F = h.burst ? P.slice(0, 60).map(function(p, i2) {
-        return page(el("g", { opacity: 0 }, r.fall), i2);
+        return page(el("g", { opacity: 0 }, r.fall), i2, 1);
       }) : [];
       el("ellipse", { cx: 882, cy: 470, rx: 64, ry: 80, fill: "#fff", stroke: INK, "stroke-width": 11 }, g);
       var eg = el("g", { "clip-path": "url(#" + uid + "e" + hi + ")" }, g);
@@ -189,6 +190,7 @@
           var r = HD[hi], op = key(h.lid, f), H = 160 * (1 - op) + 8;
           put(r.lid, "lid" + hi, { height: n1(H) }, t);
           put(r.pu, "pu" + hi, { cx: n1(900 + 8 * Math.sin(f / 23 + hi)), cy: n1(474 + 6 * Math.sin(f / 31)) }, t);
+          put(r.shade, "sh" + hi, { opacity: n1(key(h.dim, f) * 100) / 100 }, t);
           var yw = key(h.yawn, f);
           put(r.mouth, "m" + hi, { d: yw > 0.05 ? "M900 768Q" + n1(930) + " " + n1(768 - 34 * yw) + " 962 764Q940 " + n1(768 + 50 * yw) + " 900 768Z" : key(h.smile, f) > 0.5 ? "M884 748Q914 782 960 762" : "M890 768Q920 760 960 764" }, t);
           r.P.forEach(function(p, i) {
@@ -224,7 +226,7 @@
           var mz = f >= h.mark[0] ? 1 + 0.4 * Math.max(0, 1 - (f - h.mark[0]) / 8) : 1;
           put(r.mk, "mk" + hi, { opacity: f >= h.mark[0] ? 1 : 0, transform: "translate(" + n1(480 * (1 - mz)) + " " + n1(260 * (1 - mz)) + ") scale(" + n1(mz * 100) / 100 + ")" }, t);
           if (!hi) {
-            put(r.dawn, "dawn", { opacity: n1(key(s.dawn, f) * 5) / 10 }, t);
+            put(r.dawn, "dawn", { opacity: n1(key(s.dawn, f) * 3) / 10 }, t);
             r.dr.forEach(function(q, i) {
               put(q, "dr" + i, { opacity: f >= (s.lit[i] == null ? 1e9 : s.lit[i]) ? 1 : 0 }, t);
             });
@@ -258,20 +260,14 @@
     return { top: 0, outline: [[0, 0], [1480, 0], [1480, 3100], [0, 3100]] };
   });
   S.registerProp("ch2_focus/headfront", function(s, k) {
-    var o = k.body, sh = s.heads.map(function(h2, i2) {
-      return el("path", { d: CAV, transform: "translate(" + h2.x + " " + h2.y + ")", fill: i2 ? "#0C1406" : "#141440", opacity: 0 }, o);
-    });
-    var h = s.heads[1], fr = el("g", { opacity: 0 }, o), i;
-    for (i = 0; i < 15; i++) page(el("g", { transform: "translate(" + (h.x + s.bury[2] - 170 + i % 8 * 50 - (i > 7 ? -25 : 0)) + " " + (h.y + 762 - (i > 7 ? 44 : 0)) + ") rotate(" + (i * 41 % 33 - 16) + ")" }, fr), i);
+    var o = k.body, h = s.heads[1], fr = el("g", { opacity: 0 }, o), i;
+    for (i = 0; i < 15; i++) page(el("g", { transform: "translate(" + (h.x + s.bury[2] - 170 + i % 8 * 50 - (i > 7 ? -25 : 0)) + " " + (h.y + 762 - (i > 7 ? 44 : 0)) + ") rotate(" + (i * 41 % 33 - 16) + ")" }, fr), i, 1);
     Promise.resolve().then(function() {
       var tl = root.__timelines && root.__timelines.main;
       if (!tl) return;
       var put = putter(tl);
       for (var f = 0; f < T.totalFrames; f++) {
         var t = Math.max(0, f / FPS - 6e-4);
-        s.heads.forEach(function(h2, i2) {
-          put(sh[i2], "s" + i2, { opacity: n1(key(h2.dim, f) * 100) / 100 }, t);
-        });
         put(fr, "fr", { opacity: f >= s.bury[0] && f < s.bury[1] ? 1 : 0 }, t);
       }
     });
