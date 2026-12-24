@@ -72,7 +72,7 @@
       far.push(c);
     }
     var ridge = el("g", {}, o);
-    el("path", { d: "M-900 1700L-470 420L-380 520L-210 90L-110 240L20 0L150 230L250 130L420 480L520 400L980 1700Z", fill: "#4A3560", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, ridge);
+    el("path", { d: "M-820 1700L-400 540L-210 90L-110 240L20 0L150 230L250 130L420 480L520 400L980 1700Z", fill: "#4A3560", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, ridge);
     el("path", { d: "M20 0L70 90L30 130L-10 95L-50 128L-34 92ZM-210 90L-175 175L-215 160L-250 190ZM250 130L280 195L245 185L215 205Z", fill: "#F7DCD6" }, ridge);
     el("path", { d: "M20 0L150 230L250 130L420 480L300 900H90L140 520L60 330Z", fill: "#38284C" }, ridge);
     var hillF = el("g", {}, o);
