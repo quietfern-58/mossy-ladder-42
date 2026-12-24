@@ -51,7 +51,7 @@
         var L = d[1] - d[0];
         tl.fromTo(sun, { x: -190, y: 10 }, { x: 0, y: -80, duration: L / 2, ease: "sine.out", immediateRender: false }, d[0]);
         tl.fromTo(sun, { x: 0, y: -80 }, { x: 190, y: 10, duration: L / 2, ease: "sine.in", immediateRender: false }, d[0] + L / 2);
-        tl.fromTo(night, { opacity: 0.85 }, { opacity: 0, duration: L * 0.14, ease: "none", immediateRender: d[0] === 0 && false }, d[0]);
+        if (d[0] > 0) tl.fromTo(night, { opacity: 0.85 }, { opacity: 0, duration: L * 0.14, ease: "none", immediateRender: false }, d[0]);
         tl.fromTo(night, { opacity: 0 }, { opacity: 0.85, duration: L * 0.16, ease: "none", immediateRender: false }, d[1] - L * 0.16);
       });
       tl.set(night, { opacity: 0 }, 0);

@@ -65,14 +65,16 @@
       })(g, i === 1 ? -1 : 1);
     }
     var cr = el("g", {}, G), eye = null;
-    T(cr).P("M-62,-96 L-34,-116 L-12,-100 L14,-120 L36,-98 L62,-106 L40,-70 L16,-78 L-8,-62 L-30,-76 Z", "#140A14", { stroke: OL, "stroke-width": 5, "stroke-linejoin": "round" });
-    k.noshard(el("ellipse", { cx: 0, cy: -90, rx: 40, ry: 18, fill: "#FF4FA3", opacity: 0.35 }, cr));
+    T(cr).P("M-74,-84 L-40,-106 L-14,-90 L14,-108 L42,-88 L74,-96 L48,-50 L18,-60 L-8,-40 L-36,-58 Z", "#140A14", { stroke: OL, "stroke-width": 5, "stroke-linejoin": "round" });
+    k.noshard(el("ellipse", { cx: 0, cy: -75, rx: 48, ry: 20, fill: "#FF4FA3", opacity: 0.35 }, cr));
     eye = el("g", {}, cr);
-    T(eye).C(-15, -92, 9, "#FFF1A8");
-    T(eye).C(14, -94, 9, "#FFF1A8");
+    T(eye).C(-19, -75, 12, "#FFF1A8");
+    T(eye).C(18, -77, 12, "#FFF1A8");
+    T(eye).C(-17, -74, 5, "#140A14");
+    T(eye).C(20, -76, 5, "#140A14");
     show(cr, ev.crack);
     later(function(tl) {
-      tl.fromTo(cr, { scale: 0.3, svgOrigin: "0 -90" }, { scale: 1, svgOrigin: "0 -90", duration: 0.3, ease: "back.out(2)", immediateRender: false }, ev.crack);
+      tl.fromTo(cr, { scale: 0.3, svgOrigin: "0 -75" }, { scale: 1, svgOrigin: "0 -75", duration: 0.3, ease: "back.out(2)", immediateRender: false }, ev.crack);
       steps(tl, eye, ev.eye || [[0, 0, 0]], function(q) {
         return { x: q[1], y: q[2] };
       });
@@ -101,6 +103,7 @@
     T(rp).P("M-44,-174 V0 M44,-174 V0", "none", { stroke: OL, "stroke-width": 14 });
     T(rp).P("M-44,-174 V0 M44,-174 V0", "none", { stroke: "#E8C789", "stroke-width": 8 });
     show(rp, ev.rope);
+    G.appendChild(cr);
     var a2 = el("g", {}, G);
     T(a2).P("M30,-96 q60,-20 70,-66", "none", { stroke: OL, "stroke-width": 22, "stroke-linecap": "round" });
     T(a2).P("M30,-96 q60,-20 70,-66", "none", { stroke: "#FF4FA3", "stroke-width": 13, "stroke-linecap": "round" });

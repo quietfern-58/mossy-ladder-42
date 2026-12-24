@@ -41,7 +41,7 @@
     var i, W = +s.w, H = +s.h;
     var st = { stroke: OL, "stroke-width": 6, "stroke-linejoin": "round" };
     for (i = 0; i < 18; i++) (function(i2) {
-      var g = el("g", {}, k.body), t = T(g), c = i2 % 6, a = -1 + 2 * (i2 * 7 % 18) / 17, x0 = a * W * 0.4, y0 = -H * (0.15 + 0.7 * (i2 * 5 % 9) / 9), x1 = x0 + a * (300 + i2 * 61 % 260), up = 200 + i2 * 97 % 420, r = (i2 % 2 ? 1 : -1) * (300 + i2 * 83 % 420), f = 1 + i2 % 5 * 0.12, y1 = -8 - i2 * 31 % 40;
+      var g = el("g", {}, k.body), t = T(g), c = i2 % 6, a = -1 + 2 * (i2 * 7 % 18) / 17, x0 = a * W * 0.4, y0 = -H * (0.15 + 0.7 * (i2 * 5 % 9) / 9), x1 = x0 + a * (300 + i2 * 61 % 260), up = 200 + i2 * 97 % 420, r = (i2 % 2 ? 1 : -1) * (360 + 180 * (i2 % 3)) + i2 * 13 % 27 - 13, f = 1 + i2 % 5 * 0.12, y1 = 6 - i2 * 31 % 34;
       if (c === 5) {
         for (var j = 0; j < 4; j++) el("ellipse", { cx: j * 26 - 39, cy: 0, rx: 17, ry: j % 2 ? 6 : 11, fill: "none", stroke: j % 2 ? "#8B94A8" : "#C9CED8", "stroke-width": 8 }, g);
       } else if (c === 4) {
