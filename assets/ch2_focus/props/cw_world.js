@@ -79,7 +79,7 @@
     el("rect", { x: -1300, y: TOP - 74, width: 3800, height: 66, fill: "#39426B", stroke: INK, "stroke-width": 10 }, o);
     for (i = 0; i < 22; i++) {
       var hx = -200 + i * 331 % 1560, hy = F - 260 - i * 517 % 2780;
-      if (Math.abs(hx - s.lanes[0]) > 130 && Math.abs(hx - s.lanes[1]) > 130 && Math.abs(hx - 560) > 90) {
+      if (Math.abs(hx - s.lanes[0]) > 200 && Math.abs(hx - s.lanes[1]) > 150 && Math.abs(hx - 560) > 90) {
         var q = hold(o, hx, hy, i, 0.6);
         q.setAttribute("opacity", 0.5);
       }
@@ -92,13 +92,13 @@
     });
     var L = el("g", {}, o), gone = null;
     s.lanes.forEach(function(x, a) {
-      for (i = 0; i < s.n; i++) {
-        var h = hold(L, x, F - s.h0 - s.d * i, i * 2 + a * 3);
-        if (s.gone && s.gone[0] === a && s.gone[1] === i) gone = h;
-      }
+      for (i = -2; i < s.n; i++) [-1, 1].forEach(function(sd) {
+        var h = hold(L, x + sd * s.side, F - s.h0 - s.d * i, (i + 2) * 2 + a * 3 + (sd > 0 ? 1 : 0), 0.9);
+        if (s.gone && s.gone[0] === a && s.gone[1] === i && sd === s.gone[3]) gone = h;
+      });
     });
     if (gone) {
-      var sc = el("g", { transform: "translate(" + s.lanes[s.gone[0]] + " " + (F - s.h0 - s.d * s.gone[1]) + ")", opacity: 0 }, o);
+      var sc = el("g", { transform: "translate(" + (s.lanes[s.gone[0]] + s.side * s.gone[3]) + " " + (F - s.h0 - s.d * s.gone[1]) + ")", opacity: 0 }, o);
       el("path", { d: "M-34 -10L-12 -24L6 -14L30 -20L34 8L10 24L-14 16L-34 18Z", fill: "#46558C" }, sc);
       el("circle", { r: 7, fill: INK }, sc);
     }
@@ -111,7 +111,7 @@
     var pr = s.prints.map(function(q2) {
       var g = el("g", { opacity: 0, transform: "translate(" + q2[1] + " " + q2[2] + ") rotate(" + q2[3] + ") scale(.8)" }, o);
       print(g, q2[4] || "#fff");
-      return { g, f: q2[0] };
+      return { g, f: q2[0], y: q2[2], t: "translate(" + q2[1] + " " + q2[2] + ") rotate(" + q2[3] + ")" };
     });
     var cr = s.crowd.map(function(q2) {
       var g = el("g", {}, o), rope = el("path", { stroke: "#39426B", "stroke-width": 9, d: "" }, o), b = el("path", { d: "", stroke: INK, "stroke-width": 50, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g), c = el("path", { d: "", stroke: q2.c, "stroke-width": 33, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g), h = el("circle", { r: 46, fill: q2.c, stroke: INK, "stroke-width": 9 }, g);
@@ -152,14 +152,16 @@
         put(gone, { opacity: f < s.gone[2] ? 1 : 0 }, t);
         put(sc, { opacity: f < s.gone[2] ? 0 : 1 }, t);
       }
+      var G = s.glow, gy = G ? G[1] + (G[3] - G[1]) * (f - G[0]) / (G[2] - G[0]) : 0;
       pr.forEach(function(q2) {
-        put(q2.g, { opacity: f >= q2.f ? 0.62 : 0 }, t);
+        var on = G && f >= G[0] && f < G[2] + 12 && q2.y <= gy && q2.y > gy - 460;
+        put(q2.g, { opacity: f >= q2.f ? on ? 1 : 0.62 : 0, transform: q2.t + (on ? " scale(1.12)" : " scale(.8)") }, t);
       });
       bp.forEach(function(q2) {
         put(q2.g, { opacity: f >= q2.f ? 1 : 0 }, t);
       });
       rp.forEach(function(r) {
-        var q2 = r.q, x = key(q2.k, f, 1), y = key(q2.k, f, 2), p = key(q2.p, f, 1), u = Math.max(0, Math.min(1, (y + p - TOP) / Math.max(1, y - 190 - TOP))), px = q2.top + (x - q2.top) * u, d = "M" + q2.top + " " + (TOP - 20) + "L" + n1(x) + " " + n1(y - 190);
+        var q2 = r.q, x = key(q2.k, f, 1), y = key(q2.k, f, 2), p = key(q2.p, f, 1), u = Math.max(0, Math.min(1, (y + p - TOP) / Math.max(1, y - TOP))), px = q2.top + (x - q2.top) * u, d = "M" + q2.top + " " + (TOP - 20) + "L" + n1(x) + " " + n1(y);
         put(r.a, { d }, t);
         put(r.b, { d }, t);
         put(r.g, { transform: "translate(" + n1(px) + " " + n1(y + p) + ")" }, t);
@@ -202,6 +204,12 @@
     var cl = el("g", { opacity: 0 }, o);
     el("path", { d: "M-42 -20Q-10 -34 40 -24Q34 4 46 34Q10 26 -8 44Q-22 28 -46 32Q-34 4 -42 -20Z", fill: "#D4F25A", stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, cl);
     el("path", { d: "M-22 -6Q4 -14 24 -6M-24 14Q0 8 22 16", stroke: "#9DB83A", "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, cl);
+    var bt = (s.belts || []).map(function(q) {
+      var g = el("g", {}, o);
+      el("rect", { x: -34, y: -13, width: 68, height: 26, rx: 11, fill: q.c, stroke: INK, "stroke-width": 9 }, g);
+      el("circle", { r: 13, cy: -4, fill: "#F4F1FA", stroke: INK, "stroke-width": 8 }, g);
+      return { g, k: q.k };
+    });
     var cg = el("g", { opacity: 0 }, o);
     hold(cg, 0, 0, s.chunk.i);
     var pf = s.puffs.map(function(q) {
@@ -216,6 +224,9 @@
     });
     bake(function(f, t, put) {
       put(cl, { opacity: held(s.cloth, f, 4), transform: "translate(" + n1(key(s.cloth, f, 1)) + " " + n1(key(s.cloth, f, 2)) + ") rotate(" + n1(key(s.cloth, f, 3)) + ") scale(.74)" }, t);
+      bt.forEach(function(q) {
+        put(q.g, { transform: "translate(" + n1(key(q.k, f, 1)) + " " + n1(key(q.k, f, 2)) + ") rotate(" + n1(key(q.k, f, 3)) + ")" }, t);
+      });
       put(cg, { opacity: f >= s.chunk.on && f < s.chunk.off ? 1 : 0, transform: "translate(" + n1(key(s.chunk.k, f, 1)) + " " + n1(key(s.chunk.k, f, 2)) + ") rotate(" + n1(key(s.chunk.k, f, 3)) + ")" }, t);
       pf.forEach(function(d) {
         var q = d.q, u = (f - q[0]) / 20;

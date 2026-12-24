@@ -271,7 +271,7 @@
     });
     var PF = (s.tick || []).map(function() {
       return [0, 1, 2, 3].map(function() {
-        return el("circle", { r: 26, fill: "#DCE6EA", stroke: INK, "stroke-width": 5, opacity: 0 }, o);
+        return el("circle", { r: 26, fill: "#F1F6F8", stroke: INK, "stroke-width": 5, opacity: 0 }, o);
       });
     });
     var CR = s.crumbs.map(function() {
@@ -332,7 +332,7 @@
         var u = f - q[0];
         PF[i2].forEach(function(c, j) {
           var w = u - j * 1.5;
-          put(c, w >= 0 && w < 18 ? { opacity: n2(0.95 * (1 - w / 18)), transform: "translate(" + n1(q[1] - 70 + [-44, 40, -12, 18][j] * (1 + w / 20)) + " " + n1(q[2] - 60 - w * 6) + ") scale(" + n2(0.6 + w * 0.05) + ")" } : { opacity: 0 }, t);
+          put(c, w >= 0 && w < 18 ? { opacity: n2(0.95 * (1 - w / 18)), transform: "translate(" + n1(q[1] - 70 + [-44, 40, -12, 18][j] * (1 + w / 20)) + " " + n1(q[2] - 60 - w * 6) + ") scale(" + n2(0.95 + w * 0.06) + ")" } : { opacity: 0 }, t);
         });
         put(TK[i2], u >= 0 && u < 9 ? { opacity: n2(1 - u / 9), transform: "translate(" + q[1] + " " + q[2] + ") scale(" + n2(0.9 + u * 0.05) + ")" } : { opacity: 0 }, t);
       });

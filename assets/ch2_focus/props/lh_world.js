@@ -193,8 +193,8 @@
     oar(jo, 340);
     var rk = s.rocks.map(function(q) {
       var g = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") scale(" + q[2] + ")" }, o);
-      el("path", { d: "M-150 190L-130 40L-84 60L-52 -90L-10 -40L34 -210L84 -80L118 -110L170 190Z", fill: "#12162F", stroke: "#7F93D2", "stroke-width": 9, "stroke-linejoin": "round" }, g);
-      el("path", { d: "M34 -200L20 -60L46 20M-52 -80L-60 30M112 -100L100 40", stroke: "#2C3563", "stroke-width": 13, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      el("path", { d: "M-150 190L-130 40L-84 60L-52 -90L-10 -40L34 -210L84 -80L118 -110L170 190Z", fill: "#7E86B4", stroke: INK, "stroke-width": 13, "stroke-linejoin": "round" }, g);
+      el("path", { d: "M34 -200L20 -60L46 20M-52 -80L-60 30M112 -100L100 40", stroke: "#4F578A", "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       return el("path", { d: "", stroke: "#E6EDFF", "stroke-width": 17, fill: "none", "stroke-linecap": "round" }, o);
     });
     var w1 = el("path", { d: "", fill: "#1A3573", stroke: "#8FA8EA", "stroke-width": 8, opacity: 0.94 }, o), w2 = el("path", { d: "", fill: "#132858", stroke: "#6E8AD0", "stroke-width": 7 }, o);
@@ -219,8 +219,7 @@
     var gw = s.glow.map(function() {
       return el("circle", { fill: "none", stroke: "#2EE6D6", "stroke-width": 14, opacity: 0 }, o);
     });
-    var rain = [];
-    for (i = 0; i < 46; i++) rain.push(el("path", { d: "M0 0l-16 66", stroke: "#C9D6FF", "stroke-width": 6, "stroke-linecap": "round", opacity: 0.42 }, o));
+    var rain = el("path", { d: "", stroke: "#C9D6FF", "stroke-width": 6, "stroke-linecap": "round", opacity: 0.42 }, o);
     bake(function(f, t, put) {
       var cx = key(s.crank, f, 1), cy = key(s.crank, f, 2), on = f < s.crankOff, d = "M" + hx + " " + hy + "L" + n1(cx) + " " + n1(cy);
       put(ca, { opacity: on ? 1 : 0, d }, t);
@@ -262,7 +261,7 @@
           put(m.g, { opacity: 0 }, t);
           return;
         }
-        var z = f >= (q.sleep || 1e6), w = z ? 0 : Math.sin(f / 2.6 + i2 * 1.7), br = z ? 1 + 0.04 * Math.sin(f / 10 + i2) : 1;
+        var z = f >= (q.sleep || 1e6), g3 = Math.floor((f + i2) / 3) * 3, w = z ? 0 : Math.sin(g3 / 2.6 + i2 * 1.7), br = z ? 1 + 0.04 * Math.sin(Math.floor((f + i2) / 5) * 5 / 10 + i2) : 1;
         put(m.g, { opacity: 1, transform: "translate(" + n1(key(q.k, f, 1)) + " " + n1(key(q.k, f, 2)) + ") rotate(" + n1(key(q.k, f, 3) + 4 * w) + ") scale(" + n2((q.z || 1) * br) + " " + n2(q.z || 1) + ")" }, t);
         put(m.l, { d: "M-12 -18L" + n1(-14 - 5 * w) + " 0M12 -18L" + n1(14 + 5 * w) + " 0" }, t);
         var ad = "M22 -36L" + n1(44 + 7 * w) + " " + n1(-44 - 9 * w) + "M-22 -36L" + n1(-42 + 4 * w) + " " + n1(-26 + 8 * w);
@@ -276,10 +275,12 @@
         var u = (f - q[0]) / 18;
         put(gw[i2], u < 0 || u > 1 ? { opacity: 0 } : { opacity: n2(1 - u), cx: q[1], cy: q[2], r: n1(40 + 190 * u) }, t);
       });
-      rain.forEach(function(r, i2) {
-        var y = (i2 * 397 + f * 46) % 2300, x = -500 + i2 * 613 % 2200 - y * 0.24, inr = x > -190 && x < 790 && y + 80 > 40 && y < F;
-        put(r, { opacity: inr ? 0 : 0.42, transform: "translate(" + n1(x) + " " + n1(y - 60) + ")" }, t);
-      });
+      var rd = "";
+      for (var ri = 0; ri < 46; ri++) {
+        var ry = (ri * 397 + f * 46) % 2300, rx = -500 + ri * 613 % 2200 - ry * 0.24;
+        if (!(rx > -190 && rx < 790 && ry + 80 > 40 && ry < F)) rd += "M" + Math.round(rx) + " " + Math.round(ry - 60) + "l-16 66";
+      }
+      put(rain, { d: rd || "M0 0" }, t);
     });
   });
 })(typeof window !== "undefined" ? window : globalThis);
