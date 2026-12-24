@@ -115,6 +115,12 @@
         u.attr = at;
         tl.set(nd, u, t2);
       }
+      function tipped(l, j, f2) {
+        var q = s.tip;
+        if (!q || q[0] !== l || q[1] !== j || f2 < q[2] || f2 > q[3] + 8) return "";
+        var a2 = f2 <= q[3] ? q[4] * Math.min(1, (f2 - q[2]) / 7) : -5 * Math.sin((f2 - q[3]) * 0.8);
+        return " rotate(" + n1(a2) + " " + -s.pw / 2 + " 12)";
+      }
       for (var f = 0; f < T.totalFrames; f++) {
         var t = Math.max(0, f / FPS - 6e-4);
         PL.forEach(function(row, l) {
@@ -133,7 +139,7 @@
             if (on) {
               c++;
               var q = Math.min(1, (f - on[0] + 1) / 6), z = 1 - q;
-              put(p.g, l + "g" + j, { opacity: 1, transform: "translate(" + n1(p.x - 130 * z) + " " + n1(p.y - 190 * z * z) + ") rotate(" + n1(-70 * z) + ")" }, t);
+              put(p.g, l + "g" + j, { opacity: 1, transform: "translate(" + n1(p.x - 130 * z) + " " + n1(p.y - 190 * z * z) + ") rotate(" + n1(-70 * z) + ")" + tipped(l, j, f) }, t);
             } else put(p.g, l + "g" + j, { opacity: 0 }, t);
             var u = off ? f - off[0] : 99, dur = 44;
             if (off && u < dur) {

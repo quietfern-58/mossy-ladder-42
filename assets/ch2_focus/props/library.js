@@ -2,7 +2,7 @@
   var S = root.P3Set, D = root.P3_DATA;
   if (!S || !S.registerProp || !D) return;
   var el = S.util.svgEl, T = D.timing, FPS = 30, INK = "#0B1020", TEAL = "#2EE6D6", PINK = "#FF7DB4", N = 0;
-  var PASTEL = ["#FFD3E4", "#CFF7F1", "#E3DCFF", "#E9FBC4", "#FFE4D6", "#D6E9FF"];
+  var PASTEL = ["#FF9CC6", "#8FF0E2", "#C3B2FF", "#D8F57A", "#FFC2A6", "#A9CCFF"];
   function n1(v) {
     return Math.round(v * 10) / 10;
   }
@@ -99,7 +99,7 @@
     var nb = {}, nd = {};
     s.score.forEach(function(q) {
       if (!nb[q[1]]) nb[q[1]] = txt(o, 446, 704, 150, PINK, String(q[1]), { opacity: 0, stroke: INK, "stroke-width": 10, "paint-order": "stroke" });
-      if (!nd[q[2]]) nd[q[2]] = txt(o, 632, 704, q[2] > 9 ? 122 : 150, TEAL, String(q[2]), { opacity: 0, stroke: INK, "stroke-width": 10, "paint-order": "stroke" });
+      if (!nd[q[2]]) nd[q[2]] = txt(o, q[2] > 9 ? 638 : 632, 704, q[2] > 9 ? 112 : 150, TEAL, String(q[2]), { opacity: 0, stroke: INK, "stroke-width": 10, "paint-order": "stroke" });
     });
     el("circle", { cx: 540, cy: 340, r: 108, fill: "#F6F8FA", stroke: "#8A4B52", "stroke-width": 18 }, o);
     el("circle", { cx: 540, cy: 340, r: 117, fill: "none", stroke: INK, "stroke-width": 5 }, o);

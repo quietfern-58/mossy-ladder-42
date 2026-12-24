@@ -14,18 +14,26 @@
         el("rect", { x: 40, y: -44, width: 26, height: 18, fill: "#7B6CFF", stroke: INK, "stroke-width": 3 }, g);
       }
       var m = el("rect", { x: -44, y: -56, width: 88, height: 0, fill: "#D9FF4A" }, g);
-      if (p.plain) el("path", { d: "M-36 -44H34M-36 -24H36M-36 -4H26M-36 16H36M-36 36H10", stroke: "#33415C", "stroke-width": 6, "stroke-linecap": "round" }, g);
+      if (p.plain) ["7×8=56", "6×9=54", "9×3=27", "8×4=32"].forEach(function(q, i) {
+        var t = el("text", { x: 0, y: -34 + i * 28, "font-size": 23, "font-weight": 800, "font-family": "Inter, Arial, sans-serif", "text-anchor": "middle", fill: "#33415C" }, g);
+        t.textContent = q;
+      });
       var h = el("path", { d: "M-30 -40L-8 -30L6 -46L18 -24L38 -16L22 4L32 28L6 20L-10 38L-20 14L-40 8L-24 -12Z", fill: "#3B2A3F", stroke: INK, "stroke-width": 5, opacity: 0 }, g);
       return { g, m, h };
     });
-    var C = s.cards.map(function() {
+    function tx(g, y, size, str) {
+      var t = el("text", { x: 0, y, "font-size": size, "font-weight": 900, "font-family": "Inter, Arial, sans-serif", "text-anchor": "middle", fill: "#fff" }, g);
+      t.textContent = str;
+    }
+    var C = s.cards.map(function(c) {
       var g = el("g", { opacity: 0 }, o), a = el("g", {}, g), b = el("g", { opacity: 0 }, g);
-      el("rect", { x: -44, y: -56, width: 88, height: 112, rx: 12, fill: "#fff", stroke: INK, "stroke-width": 7 }, a);
-      el("rect", { x: -34, y: -46, width: 68, height: 92, rx: 7, fill: "#7B6CFF" }, a);
-      var t = el("text", { x: 0, y: 32, "font-size": 88, "font-weight": 900, "font-family": "Inter, Arial, sans-serif", "text-anchor": "middle", fill: "#fff" }, a);
-      t.textContent = "?";
-      el("rect", { x: -44, y: -56, width: 88, height: 112, rx: 12, fill: TEAL, stroke: INK, "stroke-width": 7 }, b);
-      el("path", { d: "M-24 2L-6 24L26 -22", stroke: "#fff", "stroke-width": 16, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, b);
+      el("rect", { x: -62, y: -68, width: 124, height: 136, rx: 15, fill: "#fff", stroke: INK, "stroke-width": 8 }, a);
+      el("rect", { x: -50, y: -56, width: 100, height: 112, rx: 8, fill: "#7B6CFF" }, a);
+      tx(a, -8, 46, c.q);
+      tx(a, 46, 58, "?");
+      el("rect", { x: -62, y: -68, width: 124, height: 136, rx: 15, fill: TEAL, stroke: INK, "stroke-width": 8 }, b);
+      tx(b, 0, 66, c.a);
+      el("path", { d: "M-24 30L-6 48L28 14", stroke: "#fff", "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, b);
       return { g, a, b };
     });
     Promise.resolve().then(function() {
