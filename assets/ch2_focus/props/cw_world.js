@@ -46,12 +46,12 @@
     t.textContent = s;
     return t;
   }
-  var SH = ["M-46 -8Q-40 -30 -8 -28Q36 -32 46 -6Q48 22 14 26Q-34 32 -46 -8Z", "M-42 -22Q0 -34 42 -20Q50 0 32 24Q0 34 -34 22Q-50 2 -42 -22Z", "M-44 4Q-30 -34 6 -28Q46 -20 44 8Q30 32 -6 26Q-40 26 -44 4Z"], HC = ["#F0705F", "#B7D24A", "#E39A8E", "#F0705F", "#3FB5A8", "#B7D24A"];
+  var SH = ["M-46 -8Q-40 -30 -8 -28Q36 -32 46 -6Q48 22 14 26Q-34 32 -46 -8Z", "M-42 -22Q0 -34 42 -20Q50 0 32 24Q0 34 -34 22Q-50 2 -42 -22Z", "M-44 4Q-30 -34 6 -28Q46 -20 44 8Q30 32 -6 26Q-40 26 -44 4Z"], HC = ["#D27A78", "#A3B565", "#C29AA2", "#D27A78", "#569FA5", "#A3B565"];
   function hold(g, x, y, i, z) {
     var h = el("g", { transform: "translate(" + x + " " + y + ") rotate(" + (i * 47 % 40 - 20) + ") scale(" + (z || 1) + ")" }, g);
     el("path", { d: SH[i % 3], fill: HC[i % 6], stroke: INK, "stroke-width": 10, "stroke-linejoin": "round" }, h);
     el("circle", { cy: 1, r: 6, fill: INK }, h);
-    el("path", { d: "M-24 -14Q-6 -20 12 -17", stroke: "#fff", "stroke-width": 6, fill: "none", "stroke-linecap": "round", opacity: 0.7 }, h);
+    el("path", { d: "M-24 -14Q-6 -20 12 -17", stroke: "#fff", "stroke-width": 6, fill: "none", "stroke-linecap": "round", opacity: 0.45 }, h);
     return h;
   }
   function print(g, c) {
@@ -93,7 +93,7 @@
     var L = el("g", {}, o), gone = null;
     s.lanes.forEach(function(x, a) {
       for (i = -2; i < s.n; i++) [-1, 1].forEach(function(sd) {
-        var h = hold(L, x + sd * s.side, F - s.h0 - s.d * i, (i + 2) * 2 + a * 3 + (sd > 0 ? 1 : 0), 0.9);
+        var h = hold(L, x + sd * s.side, F - s.h0 - s.d * i, (i + 2) * 2 + a * 3 + (sd > 0 ? 1 : 0), 0.8);
         if (s.gone && s.gone[0] === a && s.gone[1] === i && sd === s.gone[3]) gone = h;
       });
     });

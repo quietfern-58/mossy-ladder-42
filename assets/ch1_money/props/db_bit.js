@@ -112,6 +112,14 @@
           return { rotation: -q[1], svgOrigin: "0 0" };
         });
       });
+    } else if (K === "jar1") {
+      t.P("M-32,-12 Q-32,0 -20,0 H20 Q32,0 32,-12 V-64 Q32,-71 20,-73 H-20 Q-32,-71 -32,-64 Z", "#DCEBFA", { opacity: 0.35 });
+      t.C(0, -25, 21, "#FFC93C", { stroke: "#8A5A12", "stroke-width": 4 });
+      t.C(0, -25, 13, "none", { stroke: "#FFE9A8", "stroke-width": 4 });
+      t.P("M-9,-37 q5,-5 11,-4", "none", { stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round" });
+      t.P("M-32,-12 Q-32,0 -20,0 H20 Q32,0 32,-12 V-64 Q32,-71 20,-73 H-20 Q-32,-71 -32,-64 Z", "none", { stroke: "#F4FAFF", "stroke-width": 5, "stroke-linejoin": "round" });
+      t.R(-24, -85, 48, 11, "#4A3B2A", { rx: 4, stroke: OL, "stroke-width": 2.5 });
+      return box(64, 86);
     } else if (K === "cup") {
       t.R(-17, -18, 34, 36, "#FFFFFF", { rx: 6, stroke: OL, "stroke-width": 4 });
       t.P("M17,-10 q18,0 16,12 q-2,10 -16,9", "none", { stroke: OL, "stroke-width": 5 });

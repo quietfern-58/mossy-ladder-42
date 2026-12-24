@@ -156,8 +156,8 @@
     var li = h.X(280, -262, 32, "#6BFF9A", "-- --");
     for (i = 0; i < 6; i++) h.R(222 + i % 3 * 42, -238 + Math.floor(i / 3) * 26, 32, 18, "#FFE9D8", { rx: 4, stroke: OL, "stroke-width": 3 });
     h.R(212, -328, 134, 13, "#2A2035", so({ rx: 5, "stroke-width": 4 }));
-    h.P("M180,-262 H150 L142,-206 H180 Z", "#3E3550", so());
-    h.R(136, -258, 14, 50, "#120B1C", { rx: 5, stroke: OL, "stroke-width": 4 });
+    h.P("M180,-296 H150 L142,-240 H180 Z", "#3E3550", so());
+    h.R(136, -292, 14, 50, "#120B1C", { rx: 5, stroke: OL, "stroke-width": 4 });
     var lamp = h.C(334, -338, 13, "#5A2020", so({ "stroke-width": 4 }));
     t.R(0, -150, s.w, 22, "#E8862E", so({ rx: 5, "stroke-width": 6 }));
     t.R(14, -128, s.w - 28, 128, k.vgrad("#6A5A86", "#40355A"), so({ "stroke-width": 6 }));

@@ -58,12 +58,12 @@
   }
   S.registerProp("ch1_money/db_hatch", function(s, k) {
     var G = el("g", {}, k.body), w = s.w, t = T(G), i, cr = [], f = el("g", {}, G);
-    t.R(-w, -24, w, 26, "#CFEAF7", { stroke: OL, "stroke-width": 4, opacity: 0.85 });
-    t.R(-w, -32, w, 9, "#C98A4B", { stroke: OL, "stroke-width": 3 });
+    t.R(-w, -46, w, 48, "#CFEAF7", { stroke: OL, "stroke-width": 4, opacity: 0.9 });
+    t.R(-w, -54, w, 9, "#C98A4B", { stroke: OL, "stroke-width": 3 });
     t.R(-w, 0, w, 9, "#C98A4B", { stroke: OL, "stroke-width": 3 });
-    t.R(-w / 2 - 5, -30, 10, 36, "#C98A4B", { stroke: OL, "stroke-width": 3 });
-    [["M-150,8 l14,26 l-10,22 M-136,34 l22,16", "#EAF8FF"], ["M-90,8 l-16,30 l18,26 l-12,24 M-106,38 l-28,22 M-88,64 l26,18", "#FFFFFF"]].forEach(function(q, n) {
-      var p = t.P(q[0], "none", { stroke: q[1], "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    t.R(-w / 2 - 5, -52, 10, 58, "#C98A4B", { stroke: OL, "stroke-width": 3 });
+    [["M-160,-4 L-150,-20 L-162,-32 M-150,-20 L-134,-26", "#4E86A8"], ["M-134,-26 L-122,-38 M-162,-32 L-182,-24 L-196,-38 M-60,-4 L-70,-22 L-56,-38 M-70,-22 L-90,-28", "#4E86A8"], ["M-196,-38 L-208,-14 M-182,-24 L-176,-6 M-90,-28 L-98,-42 M-56,-38 L-38,-30 L-22,-42 M-38,-30 L-30,-8 L-12,-16 M-70,-22 L-46,-14", "#3F7698"]].forEach(function(q, n) {
+      var p = t.P(q[0], "none", { stroke: q[1], "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
       p.style.opacity = "0";
       cr.push([p, (s.cracks || [])[n]]);
     });
@@ -81,6 +81,6 @@
       tl.fromTo(G, { rotation: 0, svgOrigin: "0 0" }, { rotation: 128, duration: 0.3, ease: "power2.out", svgOrigin: "0 0", immediateRender: false }, s.open);
       tl.to(G, { rotation: 116, duration: 0.4, ease: "sine.inOut", svgOrigin: "0 0" }, s.open + 0.3);
     });
-    return { top: -40, noLabel: true, outline: [[-w, 10], [-w, -34], [0, -34], [0, 10]] };
+    return { top: -60, noLabel: true, outline: [[-w, 10], [-w, -56], [0, -56], [0, 10]] };
   });
 })(typeof window !== "undefined" ? window : globalThis);

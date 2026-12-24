@@ -58,7 +58,11 @@
   }
   S.registerProp("ch1_money/db_pile", function(s, k) {
     var fr = s.layer === "front", K = s.keys, c, r, G, g, cols = [], x, n = 0;
-    k.body.style.opacity = "1";
+    k.body.style.opacity = "0";
+    later(function(tl) {
+      tl.set(k.body, { opacity: 0 }, 0);
+      tl.set(k.body, { opacity: 1 }, s.from);
+    });
     function H(q, x2) {
       return q[1] + (q[2] - q[1]) * ss((x2 - s.x0) / (s.x1 - s.x0));
     }

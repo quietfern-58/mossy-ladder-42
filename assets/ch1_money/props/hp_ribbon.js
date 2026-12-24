@@ -153,8 +153,8 @@
       return [a2 * a2 * a2 * p2[0][0] + 3 * a2 * a2 * u * p2[1][0] + 3 * a2 * u * u * p2[2][0] + u * u * u * p2[3][0], a2 * a2 * a2 * p2[0][1] + 3 * a2 * a2 * u * p2[1][1] + 3 * a2 * u * u * p2[2][1] + u * u * u * p2[3][1]];
     }
     function run(t0, T1, p2, w, spin) {
-      var o = el("g", {}, k.body);
-      saved(o, 0, 0, w, 0);
+      var o = el("g", {}, k.body), v = el("g", {}, o);
+      saved(v, 0, 0, w, 0);
       o.style.opacity = "0";
       later(function(tl) {
         var n = 9, j, q, r, a2;
@@ -164,8 +164,9 @@
           q = pt(j / n, p2);
           r = pt((j + 1) / n, p2);
           a2 = spin * j / n;
-          tl.fromTo(o, { x: q[0], y: q[1], rotation: a2, svgOrigin: "0 0" }, { x: r[0], y: r[1], rotation: a2 + spin / n, duration: T1 / n, ease: "none", svgOrigin: "0 0", immediateRender: false }, t0 + j * T1 / n);
+          tl.fromTo(o, { x: q[0], y: q[1] }, { x: r[0], y: r[1], duration: T1 / n, ease: "none", immediateRender: false }, t0 + j * T1 / n);
         }
+        tl.fromTo(v, { rotation: 0, transformOrigin: "50% 50%" }, { rotation: spin, transformOrigin: "50% 50%", duration: T1, ease: "none", immediateRender: false }, t0);
         if (p2.gone) tl.set(o, { opacity: 0 }, t0 + T1);
       });
     }

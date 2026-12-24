@@ -147,7 +147,7 @@
     return s;
   }
   S.registerProp("ch1_money/hp_cart", function(s, k) {
-    var Y = el("g", {}, k.body), G = el("g", {}, Y), t = T(G), R = t.R, P = t.P, i, L;
+    var Z = el("g", {}, k.body), Y = el("g", {}, Z), G = el("g", {}, Y), t = T(G), R = t.R, P = t.P, i, L;
     R(-122, -150, 250, 84, "#3A3148", { opacity: 0.6 });
     P("M-122,-150 L-155,-168 H-176", "none", { stroke: OL, "stroke-width": 15, "stroke-linecap": "round" });
     P("M-122,-150 L-155,-168 H-176", "none", { stroke: "#E8262A", "stroke-width": 8, "stroke-linecap": "round" });
@@ -184,7 +184,7 @@
       if (s.sway) steps(tl, L, s.sway, function(q) {
         return { rotation: q[1], svgOrigin: "0 -120" };
       });
-      if (s.tilt) steps(tl, G, s.tilt, function(q) {
+      if (s.tilt) steps(tl, Z, s.tilt, function(q) {
         return { rotation: q[1], svgOrigin: "0 0" };
       });
       if (s.yaw) steps(tl, Y, s.yaw, function(q) {

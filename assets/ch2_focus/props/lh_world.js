@@ -252,7 +252,7 @@
         put(p.g, { opacity: 1 }, t);
         p.c.forEach(function(c, m) {
           var vx = (m - 5.5) * 38 * q[3], vy = -(250 + m * 97 % 210) * q[3];
-          put(c, { transform: "translate(" + n1(q[1] + vx * u) + " " + n1(q[2] + vy * u + 460 * q[3] * u * u) + ") scale(" + n2(q[3] * (1.5 - u)) + ")" }, t);
+          put(c, { transform: "translate(" + n1(q[1] + vx * (u + 0.55)) + " " + n1(q[2] + vy * u + 460 * q[3] * u * u) + ") scale(" + n2(q[3] * (1.5 - u) * Math.min(1, 0.35 + u * 5)) + ")" }, t);
         });
       });
       im.forEach(function(m, i2) {

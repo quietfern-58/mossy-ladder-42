@@ -199,7 +199,7 @@
         put(c, big > 0.03 ? { opacity: 1, transform: "translate(" + n1(fx - i2 * 46) + " " + n1(G(fx - i2 * 46) - 8 + 4 * Math.sin(f * 0.3 + i2)) + ") scale(" + n2(big * (1.15 - i2 * 0.05)) + " " + n2(big * 0.75) + ")" } : { opacity: 0 }, t);
       });
       var wx = key(s.foam, f, 3);
-      put(wet, { d: "M300 " + n1(G(300)) + "L" + n1(wx) + " " + n1(G(wx)) + "Q" + n1(wx - 30) + " " + n1(G(wx) + 40) + " " + n1(wx - 120) + " " + n1(G(wx) + 56) + "L300 " + n1(G(300) + 90) + "Z" }, t);
+      put(wet, { d: "M-1000 " + n1(G(300) + 382) + "L300 " + n1(G(300)) + "L" + n1(wx) + " " + n1(G(wx)) + "Q" + n1(wx - 30) + " " + n1(G(wx) + 40) + " " + n1(wx - 120) + " " + n1(G(wx) + 56) + "L300 " + n1(G(300) + 92) + "Q-300 " + n1(G(300) + 236) + " -1000 " + n1(G(300) + 382) + "Z" }, t);
       s.splash.forEach(function(q, i2) {
         dr[i2].forEach(function(c, j) {
           var u = f - q[0];
