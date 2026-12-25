@@ -121,6 +121,7 @@
     function face(f, t0) {
       var g = el("g", {}, G);
       f(T(g), g);
+      if (L.length) g.style.opacity = "0";
       L.push([g, t0]);
     }
     function flap(q) {
@@ -136,8 +137,8 @@
     });
     if (s.next) face(function(q) {
       flap(q);
-      q.X(0, -98, 38, "#F4E4CF", "NEXT TRAIN");
-      q.X(0, -40, 40, "#FFC04D", "TOMORROW");
+      q.X(0, -98, 30, "#F4E4CF", "NEXT TRAIN");
+      q.X(0, -42, 33, "#FFC04D", "TOMORROW");
     }, s.next);
     later(function(tl) {
       L.forEach(function(o, n) {

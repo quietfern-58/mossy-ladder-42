@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { FPS, W, H, beatFrames, barFrames, frameOf, totalFrames, sections, beatGrid, HIT_KINDS } from "./lib/timing.mjs";
 import { resolveSheet } from "./lib/track.mjs";
 import { heldCheck } from "./lib/held.mjs";
@@ -798,6 +798,25 @@ async function renderQC(file, sheet) {
     add(Math.abs(ad - vd) <= T.audioTol ? "PASS" : "FAIL", "audio", `${a.codec_name}, ${ad.toFixed(2)} s vs video ${vd.toFixed(2)} s (tolerance ${T.audioTol} s)`);
   }
 }
+async function lookBefore(sheet, file) {
+  const tool = path.join(__dirname, "lib", "look.mjs");
+  if (!fs.existsSync(tool)) return;
+  if (!opt("look")) {
+    add("INFO", "look", "picture not looked at (heads, still frames, brightness): github_stills.sh --look");
+    return;
+  }
+  if (exitCode()) {
+    add("INFO", "look", "skipped until the FAILs above are fixed");
+    return;
+  }
+  const ev = battleEvents(sheet), n = totalFrames(sheet.track), open = sheet.open?.kind === "fade_black" ? sheet.open : null, qw = questionWindow(sheet, n);
+  const windows = ev.cards.map((c) => [c.out0 - 1, c.end + 2]);
+  if (qw) windows.push(qw);
+  if (open) windows.push([0, (isNum(open.frames) ? open.frames : 6) + B.lumaByOpenPlus + 1]);
+  const held = [...ev.cards.map((c) => [c.T, c.H]), ...ev.stills.map((x) => [x.s, x.e])], fade = isLitEnding(sheet) ? 0 : sheet.payoff?.fade_frames ?? 12;
+  const { pictureCheck } = await import(pathToFileURL(tool).href);
+  for (const r of await pictureCheck(sheet, file, { quick: opt("look") === "quick", held, windows, fade })) add(r.level, r.name, r.msg);
+}
 async function main() {
   const sheetP = opt("sheet"), renderP = opt("render");
   if (!sheetP || sheetP === true) {
@@ -839,6 +858,7 @@ async function main() {
   const exc = acceptList(sheet);
   for (const m of exc.errors) add("FAIL", "accept", m);
   if (sheet.accept && !exc.errors.length) add("WARN", "accept", `accepted after review: ${sheet.accept.map((q) => `${q.check} at f${q.frames.join(", f")} up to ${q.max}`).join("; ")}`);
+  await lookBefore(sheet, path.resolve(sheetP));
   printReport(`SHEET LINT ${sheet.id}`);
   process.exit(exitCode());
 }

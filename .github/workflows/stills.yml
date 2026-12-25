@@ -12,6 +12,11 @@ on:
         required: false
         default: "0"
         type: string
+      look:
+        description: Also check for still frames, heads and names, brightness off the beat (1 = yes)
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: read
@@ -36,6 +41,7 @@ jobs:
       SHEET: ${{ matrix.sheet }}
       TIMES: ${{ matrix.times }}
       HEADS: ${{ inputs.heads }}
+      LOOK: ${{ inputs.look }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,7 +73,7 @@ jobs:
         run: |
           [[ "$SHEET" =~ ^[a-z0-9_]+$ ]] || { echo "bad scene name"; exit 1; }
           file="stills/$SHEET.json"; [[ -f "$file" ]] || file="sheets/$SHEET.json"
-          args=(--times "$TIMES" --out out); [[ "$HEADS" != "1" ]] || args+=(--heads)
+          args=(--times "$TIMES" --out out); [[ "$HEADS" != "1" ]] || args+=(--heads); [[ "$LOOK" != "1" ]] || args+=(--look)
           node studio/tools/stills.mjs "$file" "${args[@]}"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

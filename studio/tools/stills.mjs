@@ -2,6 +2,7 @@
 // Still pictures of a scene at given times, without rendering the video.
 //   node studio/tools/stills.mjs <scene.json> --times "0.5,3.2,f410,f100-f120,every:0.5,every:0.5:10-20" [--heads] [--out out]
 // Times are seconds; f410 is a frame; f100-f120 is every frame between; every:0.5 is one still each half second (:10-20 = only from second 10 to 20).
+// --look: also the picture checks of validate.mjs (still frames, heads and names, brightness off the beat), written to look.txt.
 // --times none --heads: only the list of heads and names that leave the picture (heads.mjs).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +14,7 @@ import { totalFrames } from './lib/timing.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..', '..'), argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; }, die = (m) => { console.error('stills: ' + m); process.exit(1); };
-const file = argv[0], out = path.resolve(opt('--out', 'out')), heads = argv.includes('--heads'), t0 = Date.now(), sec = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
+const file = argv[0], out = path.resolve(opt('--out', 'out')), heads = argv.includes('--heads'), look = argv.includes('--look'), t0 = Date.now(), sec = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
 if (!file || !fs.existsSync(file)) die('scene file not found: ' + file);
 const sheet = JSON.parse(fs.readFileSync(file, 'utf8')); if (!/^[a-z0-9_]+$/.test(sheet.id || '')) die('the id must match [a-z0-9_]+');
 const N = totalFrames(sheet.track), MAX = 160;
@@ -30,7 +31,7 @@ function times(spec) {
   }
   const L = [...T].sort((a, b) => a - b); if (L.length > MAX) die(`${L.length} stills are too many for one job (at most ${MAX})`); return L;
 }
-const list = times(opt('--times', 'every:0.5')); if (!list.length && !heads) die('no times given');
+const list = times(opt('--times', 'every:0.5')); if (!list.length && !heads && !look) die('no times given');
 fs.mkdirSync(out, { recursive: true });
 const build = path.join(ROOT, 'studio', 'build', sheet.id);
 if (spawnSync(process.execPath, [path.join(HERE, 'build_short.mjs'), file, '--skip-validate'], { stdio: 'inherit' }).status) die('the scene could not be built');
@@ -48,9 +49,11 @@ async function part(k, L) {                                     // neighbours go
     else console.log(`part ${k}: ${got.length} of ${todo.length} stills${go === 1 ? ', trying again' : ''}`);
   }
 }
-const P = Math.max(1, Math.min(list.length, Math.max(1, os.cpus().length - (heads ? 1 : 0)))), jobs = [];
+const P = Math.max(1, Math.min(list.length, Math.max(1, os.cpus().length - (heads ? 1 : 0) - (look ? 1 : 0)))), jobs = [];
 for (let k = 0; k < P && list.length; k++) jobs.push(part(k, list.slice(Math.round(k * list.length / P), Math.round((k + 1) * list.length / P))));
 let headsFailed = 0; if (heads) jobs.push(run(process.execPath, [path.join(HERE, 'heads.mjs'), build, out], ROOT).then((c) => { headsFailed = c; console.log('heads done, ' + sec()); }));
+let lookFailed = 0; if (look) jobs.push(new Promise((ok) => { let s = ''; const c = spawn(process.execPath, [path.join(HERE, 'validate.mjs'), '--sheet', file, '--look'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] }); c.stdout.on('data', (d) => (s += d));
+  c.on('close', () => { fs.writeFileSync(path.join(out, 'look.txt'), s); console.log(s); lookFailed = !/look\.ending-moves/.test(s) && !/skipped until/.test(s); console.log('picture checks done, ' + sec()); ok(); }); }));   // findings are an answer, not an error
 await Promise.all(jobs);
 
 const names = []; list.forEach((t, i) => { const f = shot.get(key(t)); if (!f) return; const n = `frame-${String(i).padStart(2, '0')}-at-${key(t)}s.png`; fs.copyFileSync(f, path.join(out, n)); names.push([n, t]); });
@@ -62,4 +65,4 @@ if (names.length) {                                             // one overview 
   await sharp({ create: { width: cols * (W + 6), height: rows * (H + bar), channels: 3, background: '#181818' } }).composite(tiles.flat()).jpeg({ quality: 86 }).toFile(path.join(out, 'stills.jpg'));
 }
 console.log(`${names.length} of ${list.length} stills, ${sec()}`);
-if (names.length !== list.length || headsFailed) process.exit(1);
+if (names.length !== list.length || headsFailed || lookFailed) process.exit(1);

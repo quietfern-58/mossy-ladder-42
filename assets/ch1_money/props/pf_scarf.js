@@ -132,6 +132,8 @@
         }
         return K[K.length - 1][1];
       }
+      tl.set(a, { rotation: -at(0), svgOrigin: "0 0" }, 0);
+      a.setAttribute("transform", "rotate(" + -at(0) + ")");
       for (n = 0, u = 0; u < T1; u += d, n++) {
         var g0 = at(u), z = Math.min(1, Math.abs(g0) / 60), w = n % 2 ? 1 : -1;
         tl.to(a, { rotation: -g0 + w * 5 * z, svgOrigin: "0 0", duration: d, ease: "sine.inOut" }, u);

@@ -19,7 +19,7 @@ The workflow only runs when someone starts it. Each scene is its own job, with a
 
 ## Still pictures
 
-**Actions → Still pictures** makes PNG stills at chosen times instead of a video, in about a minute. `jobs` is a list such as `[{"sheet": "example", "times": "0.5,3.2,f410,every:0.5"}]`: seconds, frames (`f410`, `f100-f120`) or steps (`every:0.5`, `every:0.5:10-20`). Scenes in `stills/` are drafts: they can only be used here, the render workflow does not read them. `heads` = 1 also lists heads and names that leave the picture.
+**Actions → Still pictures** makes PNG stills at chosen times instead of a video, in about a minute. `jobs` is a list such as `[{"sheet": "example", "times": "0.5,3.2,f410,every:0.5"}]`: seconds, frames (`f410`, `f100-f120`) or steps (`every:0.5`, `every:0.5:10-20`). Scenes in `stills/` are drafts: they can only be used here, the render workflow does not read them. `heads` = 1 also lists heads and names that leave the picture. `look` = 1 checks the scene before a render: frames where nothing moves, heads and names that leave the picture, and brightness that jumps off the beat.
 
 ## On your own machine
 

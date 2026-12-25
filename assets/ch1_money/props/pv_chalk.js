@@ -76,7 +76,22 @@
     return g;
   }
   S.registerProp("ch1_money/pv_chalk", function(s, k) {
-    var t = T(k.body), w = s.w, h = s.h, o = { stroke: "#FFFFFF", "stroke-width": 8, "stroke-dasharray": "26 13", "stroke-linecap": "round" };
+    var t = T(k.body), w = s.w, h = s.h;
+    if (s.gold != null) {
+      var gl = el("g", {}, k.body), q = T(gl), pa = el("g", {}, k.body), u = T(pa);
+      [190, 130, 70].forEach(function(d) {
+        q.R(-w / 2 - d, -h - d, w + 2 * d, h + 2 * d, "#FFD75A", { rx: d + 14, opacity: 0.14 });
+      });
+      u.R(-w / 2, -h, w, h - 6, k.vgrad("#FFE27A", "#E8A424"), { rx: 14 });
+      u.R(-w / 2 + 20, -h + 20, w - 40, h - 46, "none", { rx: 10, stroke: "#B9781A", "stroke-width": 7 });
+      u.C(0, -h * 0.6, 62, "#FFF2B8", { stroke: "#B9781A", "stroke-width": 8 });
+      later(function(tl) {
+        tl.set(gl, { opacity: 0.9 }, 0);
+        tl.fromTo(gl, { opacity: 0.9 }, { opacity: 0.35, duration: 0.8, immediateRender: false }, s.gold);
+        tl.fromTo(pa, { opacity: 1 }, { opacity: 0.62, duration: 0.8, immediateRender: false }, s.gold);
+      });
+    }
+    var o = { stroke: "#FFFFFF", "stroke-width": 8, "stroke-dasharray": "26 13", "stroke-linecap": "round" };
     t.R(-w / 2, -h, w, h - 6, "#FFFFFF", Object.assign({ rx: 14, "fill-opacity": 0.16 }, o));
     t.C(0, -h * 0.6, 46, "none", o);
     t.P("M0," + (-h * 0.6 - 60) + " v120 M-60," + -h * 0.6 + " h120", "none", o);
