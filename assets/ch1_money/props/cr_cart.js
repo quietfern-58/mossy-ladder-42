@@ -98,7 +98,7 @@
     t.R(-92, -84, 184, 7, OL);
     t.R(-92, -44, 184, 7, OL);
     t.R(-66, -108, 132, 50, "#FFF3D6", so({ rx: 4, "stroke-width": 4, transform: "rotate(-3)" }));
-    t.X(0, -70, 33, "#1D1228", "ORANGES", { transform: "rotate(-3)" });
+    t.X(0, -73, 26, "#1D1228", "ORANGES", { transform: "rotate(-3)" });
     var W = [];
     add("wheels", function(t2, g) {
       [-58, 58].forEach(function(x) {

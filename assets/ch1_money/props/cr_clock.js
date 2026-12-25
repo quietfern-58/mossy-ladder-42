@@ -61,7 +61,7 @@
     return Object.assign({}, ST, o || {});
   }
   S.registerProp("ch1_money/cr_clock", function(s, k) {
-    var B = el("g", {}, k.body), t = T(B);
+    var B = el("g", {}, el("g", { transform: "scale(1.22)" }, k.body)), t = T(B);
     t.R(-232, -92, 464, 184, "#10142C", so({ rx: 24, "stroke-width": 10 }));
     t.R(-218, -78, 436, 156, "none", { rx: 16, stroke: "#E9E4FF", "stroke-width": 5 });
     t.X(0, -30, 37, "#E9E4FF", "MARKET CLOSES 10:00");
@@ -81,6 +81,6 @@
       });
       if (s.end) for (var n = 0; n < 8; n++) tl.fromTo(B, { rotation: n % 2 ? 2.5 : -2.5, svgOrigin: "0 0" }, { rotation: n === 7 ? 0 : n % 2 ? -2.5 : 2.5, svgOrigin: "0 0", duration: 0.09, immediateRender: false }, s.end + n * 0.09);
     });
-    return { top: -92, w: 464, h: 184, noLabel: true, outline: [[-232, 92], [-232, -92], [232, -92], [232, 92]] };
+    return { top: -112, w: 566, h: 224, noLabel: true, outline: [[-283, 112], [-283, -112], [283, -112], [283, 112]] };
   });
 })(typeof window !== "undefined" ? window : globalThis);
