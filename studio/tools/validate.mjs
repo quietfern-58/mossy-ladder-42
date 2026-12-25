@@ -7,6 +7,7 @@ import { FPS, W, H, beatFrames, barFrames, frameOf, totalFrames, sections, beatG
 import { resolveSheet } from "./lib/track.mjs";
 import { heldCheck } from "./lib/held.mjs";
 import { swingWindows, isSwing } from "./lib/swing.mjs";
+import { hideCheck } from "./lib/hide.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const T = { minSec: 33, maxSec: 43, fadeMin: 4, fadeMax: 14, bpmMin: 84, bpmMax: 96, bpmMinReal: 60, bpmMaxReal: 115, safe: { x0: 80, x1: 1e3, y0: 260, y1: 1480 }, maxBubbles: 2, f0LumaFloor: 10, f0StdFloor: 8, stillMad: 0.03, flashMinAbs: 2, flashSigma: 6, flashStrengthReq: 0.5, decayMin: 8, decayMax: 14, decayResidual: 0.15, lastLuma: 4, audioTol: 0.2 };
@@ -399,6 +400,14 @@ function lintSheet(sheet, data) {
       }
     } catch (e) {
       warn("prop.held", "floating-prop check skipped: " + e.message);
+    }
+  }
+  {
+    const at = (f) => `f${f} (${(f / FPS).toFixed(2)} s)`;
+    for (const h of hideCheck(sheet)) {
+      if (h.same) warn("move.hide", `"${h.id}" gets two moves at the same moment, ${at(h.f)}, and one of them hides it: put the hide last`);
+      else if (h.level === "FAIL") err("move.hide", `"${h.id}" is hidden at ${at(h.f)}, but its next move at f${h.back} brings it straight back, and it stays in the picture for ${((h.until - h.back) / FPS).toFixed(1)} s. Put the hide last`);
+      else warn("move.hide", `"${h.id}" is hidden at ${at(h.f)} and back at f${h.back}: fine when it is meant to come back`);
     }
   }
   for (const b of bars) {

@@ -86,8 +86,8 @@
       el("path", { d: "M" + (s.lx - 116) + " 4V-452H" + (s.lx + 116) + "V4", stroke: INK, "stroke-width": 26, fill: "none", "stroke-linejoin": "round" }, g);
       el("path", { d: "M" + (s.lx - 116) + " 4V-452H" + (s.lx + 116) + "V4", stroke: r.c, "stroke-width": 10, fill: "none", "stroke-linejoin": "round" }, g);
       d.lk = r.locks.map(function(q) {
-        var a = el("g", { opacity: 0 }, g), sh = el("path", { d: "M-20 -14V-34A20 20 0 0 1 20 -34V-14", stroke: INK, "stroke-width": 21, fill: "none", "stroke-linecap": "round" }, a), si = el("path", { d: "M-20 -14V-34A20 20 0 0 1 20 -34V-14", stroke: "#F1F4FF", "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, a), b = el("rect", { x: -45, y: -22, width: 90, height: 48, rx: 11, fill: "#D7DEF2", stroke: INK, "stroke-width": 9 }, a);
-        txt(a, q.t, 0, 13, q.t.length > 4 ? 25 : 30, INK);
+        var a = el("g", { opacity: 0 }, g), sh = el("path", { d: "M-20 -14V-34A20 20 0 0 1 20 -34V-14", stroke: INK, "stroke-width": 21, fill: "none", "stroke-linecap": "round" }, a), si = el("path", { d: "M-20 -14V-34A20 20 0 0 1 20 -34V-14", stroke: "#F1F4FF", "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, a), b = el("rect", { x: -48, y: -22, width: 96, height: 48, rx: 11, fill: "#D7DEF2", stroke: INK, "stroke-width": 9 }, a);
+        txt(a, q.t, 0, 13, q.t.length > 3 ? 26 : 30, INK);
         return { a, sh, si, b, q };
       });
       d.r = r;
@@ -227,11 +227,11 @@
       el("path", { d: "M-17 -8V-24A17 17 0 0 1 17 -24V-8", stroke: "#F4F1FA", "stroke-width": 10, fill: "none" }, ic);
       el("rect", { x: -30, y: -10, width: 60, height: 44, rx: 9, fill: "#F4F1FA" }, ic);
       var mi = states(p, s.mini, function(q) {
-        return txt(p, q[1], -78, -66, 58, "#FF9C8C");
+        return txt(p, q[1], -84, -72, 52, "#FF9C8C");
       });
       var c = states(p, r.cnt, function(q) {
         var a = el("g", {}, p);
-        txt(a, q[1] + "/5", 0, 0, 104, r.c);
+        txt(a, q[1] + "/5", 0, 0, 90, r.c);
         return a;
       });
       return { rod, rb, vd, p, ic, mi, c, r };
@@ -288,7 +288,7 @@
         show(r.mi, f, t, put);
         r.c.forEach(function(q) {
           var on = f >= q.a && f < q.b;
-          put(q.n, on ? { opacity: 1, transform: "translate(72 -58) scale(" + n2(q.a < 2 ? 1 : 1 + 0.4 * Math.max(0, 1 - (f - q.a) / 8)) + ")" } : { opacity: 0 }, t);
+          put(q.n, on ? { opacity: 1, transform: "translate(74 -64) scale(" + n2(q.a < 2 ? 1 : 1 + 0.14 * Math.max(0, 1 - (f - q.a) / 8)) + ")" } : { opacity: 0 }, t);
         });
       });
       put(pg, { opacity: n2(key(P.k, f, 6)), transform: "translate(" + n1(key(P.k, f, 1)) + " " + n1(key(P.k, f, 2)) + ") rotate(" + n1(key(P.k, f, 3)) + ") scale(" + n2(key(P.k, f, 4)) + " " + n2(key(P.k, f, 5)) + ")" }, t);
