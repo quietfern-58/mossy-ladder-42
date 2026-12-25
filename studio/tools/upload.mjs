@@ -6,6 +6,7 @@
 // still too big. The result must match the render (SSIM).
 // --preset N: a slower, better encoder (4, 3); then it looks for the best quality that fits. --keep: a result just under the wanted SSIM is kept and marked.
 // --retry 4:40: when the usual encoding is too big or too far from the render, once more with preset 4 and 40 minutes; that result is kept as with --keep.
+// --sound 256: leaves room for 256 kb/s sound instead of 192 (for songs that need it).
 // A problem here never spoils the render itself: it is reported as a warning and the job goes on.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +20,7 @@ const left = () => (until - Date.now()) / 1000;
 const dir = path.dirname(video), repFile = path.join(dir, 'report.json'), mdFile = path.join(dir, 'report.md');
 if (!args[0] || !fs.existsSync(video) || !fs.existsSync(repFile)) { console.error('usage: upload.mjs <video.mp4>   (after check.mjs)'); process.exit(2); }
 const rep = JSON.parse(fs.readFileSync(repFile, 'utf8')), out = video.replace(/\.mp4$/, '_av1.mp4');
-const TOTAL = 9.8e6, SOUND = 25800, MIN_SSIM = 0.99;            // bytes in all, bytes of sound per second (192 kb/s and its index)
+const TOTAL = 9.8e6, SOUND = Math.round((Number(opt('--sound')) || 192) * 134.375), MIN_SSIM = 0.99;   // bytes in all, bytes of sound per second (192 kb/s and its index: 25800)
 const limit = Math.floor(Math.min(8.8e6, TOTAL - rep.frames / FPS * SOUND));
 const run = (cmd, a, secs = left()) => spawnSync(cmd, a, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: Math.round(Math.max(1, secs) * 1000), killSignal: 'SIGKILL', env: { ...process.env, SVT_LOG: '1' } });
 const kb = (n) => (n / 1e6).toFixed(2) + ' MB';

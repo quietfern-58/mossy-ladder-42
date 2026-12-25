@@ -68,9 +68,10 @@ jobs:
         run: node studio/tools/check.mjs "out/$SHEET.mp4" --sheet was/sheet.json
 
       - name: Small AV1 version
-        if: env.COPY == '1'
+        if: env.COPY != '0'
         run: |
           args=(--minutes 9 --retry 4:55); [[ "$PRESET" == 0 ]] || args=(--minutes 55 --preset "$PRESET" --keep)
+          [[ "$COPY" != 2 ]] || args+=(--sound 256)
           node studio/tools/upload.mjs "out/$SHEET.mp4" "${args[@]}"
 
       - name: Summary
