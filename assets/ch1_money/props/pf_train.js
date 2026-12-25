@@ -188,6 +188,9 @@
         });
       });
     }
+    if (s.part === "door" && s.sill) {
+      T(k.body).R(-w / 2 - 14, -44, w + 28, 26, c[1], so({ rx: 5 }));
+    }
     if (s.shake) later(function(tl) {
       s.shake.forEach(function(u) {
         for (var i2 = 0; i2 < 6; i2++) tl.fromTo(B, { x: (i2 % 2 ? -1 : 1) * (10 - i2 * 1.6) }, { x: (i2 % 2 ? 1 : -1) * (8 - i2 * 1.6), duration: 0.05, ease: "none", immediateRender: false }, u + i2 * 0.05);

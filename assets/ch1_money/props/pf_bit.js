@@ -120,6 +120,15 @@
       t.R(-37, -23, 74, 46, "#FFFFFF", so({ rx: 5, "stroke-width": 4 }));
       coast(G, -32, -18, 46, 36);
       t.P("M19,-20 V20", "none", { stroke: "#C65B5B", "stroke-width": 3, "stroke-dasharray": "5 4" });
+      if (s.out) {
+        G.setAttribute("transform", "scale(0.62)");
+        later(function(tl) {
+          tl.set(G, { scale: 0.62, svgOrigin: "0 0" }, 0);
+          s.out.forEach(function(u) {
+            tl.fromTo(G, { scale: 0.62, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.15, ease: "back.out(2)", immediateRender: false }, u);
+          });
+        });
+      }
       if (s.punch) {
         var p = t.C(27, 0, 6.5, OL);
         p.style.opacity = "0";

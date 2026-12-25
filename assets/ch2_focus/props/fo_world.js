@@ -216,7 +216,7 @@
     var o = k.body, i, B = s.start, sb = el("g", { transform: "translate(" + B[0] + " " + B[1] + ")" }, s.none ? o : o);
     el("path", { d: "M-70 -1110H730L850 -1000L730 -890H-70Z", fill: "#17122B", stroke: INK, "stroke-width": 16, "stroke-linejoin": "round" }, sb);
     el("path", { d: "M-46 -1086H718L812 -1000L718 -914H-46Z", fill: "none", stroke: "#B9FFE3", "stroke-width": 8, "stroke-linejoin": "round" }, sb);
-    txt(sb, "CHEST BY DARK", 356, -966, 92, "#F4F1FA");
+    txt(sb, "CHEST BY DARK", 350, -971, 80, "#F4F1FA");
     var D2 = s.dome, dg = el("g", { opacity: 0 }, o);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "#2EE6D6", opacity: 0.16 }, dg);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "none", stroke: "#2EE6D6", "stroke-width": 11 }, dg);

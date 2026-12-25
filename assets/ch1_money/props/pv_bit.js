@@ -62,8 +62,8 @@
   }
   function coin(G, x, y, r) {
     var g = el("g", {}, G), t = T(g);
-    t.C(x, y, r, "#F2B33D", { stroke: "#8E5F14", "stroke-width": 2.4 });
-    t.C(x, y, r * 0.62, "none", { stroke: "#FFE08A", "stroke-width": 2.6 });
+    t.C(x, y, r, "#FFC53A", { stroke: "#8E5F14", "stroke-width": 2.2 });
+    t.C(x, y, r * 0.6, "none", { stroke: "#FFF0B0", "stroke-width": 2.4 });
     return g;
   }
   function wheel(G, x, y, r, c) {
@@ -76,7 +76,7 @@
     return g;
   }
   S.registerProp("ch1_money/pv_bit", function(s, k) {
-    var O = el("g", {}, k.body), G = el("g", {}, O), t = T(G), K = s.kind, w = 60, h = 60, i, grip = false;
+    var Z = s.sc || 1, O = el("g", {}, Z === 1 ? k.body : el("g", { transform: "scale(" + Z + ")" }, k.body)), G = el("g", {}, O), t = T(G), K = s.kind, w = 60, h = 60, i, grip = false;
     if (K === "poster") {
       w = 150;
       h = 196;
@@ -185,7 +185,8 @@
       var tea = K === "tea", r = tea ? 27 : 30, cs = [];
       w = r * 2;
       h = tea ? 40 : 58;
-      var cw = tea ? 7.6 : 8.6, per = tea ? 3 : 3, back = el("g", {}, G), ca = el("g", {}, G), fr = T(el("g", {}, G)), n = s.cap;
+      var cw = tea ? 7.6 : 8.6, per = tea ? 3 : 3, back = T(el("g", {}, G)), ca = el("g", {}, G), fr = T(el("g", {}, G)), n = s.cap;
+      if (!tea) back.P("M-30,-58 L-26,-4 Q-25,0 -20,0 H20 Q25,0 26,-4 L30,-58 Z", "#E4F6FD", { opacity: 0.8 });
       for (i = 0; i < n; i++) {
         var row = Math.floor(i / per), c = [1, 0, 2][i % per];
         cs.push(coin(ca, -r + 9 + (r * 2 - 18) / (per - 1) * c + (row % 2 ? 3 : -2), (tea ? -20 : -14) - row * (tea ? 11 : 13.5), 9.5));
@@ -197,7 +198,7 @@
         fr.P("M-10,-40 l6,12 l-8,9 l7,14", "none", { stroke: "#8E5432", "stroke-width": 3 });
         fr.C(12, -20, 5, "#E0322F");
       } else {
-        fr.P("M-30,-58 L-26,-4 Q-25,0 -20,0 H20 Q25,0 26,-4 L30,-58 L18,-58 L12,-48 L5,-58 Z", "#BFE6F5", so({ "stroke-width": 5, "fill-opacity": 0.34 }));
+        fr.P("M-30,-58 L-26,-4 Q-25,0 -20,0 H20 Q25,0 26,-4 L30,-58 L18,-58 L12,-48 L5,-58 Z", "#BFE6F5", so({ "stroke-width": 5, "fill-opacity": 0.1 }));
         fr.P("M-29,-46 q-24,0 -20,18 q3,14 23,12", "none", { stroke: OL, "stroke-width": 10 });
         fr.P("M-29,-46 q-24,0 -20,18 q3,14 23,12", "none", { stroke: "#DDF3FB", "stroke-width": 4.5 });
         fr.P("M20,-44 l-3,30", "none", { stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.8 });
@@ -217,6 +218,6 @@
     if (s.drop) later(function(tl) {
       tl.fromTo(O, { y: 0, rotation: 0, svgOrigin: "0 0" }, { y: s.drop[1], rotation: s.drop[2], svgOrigin: "0 0", duration: 0.24, ease: "bounce.out", immediateRender: false }, s.drop[0]);
     });
-    return grip ? { top: -h / 2, w, h, noLabel: true, outline: [[-30, h / 2], [-30, -h / 2], [w - 30, -h / 2], [w - 30, h / 2]] } : box(w, h);
+    return grip ? { top: -h / 2, w, h, noLabel: true, outline: [[-30, h / 2], [-30, -h / 2], [w - 30, -h / 2], [w - 30, h / 2]] } : box(w * Z, h * Z);
   });
 })(typeof window !== "undefined" ? window : globalThis);

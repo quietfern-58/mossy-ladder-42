@@ -62,8 +62,8 @@
   }
   function coin(G, x, y, r) {
     var g = el("g", {}, G), t = T(g);
-    t.C(x, y, r, "#F2B33D", { stroke: "#8E5F14", "stroke-width": 2.4 });
-    t.C(x, y, r * 0.62, "none", { stroke: "#FFE08A", "stroke-width": 2.6 });
+    t.C(x, y, r, "#FFC53A", { stroke: "#8E5F14", "stroke-width": 2.2 });
+    t.C(x, y, r * 0.6, "none", { stroke: "#FFF0B0", "stroke-width": 2.4 });
     return g;
   }
   function wheel(G, x, y, r, c) {
