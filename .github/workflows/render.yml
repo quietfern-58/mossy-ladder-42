@@ -91,7 +91,7 @@ jobs:
     needs: plan
     name: ${{ matrix.sheet }} (${{ matrix.workers }} workers)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.at_once) }}
@@ -142,14 +142,19 @@ jobs:
 
       - name: Render
         run: |
+          set -o pipefail
           mkdir -p out
-          args=(--render --no-gpu --workers "$WORKERS" --output "out/$SHEET.mp4" --watchdog-min 2)
-          [[ -z "$SECONDS_ONLY" ]] || args+=(--end "$SECONDS_ONLY")
+          quiet=2; last=(); [[ -z "$SECONDS_ONLY" ]] || last=(--end "$SECONDS_ONLY")
           # stopped after 2 minutes without a word, or after 5 minutes in all (normally it takes 2); then one more try
           limit=5m; (( WORKERS >= 3 )) || limit=11m
-          render() { timeout -k 10 "$limit" node studio/tools/build_short.mjs "sheets/$SHEET.json" "${args[@]}"; }
+          render() { timeout -k 10 "$limit" node studio/tools/build_short.mjs "sheets/$SHEET.json" --render --no-gpu --workers "$WORKERS" --output "out/$SHEET.mp4" --watchdog-min "$quiet" "${last[@]}" 2>&1 | tee render.log; }
           render || {
             echo "::warning::$SHEET: the render hung or failed, trying once more"
+            if grep -q "kept the page busy" render.log; then  # a very full scene needs minutes to get ready: more time, fewer browsers
+              echo "::warning::$SHEET: very full scene, second try with more time"; echo "HEAVY=1" >> "$GITHUB_ENV"; limit=25m
+              WORKERS=2; quiet=12
+              for v in PAGE_UNRESPONSIVE PAGE_NAVIGATION PLAYER_READY RENDER_READY PUPPETEER_PROTOCOL; do export "PRODUCER_${v}_TIMEOUT_MS=600000"; done
+            fi
             pkill -9 chrome || true
             pkill -9 ffmpeg || true
             render
@@ -164,7 +169,7 @@ jobs:
 
       - name: Small AV1 version
         if: ${{ !cancelled() }}
-        run: if [[ -f out/report.json && -f "out/$SHEET.mp4" ]]; then node studio/tools/upload.mjs "out/$SHEET.mp4" --until $((STARTED + 780)); fi
+        run: if [[ -f out/report.json && -f "out/$SHEET.mp4" ]]; then node studio/tools/upload.mjs "out/$SHEET.mp4" --until $((STARTED + ${HEAVY:+1620} + 780)); fi
 
       - name: Summary
         if: always()

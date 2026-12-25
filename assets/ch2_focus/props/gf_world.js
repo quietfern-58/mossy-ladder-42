@@ -183,7 +183,7 @@
     var bk = cover(el("g", { opacity: 0 }, o));
     var wr = s.write.map(function(w, n) {
       var g = el("g", {}, o), ln = w.lines.map(function(L, j) {
-        var c = el("clipPath", { id: "gfc" + n + "_" + j }, g), r = el("rect", { x: w.x - 20, y: w.y + j * w.gap - w.size, width: 1, height: w.size * 1.4 }, c), t = txt(g, L, w.x, w.y + j * w.gap, w.size, w.c, 800);
+        var c = el("clipPath", { id: "gfc" + n + "_" + j }, g), r = el("rect", { x: w.x - 30, y: w.y + j * w.gap - w.size * 1.3, width: 1, height: w.size * 1.8 }, c), t = txt(g, L, w.x, w.y + j * w.gap, w.size, w.c, 800);
         t.setAttribute("text-anchor", "start");
         t.setAttribute("font-style", "italic");
         t.setAttribute("clip-path", "url(#gfc" + n + "_" + j + ")");
@@ -258,7 +258,7 @@
         q.ln.forEach(function(r, j) {
           var v = Math.max(0, Math.min(1, u - j)), wd = w.w[j] * v;
           if (j === L) tip = wd;
-          put(r, { width: n1(wd + (v ? 20 : 0)) }, t);
+          put(r, { width: n1(wd + (v ? 30 + 45 * v : 0)) }, t);
         });
         var lift = f > w.f1 ? Math.min(1, (f - w.f1) / 10) : 0;
         put(q.a, { opacity: f >= w.a && f < w.b ? 1 : 0, transform: "translate(" + n1(w.x + tip + 6 + 90 * lift) + " " + n1(w.y + L * w.gap - 14 - 24 * Math.abs(Math.sin(f * 0.7)) * (u > 0 && !lift ? 1 : 0) + 170 * lift) + ")" }, t);
