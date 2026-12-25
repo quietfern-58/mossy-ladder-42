@@ -329,7 +329,7 @@
         q.q.s.forEach(function(v) {
           if (f >= v[0]) a = f - v[0];
         });
-        put(q.g, { opacity: 1, transform: "translate(" + n1(key(q.q.k, f, 1)) + " " + n1(key(q.q.k, f, 2)) + ") scale(" + n2(f < 9 ? 1 : 1 + 0.3 * Math.max(0, 1 - a / 8)) + ")" }, t);
+        put(q.g, { opacity: 1, transform: "translate(" + n1(key(q.q.k, f, 1)) + " " + n1(key(q.q.k, f, 2)) + ") scale(" + n2((f < (q.q.big || 0) ? 1.5 : 1) * (f < 9 ? 1 : 1 + 0.3 * Math.max(0, 1 - a / 8))) + ")" }, t);
         show(q.s, f, t, put);
       });
       sy.forEach(function(y) {
