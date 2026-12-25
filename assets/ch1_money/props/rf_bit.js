@@ -107,9 +107,10 @@
       w = 148;
       h = 80;
     } else if (K === "drop") {
-      t.P("M0,-24 Q20,4 0,18 Q-20,4 0,-24 Z", "#7FD0FF", so({ "stroke-width": 4 }));
-      w = 30;
-      h = 44;
+      t.P("M0,-46 Q38,8 0,34 Q-38,8 0,-46 Z", "#7FD0FF", so({ "stroke-width": 5 }));
+      t.P("M-9,10 q2,9 10,10", "none", { stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round" });
+      w = 56;
+      h = 84;
     }
     return box(w, h);
   });

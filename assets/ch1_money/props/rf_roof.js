@@ -63,7 +63,7 @@
   S.registerProp("ch1_money/rf_roof", function(s, k) {
     var W = 186, H = 158, c = { wood: ["#C98A4B", "#A66B33"], gold: ["#FFD24A", "#D99A1E"], red: ["#E3242B", "#A5121C"] }[s.tone], P = [], N = s.n, i;
     function slab(G, i2) {
-      var d = i2 % 2 ? 1 : -1, r = Math.floor(i2 / 2), a = r / 3, b = (r + 1) / 3, X = function(u) {
+      var d = i2 % 2 ? 1 : -1, r = s.tone === "red" ? 2 - Math.floor(i2 / 2) : Math.floor(i2 / 2), a = r / 3, b = (r + 1) / 3, X = function(u) {
         return d * W * (1 - u);
       }, Y = function(u) {
         return 6 - H * u;
