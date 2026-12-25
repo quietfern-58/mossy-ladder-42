@@ -104,10 +104,13 @@
     el("path", { d: "M60 " + F + "L10 1250H470L420 " + F + "Z", fill: "#D9DDF0", stroke: INK, "stroke-width": 12 }, o);
     el("path", { d: "M47 930L36 1060H444L433 930Z", fill: "#C9546C" }, o);
     el("path", { d: "M60 " + F + "L10 1250H470L420 " + F + "Z", fill: "none", stroke: INK, "stroke-width": 12 }, o);
-    el("rect", { x: 205, y: 1100, width: 70, height: 150, rx: 34, fill: "#2B3563", stroke: INK, "stroke-width": 10 }, o);
+    el("rect", { x: 300, y: 900, width: 112, height: 350, fill: "#10183A", stroke: INK, "stroke-width": 12 }, o);
     el("rect", { x: 450, y: 1500, width: 190, height: 34, rx: 8, fill: "#8F6474", stroke: INK, "stroke-width": 10 }, o);
-    el("path", { d: "M600 1530V1760", stroke: INK, "stroke-width": 34 }, o);
-    el("path", { d: "M600 1530V1760", stroke: "#8F6474", "stroke-width": 15 }, o);
+    ["M590 1530L466 1612", "M512 1390L440 1424"].forEach(function(d) {
+      el("path", { d, stroke: INK, "stroke-width": 30 }, o);
+      el("path", { d, stroke: "#8F6474", "stroke-width": 13 }, o);
+    });
+    el("rect", { x: 420, y: 1378, width: 116, height: 26, rx: 8, fill: "#8F6474", stroke: INK, "stroke-width": 10 }, o);
     el("path", { d: "M-210 150L300 -70L820 150Z", fill: "#C9546C", stroke: INK, "stroke-width": 13, "stroke-linejoin": "round" }, o);
     el("rect", { x: -180, y: 144, width: 970, height: F - 144, fill: "#4B5C96", stroke: INK, "stroke-width": 14 }, o);
     el("rect", { x: -174, y: F - 210, width: 958, height: 204, fill: "#425288" }, o);
@@ -183,16 +186,20 @@
     el("path", { d: "M-44 0H44", stroke: "#E4637C", "stroke-width": 18, "stroke-linecap": "round" }, pc);
     el("circle", { cx: 44, r: 21, fill: "#F1EEF6", stroke: INK, "stroke-width": 9 }, pc);
     el("path", { d: "M-60 -14l14 12l-16 10", stroke: INK, "stroke-width": 8, fill: "#E4637C" }, pc);
-    var bt = el("g", {}, o), bi = el("g", {}, bt);
-    lantern(bi, 92, -250);
-    var o1 = el("g", { transform: "translate(-60 -34) rotate(24)" }, bi), o2 = el("g", { transform: "translate(20 -30) rotate(18)" }, bi);
-    hull(bi);
-    oar(o2, 300);
-    oar(o1, 300);
-    var fo = el("g", { opacity: 0 }, o);
-    oar(fo, 300);
     var jo = el("g", { opacity: 0 }, o);
     oar(jo, 340);
+    var wl = el("g", { opacity: 0 }, o);
+    el("path", { d: "M57 822L10 1250H300V822Z", fill: "#D9DDF0" }, wl);
+    el("path", { d: "M47 930L36 1060H300V930Z", fill: "#C9546C" }, wl);
+    el("path", { d: "M57 822L10 1250H300V900", fill: "none", stroke: INK, "stroke-width": 12 }, wl);
+    var bt = el("g", {}, o), bi = el("g", {}, bt);
+    lantern(bi, 92, -250);
+    var o1 = el("g", { transform: "translate(-40 -60) rotate(8)" }, bi), o2 = el("g", { transform: "translate(20 -30) rotate(18)" }, bi);
+    hull(bi);
+    oar(o2, 300);
+    oar(o1, 340);
+    var fo = el("g", { opacity: 0 }, o);
+    oar(fo, 300);
     var rk = s.rocks.map(function(q) {
       var g = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") scale(" + q[2] + ")" }, o);
       el("path", { d: "M-150 190L-130 40L-84 60L-52 -90L-10 -40L34 -210L84 -80L118 -110L170 190Z", fill: "#7E86B4", stroke: INK, "stroke-width": 13, "stroke-linejoin": "round" }, g);
@@ -241,6 +248,7 @@
       put(o1, { opacity: f < s.oars[1] && !(f >= s.oarGap[0] && f < s.oarGap[1]) ? 1 : 0 }, t);
       var a = f - s.oars[0];
       put(fo, { opacity: a >= 0 && a < 110 ? n2(Math.min(1, (110 - a) / 20)) : 0, transform: "translate(" + n1(s.oarAt[0] - 20 - a * 1.4) + " " + n1(s.oarAt[1] - 40 * Math.exp(-a / 8) + 34 + 9 * Math.sin(f / 8)) + ") rotate(" + n1(18 + Math.min(a, 40) * 3.6 + 5 * Math.sin(f / 9)) + ")" }, t);
+      if (s.wall) put(wl, { opacity: f >= s.wall[0] && f < s.wall[1] ? 1 : 0 }, t);
       put(jo, { opacity: held(s.oar2, f, 4), transform: "translate(" + n1(key(s.oar2, f, 1)) + " " + n1(key(s.oar2, f, 2)) + ") rotate(" + n1(key(s.oar2, f, 3)) + ")" }, t);
       s.rocks.forEach(function(q, i2) {
         var y = q[1] + 118 * q[2], m = 8 * Math.sin(f / 9 + i2);
