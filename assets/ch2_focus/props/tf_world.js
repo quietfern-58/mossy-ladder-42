@@ -98,7 +98,7 @@
       el("rect", { x: x - 96, y: wy, width: 192, height: 250, rx: 12, fill: "none", stroke: "#63284A", "stroke-width": 13 }, g);
       return { a, x, y: wy + 244 };
     });
-    var led = [];
+    var cg = el("g", {}, o), led = [];
     s.screens.forEach(function(y0) {
       var g = el("g", {}, o);
       el("rect", { x: 84, y: y0, width: 912, height: 344, rx: 26, fill: "#17122B", stroke: INK, "stroke-width": 16 }, g);
@@ -119,15 +119,17 @@
     [230, 850].forEach(function(x) {
       el("path", { d: "M" + x + " " + (R - 700) + "v-60", stroke: INK, "stroke-width": 24 }, o);
     });
-    el("rect", { x: 90, y: R - 1190, width: 900, height: 442, rx: 34, fill: "#17122B", stroke: INK, "stroke-width": 16 }, o);
-    el("rect", { x: 108, y: R - 1172, width: 864, height: 406, rx: 22, fill: "none", stroke: "#FF8FB4", "stroke-width": 9 }, o);
+    el("rect", { x: 90, y: R - 1340, width: 900, height: 592, rx: 34, fill: "#17122B", stroke: INK, "stroke-width": 16 }, o);
+    el("rect", { x: 108, y: R - 1322, width: 864, height: 556, rx: 22, fill: "none", stroke: "#FF8FB4", "stroke-width": 9 }, o);
     var rc = states(o, s.led, function(q) {
-      return txt(o, q[1], 540, R - 985, 196, q[1] === "12:00" ? "#FFF" : "#FF7FA9");
-    }), sg = states(o, s.sign, function(q) {
-      return txt(o, q[1], 540, R - 806, 142, q[2]);
+      return txt(o, q[1], 540, R - 1142, 196, q[1] === "12:00" ? "#FFF" : "#FF7FA9");
+    }), sg = s.sign.map(function(w, j2) {
+      return states(o, w, function(q) {
+        return txt(o, q[1], 540, R - 962 + 160 * j2, 142, q[2]);
+      });
     });
     var lf = s.lifts.map(function(q) {
-      var g = el("g", {}, o), c = el("path", { stroke: "#0B1020", "stroke-width": 9, fill: "none" }, g), ra = el("path", { stroke: INK, "stroke-width": 19, fill: "none", "stroke-linejoin": "round" }, o), rb = el("path", { stroke: "#F3E3D3", "stroke-width": 9, fill: "none", "stroke-linejoin": "round" }, o), b = el("g", {}, o);
+      var g = el("g", {}, o), c = el("path", { stroke: "#0B1020", "stroke-width": 9, fill: "none" }, cg), ra = el("path", { stroke: INK, "stroke-width": 19, fill: "none", "stroke-linejoin": "round" }, o), rb = el("path", { stroke: "#F3E3D3", "stroke-width": 9, fill: "none", "stroke-linejoin": "round" }, o), b = el("g", {}, o);
       [[INK, 32], ["#5C679F", 15]].forEach(function(w) {
         el("path", { d: "M-150 0V-630H150V0", stroke: w[0], "stroke-width": w[1], fill: "none", "stroke-linejoin": "round" }, b);
       });
@@ -145,7 +147,9 @@
       led.forEach(function(q) {
         show(q, f, t, put);
       });
-      show(sg, f, t, put);
+      sg.forEach(function(q) {
+        show(q, f, t, put);
+      });
       show(rc, f, t, put);
       fl.forEach(function(q, a) {
         put(q.g, { transform: "translate(" + n1(18 * Math.sin(f / 40 + a * 2)) + " " + n1(f * q.w[2] % q.w[0]) + ")" }, t);
@@ -188,10 +192,12 @@
       var g = el("g", {}, o), num = [], bolt = el("path", { d: "", stroke: "#F1F4FF", "stroke-width": 24, "stroke-linecap": "round" }, g), i;
       el("rect", { x: -158, y: -116, width: 316, height: 134, rx: 18, fill: "#17223F", stroke: INK, "stroke-width": 18 }, g);
       el("rect", { x: -158, y: -116, width: 316, height: 134, rx: 18, fill: "none", stroke: q.c, "stroke-width": 8 }, g);
-      txt(g, "FLOOR", -52, -32, 52, "#F4F1FA");
+      txt(g, "FLOOR", -58, -32, 50, "#F4F1FA");
+      el("rect", { x: -156, y: -690, width: 312, height: 62, rx: 14, fill: "#17223F", stroke: INK, "stroke-width": 13 }, g);
+      txt(g, q.name, 0, -644, q.name.length > 6 ? 40 : 50, q.c);
       for (i = 0; i <= 10; i++) {
         var w = el("g", { opacity: 0 }, g);
-        txt(w, String(i), i === 10 ? -8 : 0, i === 10 ? -8 : 0, i === 10 ? 86 : 122, q.c);
+        txt(w, String(i), i === 10 ? 1 : 0, i === 10 ? -9 : 0, i === 10 ? 82 : 122, q.c);
         num.push(w);
       }
       var red = el("g", { opacity: 0 }, g);

@@ -1,4 +1,5 @@
 import { FPS, beatFrames, frameOf, beatGrid } from "./timing.mjs";
+import { swingWindows } from "./swing.mjs";
 import { look, available } from "../preflight.mjs";
 const T = { still: 0.12, stillInFade: 0.02, tail: 60, first: 90, rise: 1.7, sigmas: 6, away: 60 };
 const runsOf = (list) => list.reduce((r, f) => {
@@ -41,11 +42,11 @@ export function judge(sheet, L, { held = [], windows = [], fade = 0 } = {}) {
   }
   add(late.length ? "WARN" : "PASS", "look.heads", late.length ? "outside the picture or cut off (fine when meant), seconds: " + ([...by].map(([w, t]) => `${w} ${t.join(", ")}`).join("; ") || "no short moments") + (away.length ? `. Away for 2 s or more: ${away.map((h) => `${h.who} ${sec(h.a)}-${sec(h.z + 1)}`).join(", ")}` : "") : "none leaves the picture later");
   if (L.rises) {
-    const grid = beatGrid(tr).map((g) => g.frame), near = (f) => grid.some((g) => Math.abs(g - f) <= 1);
+    const swing = swingWindows(sheet), grid = beatGrid(tr).map((g) => g.frame), near = (f) => grid.some((g) => Math.abs(g - f) <= 1);
     const off = L.rises.filter((r) => r.f < fadeStart && r.d > 0.5 && r.over > Math.max(T.rise, T.sigmas * r.sigma) && !near(r.f) && !windows.some(([a, b]) => r.f >= a && r.f <= b));
     add(off.length ? "WARN" : "PASS", "look.brightness", off.length ? "gets brighter off the beat, which the render check may refuse: " + runsOf(off.map((r) => r.f)).map(([a, z]) => {
-      const top = Math.max(...off.filter((r) => r.f >= a && r.f <= z).map((r) => r.d)), why = causesAt(sheet, a, z);
-      return `f${a}${z > a ? "-" + z : ""} (${sec(a)} s, ${whereIs(tr, a)}, +${top.toFixed(1)}${why ? "; running: " + why : ""})`;
+      const top = Math.max(...off.filter((r) => r.f >= a && r.f <= z).map((r) => r.d)), why = causesAt(sheet, a, z), cam = swing.inMove(a) && swing.inMove(z) && !swing.lit(a) && !swing.lit(z);
+      return `f${a}${z > a ? "-" + z : ""} (${sec(a)} s, ${whereIs(tr, a)}, +${top.toFixed(1)}${cam ? "; probably only the camera swing: then no FAIL, look at it in motion" : ""}${why ? "; running: " + why : ""})`;
     }).join(", ") : "no jump in brightness off the beat");
   }
   return out;

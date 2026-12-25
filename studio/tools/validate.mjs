@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { FPS, W, H, beatFrames, barFrames, frameOf, totalFrames, sections, beatGrid, HIT_KINDS } from "./lib/timing.mjs";
 import { resolveSheet } from "./lib/track.mjs";
 import { heldCheck } from "./lib/held.mjs";
+import { swingWindows, isSwing } from "./lib/swing.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const T = { minSec: 33, maxSec: 43, fadeMin: 4, fadeMax: 14, bpmMin: 84, bpmMax: 96, bpmMinReal: 60, bpmMaxReal: 115, safe: { x0: 80, x1: 1e3, y0: 260, y1: 1480 }, maxBubbles: 2, f0LumaFloor: 10, f0StdFloor: 8, stillMad: 0.03, flashMinAbs: 2, flashSigma: 6, flashStrengthReq: 0.5, decayMin: 8, decayMax: 14, decayResidual: 0.15, lastLuma: 4, audioTol: 0.2 };
@@ -650,7 +651,7 @@ function grabLuma(file) {
           mad[i] = d / FS;
         }
       }
-      resolve({ n, mean, std, mad });
+      resolve({ n, mean, std, mad, W: GW, H: GH, frame: (i) => buf.subarray(i * FS, (i + 1) * FS) });
     });
   });
 }
@@ -745,9 +746,9 @@ async function renderQC(file, sheet) {
   for (let i = 1; i < n; i++) delta[i] = L.mean[i] - L.mean[i - 1];
   const jumps = [];
   for (let i = 1; i < Math.max(1, fadeStart); i++) {
-    const win = [];
-    for (let j = Math.max(1, i - 15); j <= Math.min(n - 1, i + 15); j++) if (j !== i) win.push(delta[j]);
-    const med = median(win), sigma = 1.4826 * median(win.map((x) => Math.abs(x - med)));
+    const win2 = [];
+    for (let j = Math.max(1, i - 15); j <= Math.min(n - 1, i + 15); j++) if (j !== i) win2.push(delta[j]);
+    const med = median(win2), sigma = 1.4826 * median(win2.map((x) => Math.abs(x - med)));
     const thr = Math.max(T.flashMinAbs, T.flashSigma * sigma);
     if (Math.abs(delta[i] - med) > thr) jumps.push({ f: i, d: delta[i], thr });
   }
@@ -758,10 +759,12 @@ async function renderQC(file, sheet) {
   const pos = jumpsX.filter((j) => j.d > 0), neg = jumpsX.filter((j) => j.d < 0);
   const excluded = jumpsAll.length - jumpsX.length;
   const exc = acceptList(sheet), offAll = pos.filter((j) => !nearBeat(j.f)), accepted = offAll.filter((j) => exc.ok(j.f, j.d));
-  const offBeat = offAll.filter((j) => !accepted.includes(j));
+  const win = swingWindows(sheet), rest = offAll.filter((j) => !accepted.includes(j)).map((j) => ({ ...j, ...isSwing(win, L.frame, j.f, L.W, L.H) }));
+  const swings = rest.filter((j) => j.swing), offBeat = rest.filter((j) => !j.swing);
   const accNote = accepted.length ? `; accepted after review: ${accepted.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}` : "";
   for (const m of exc.errors) add("FAIL", "accept", m);
-  add(offBeat.length ? "FAIL" : accepted.length ? "WARN" : "PASS", "flash.on-beat", `${pos.length} flash jump(s) detected (+ ${neg.length} downward steps ignored${excluded ? `; ${excluded} in card/open/question windows excluded` : ""})` + (offBeat.length ? `; off-beat: ${offBeat.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}` : accepted.length ? "; all others within +-1 f of a beat frame" : "; all within +-1 f of a beat frame") + accNote);
+  add(offBeat.length ? "FAIL" : accepted.length ? "WARN" : "PASS", "flash.on-beat", `${pos.length} flash jump(s) detected (+ ${neg.length} downward steps ignored${excluded ? `; ${excluded} in card/open/question windows excluded` : ""})` + (offBeat.length ? `; off-beat: ${offBeat.map((j) => `f${j.f} (d=${j.d.toFixed(1)}${j.light ? ", a light during a camera move" : ""})`).join(", ")}` : accepted.length ? "; all others within +-1 f of a beat frame" : swings.length ? `; all others within +-1 f of a beat frame (${swings.length} in camera swings, see flash.camera-swing)` : "; all within +-1 f of a beat frame") + accNote);
+  if (swings.length) add("WARN", "flash.camera-swing", `camera swing at ${swings.map((j) => `f${j.f} (d=${j.d.toFixed(1)})`).join(", ")}: the camera moves to something brighter, no light changes; look at it in motion`);
   const inverts = collectHits(sheet).filter((h) => h.kind === "invert");
   const hits = collectHits(sheet).filter((h) => (h.kind === "flash" || h.kind === "relight") && h.strength >= T.flashStrengthReq);
   const missing = [];

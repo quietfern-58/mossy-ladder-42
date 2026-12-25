@@ -80,15 +80,15 @@
     if (s.gold != null) {
       var gl = el("g", {}, k.body), q = T(gl), pa = el("g", {}, k.body), u = T(pa);
       [190, 130, 70].forEach(function(d) {
-        q.R(-w / 2 - d, -h - d, w + 2 * d, h + 2 * d, "#FFD75A", { rx: d + 14, opacity: 0.14 });
+        q.R(-w / 2 - d, -h - d, w + 2 * d, h + 2 * d, "#FFF6C8", { rx: d + 14, opacity: 0.26 });
       });
-      u.R(-w / 2, -h, w, h - 6, k.vgrad("#FFE27A", "#E8A424"), { rx: 14 });
-      u.R(-w / 2 + 20, -h + 20, w - 40, h - 46, "none", { rx: 10, stroke: "#B9781A", "stroke-width": 7 });
-      u.C(0, -h * 0.6, 62, "#FFF2B8", { stroke: "#B9781A", "stroke-width": 8 });
+      u.R(-w / 2, -h, w, h - 6, k.vgrad("#FFC21F", "#C97A08"), so({ rx: 14, "stroke-width": 9 }));
+      u.R(-w / 2 + 20, -h + 20, w - 40, h - 46, "none", { rx: 10, stroke: "#7A4A06", "stroke-width": 7 });
+      u.C(0, -h * 0.6, 62, "#FFE98A", { stroke: "#7A4A06", "stroke-width": 9 });
       later(function(tl) {
         tl.set(gl, { opacity: 0.9 }, 0);
         tl.fromTo(gl, { opacity: 0.9 }, { opacity: 0.35, duration: 0.8, immediateRender: false }, s.gold);
-        tl.fromTo(pa, { opacity: 1 }, { opacity: 0.62, duration: 0.8, immediateRender: false }, s.gold);
+        tl.fromTo(pa, { opacity: 1 }, { opacity: 0.4, duration: 0.8, immediateRender: false }, s.gold);
       });
     }
     var o = { stroke: "#FFFFFF", "stroke-width": 8, "stroke-dasharray": "26 13", "stroke-linecap": "round" };
