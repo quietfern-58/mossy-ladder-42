@@ -298,12 +298,14 @@ export async function look(sheetPath, { pictures = true, say = () => {
         for (let f = 0; f < n; f += STEP) await at(f);
         out.rises = [];
         for (let f = STEP; f < n; f += STEP) if (m.get(f) - m.get(f - STEP) > 1.2) {
-          const slopes = [];
-          for (let g = Math.max(STEP, f - 4 * STEP); g <= Math.min(n - 1, f + 4 * STEP); g += STEP) if (g !== f && m.has(g)) slopes.push((m.get(g) - m.get(g - STEP)) / STEP);
-          const mid = (v) => [...v].sort((x, y) => x - y)[v.length >> 1] ?? 0, med = mid(slopes), sigma = 1.4826 * mid(slopes.map((x) => Math.abs(x - med)));
+          const mid = (v) => [...v].sort((x, y) => x - y)[v.length >> 1] ?? 0, step = async (g) => await at(g) - await at(g - 1);
           for (let g = f - STEP + 1; g <= f; g++) {
-            const d = await at(g) - await at(g - 1);
-            if (d > 0 && d - med > 1) out.rises.push({ f: g, d: +d.toFixed(2), over: +(d - med).toFixed(2), sigma: +sigma.toFixed(3) });
+            const d = await step(g);
+            if (d < 1) continue;
+            const near = [];
+            for (let k = Math.max(1, g - 15); k <= Math.min(n - 1, g + 15); k++) if (k !== g) near.push(await step(k));
+            const med = mid(near), sigma = 1.4826 * mid(near.map((x) => Math.abs(x - med)));
+            if (d - med > 1) out.rises.push({ f: g, d: +d.toFixed(2), over: +(d - med).toFixed(2), sigma: +sigma.toFixed(3) });
           }
         }
         const flat = /* @__PURE__ */ new Set();

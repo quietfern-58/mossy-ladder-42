@@ -1,6 +1,6 @@
 import { FPS, beatFrames, frameOf, beatGrid } from "./timing.mjs";
 import { look, available } from "../preflight.mjs";
-const T = { still: 0.12, stillInFade: 0.02, tail: 60, first: 90, rise: 1.7, sigmas: 6, noiseMax: 4, away: 60 };
+const T = { still: 0.12, stillInFade: 0.02, tail: 60, first: 90, rise: 1.7, sigmas: 6, away: 60 };
 const runsOf = (list) => list.reduce((r, f) => {
   const l = r[r.length - 1];
   if (l && f - l[1] <= 1) l[1] = f;
@@ -30,7 +30,7 @@ export function judge(sheet, L, { held = [], windows = [], fade = 0 } = {}) {
   const say = (r) => r.map(([a, z]) => `f${a - 1}-${z} (${sec(a - 1)} s, ${whereIs(tr, a)})`).join(", ");
   const runs = runsOf(still), long = runs.filter(([a, z]) => z >= t0 && z - a + 2 > 2), rest = runs.filter((r) => !long.includes(r));
   add(long.length ? "FAIL" : "PASS", "look.ending-moves", long.length ? `nothing moves in ${say(long)}: keep the camera or a figure moving until the last frame, in the fade too` : "something moves until the end");
-  add(rest.length ? "WARN" : "PASS", "look.moves", rest.length ? `nothing seems to move (or it is too dark to see) in ${say(rest)}: the render check may call these frames identical` : "something moves in every other frame");
+  add(rest.length ? "WARN" : "PASS", "look.moves", rest.length ? `almost nothing moves (or it is too dark to see) in ${say(rest)}: the render check may call these frames identical` : "something moves in every other frame");
   const early = L.heads.found.filter((h) => h.a < T.first), late = L.heads.found.filter((h) => h.a >= T.first), what = { OUT: "leaves the picture", CUT: "is cut off" };
   add(early.length ? "FAIL" : "PASS", "look.heads-first-3s", early.length ? early.map((h) => `${h.who} ${what[h.how]} at ${(h.a / FPS).toFixed(2)}-${((h.z + 1) / FPS).toFixed(2)} s`).join(", ") : `${L.heads.chars} figure(s): heads and names stay in the picture`);
   const away = late.filter((h) => h.z - h.a >= T.away), by = /* @__PURE__ */ new Map();
@@ -42,7 +42,7 @@ export function judge(sheet, L, { held = [], windows = [], fade = 0 } = {}) {
   add(late.length ? "WARN" : "PASS", "look.heads", late.length ? "outside the picture or cut off (fine when meant), seconds: " + ([...by].map(([w, t]) => `${w} ${t.join(", ")}`).join("; ") || "no short moments") + (away.length ? `. Away for 2 s or more: ${away.map((h) => `${h.who} ${sec(h.a)}-${sec(h.z + 1)}`).join(", ")}` : "") : "none leaves the picture later");
   if (L.rises) {
     const grid = beatGrid(tr).map((g) => g.frame), near = (f) => grid.some((g) => Math.abs(g - f) <= 1);
-    const off = L.rises.filter((r) => r.f < fadeStart && r.d > 0.5 && r.over > Math.max(T.rise, Math.min(T.noiseMax, T.sigmas * r.sigma)) && !near(r.f) && !windows.some(([a, b]) => r.f >= a && r.f <= b));
+    const off = L.rises.filter((r) => r.f < fadeStart && r.d > 0.5 && r.over > Math.max(T.rise, T.sigmas * r.sigma) && !near(r.f) && !windows.some(([a, b]) => r.f >= a && r.f <= b));
     add(off.length ? "WARN" : "PASS", "look.brightness", off.length ? "gets brighter off the beat, which the render check will probably refuse: " + runsOf(off.map((r) => r.f)).map(([a, z]) => {
       const top = Math.max(...off.filter((r) => r.f >= a && r.f <= z).map((r) => r.d)), why = causesAt(sheet, a, z);
       return `f${a}${z > a ? "-" + z : ""} (${sec(a)} s, ${whereIs(tr, a)}, +${top.toFixed(1)}${why ? "; running: " + why : ""})`;

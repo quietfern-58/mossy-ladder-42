@@ -688,137 +688,6 @@
     905,
     960
    ],
-   "pairTo": [
-    676,
-    842,
-    [
-     [
-      926,
-      740
-     ],
-     [
-      927,
-      730.4
-     ],
-     [
-      928,
-      723.5
-     ],
-     [
-      929,
-      718.9
-     ],
-     [
-      930,
-      716
-     ],
-     [
-      931,
-      714.6
-     ],
-     [
-      932,
-      714.1
-     ],
-     [
-      933,
-      714
-     ],
-     [
-      934,
-      714
-     ],
-     [
-      935,
-      714.1
-     ],
-     [
-      936,
-      714.6
-     ],
-     [
-      937,
-      716
-     ],
-     [
-      938,
-      718.9
-     ],
-     [
-      939,
-      723.5
-     ],
-     [
-      940,
-      730.4
-     ],
-     [
-      941,
-      740
-     ],
-     [
-      943,
-      740
-     ],
-     [
-      944,
-      730.4
-     ],
-     [
-      945,
-      723.5
-     ],
-     [
-      946,
-      718.9
-     ],
-     [
-      947,
-      716
-     ],
-     [
-      948,
-      714.6
-     ],
-     [
-      949,
-      714.1
-     ],
-     [
-      950,
-      714
-     ],
-     [
-      951,
-      714.1
-     ],
-     [
-      952,
-      714.6
-     ],
-     [
-      953,
-      716
-     ],
-     [
-      954,
-      718.9
-     ],
-     [
-      955,
-      723.5
-     ],
-     [
-      956,
-      730.4
-     ],
-     [
-      957,
-      740
-     ]
-    ],
-    36
-   ],
    "dawn": [
     [
      576,
@@ -920,22 +789,7 @@
     398,
     960,
     590
-   ],
-   "blanket": {
-    "from": 1104,
-    "down": [
-     1117,
-     1133
-    ],
-    "held": [
-     610,
-     2022
-    ],
-    "on": [
-     775,
-     2248
-    ]
-   }
+   ]
   }
  ],
  "bars": [
@@ -1005,13 +859,13 @@
     {
      "act": "camera",
      "at": 1,
-     "beats": 1,
+     "beats": 0.6,
      "to": {
       "x": 740,
       "y": 970,
       "zoom": 1
      },
-     "ease": "sine.inOut"
+     "ease": "power2.inOut"
     },
     {
      "act": "move",
@@ -1122,13 +976,13 @@
     {
      "act": "camera",
      "at": 3,
-     "beats": 1,
+     "beats": 0.6,
      "to": {
       "x": 740,
       "y": 1515,
       "zoom": 0.74
      },
-     "ease": "sine.inOut"
+     "ease": "power2.inOut"
     },
     {
      "act": "move",
@@ -1244,7 +1098,7 @@
      "beats": 0.7,
      "who": "sleep",
      "to": [
-      872,
+      970,
       1178
      ],
      "gait": "none",
@@ -1269,14 +1123,15 @@
    },
    "do": [
     {
-     "act": "cut",
+     "act": "camera",
      "at": 1,
+     "beats": 0.3,
      "to": {
       "x": 740,
       "y": 2040,
       "zoom": 1
      },
-     "fx": "hard"
+     "ease": "power2.inOut"
     },
     {
      "act": "move",
@@ -1377,13 +1232,13 @@
     {
      "act": "camera",
      "at": 1,
-     "beats": 1,
+     "beats": 0.5,
      "to": {
       "x": 740,
       "y": 2040,
       "zoom": 1
      },
-     "ease": "sine.inOut"
+     "ease": "power2.inOut"
     },
     {
      "act": "pose",
@@ -1643,13 +1498,13 @@
     {
      "act": "camera",
      "at": 2.6,
-     "beats": 1,
+     "beats": 0.5,
      "to": {
       "x": 740,
       "y": 970,
       "zoom": 1
      },
-     "ease": "sine.inOut"
+     "ease": "power2.inOut"
     },
     {
      "act": "pose",
@@ -1783,13 +1638,13 @@
     {
      "act": "camera",
      "at": 3,
-     "beats": 1,
+     "beats": 0.5,
      "to": {
       "x": 740,
       "y": 970,
       "zoom": 1
      },
-     "ease": "sine.inOut"
+     "ease": "power2.inOut"
     },
     {
      "act": "pose",
@@ -1901,10 +1756,10 @@
     },
     {
      "act": "pose",
-     "at": 2.8,
-     "beats": 0.2,
+     "at": 3,
+     "beats": 0.15,
      "who": "ari",
-     "pose": "celebrate"
+     "pose": "hold_up"
     },
     {
      "act": "pose",
@@ -1921,28 +1776,11 @@
      "pose": "look_up"
     },
     {
-     "act": "move",
+     "act": "pose",
      "at": 3.6,
-     "beats": 0.3,
+     "beats": 0.2,
      "who": "ari",
-     "to": [
-      750,
-      1152
-     ],
-     "gait": "none",
-     "ease": "power2.out"
-    },
-    {
-     "act": "move",
-     "at": 3.9,
-     "beats": 0.3,
-     "who": "ari",
-     "to": [
-      750,
-      1178
-     ],
-     "gait": "none",
-     "ease": "power2.in"
+     "pose": "look_up"
     },
     {
      "act": "pose",
@@ -1959,28 +1797,11 @@
      "pose": "resist"
     },
     {
-     "act": "move",
-     "at": 4.3,
-     "beats": 0.3,
+     "act": "pose",
+     "at": 4.4,
+     "beats": 0.2,
      "who": "ari",
-     "to": [
-      750,
-      1152
-     ],
-     "gait": "none",
-     "ease": "power2.out"
-    },
-    {
-     "act": "move",
-     "at": 4.6,
-     "beats": 0.3,
-     "who": "ari",
-     "to": [
-      750,
-      1178
-     ],
-     "gait": "none",
-     "ease": "power2.in"
+     "pose": "idle"
     }
    ]
   },
@@ -2115,79 +1936,49 @@
     {
      "act": "move",
      "at": 1.4,
-     "beats": 1.1,
+     "beats": 1,
      "who": "sleep2",
      "to": [
-      518,
+      560,
       2248
      ],
      "gait": "walk",
      "ease": "none"
     },
     {
-     "act": "camera",
-     "at": 1.95,
-     "beats": 3.05,
-     "to": {
-      "x": 725,
-      "y": 2080,
-      "zoom": 1.09
-     },
-     "ease": "none"
+     "act": "pose",
+     "at": 2.2,
+     "beats": 0.2,
+     "who": "juno",
+     "pose": "crouch"
     },
     {
      "act": "pose",
-     "at": 2.2,
-     "beats": 0.8,
-     "who": "juno",
-     "pose": "lie"
-    },
-    {
-     "act": "move",
-     "at": 2.2,
-     "beats": 0.8,
-     "who": "juno",
-     "to": [
-      775,
-      2230
-     ],
-     "gait": "none",
-     "ease": "sine.inOut"
-    },
-    {
-     "act": "pose",
-     "at": 2.6,
+     "at": 2.5,
      "beats": 0.2,
      "who": "sleep2",
      "pose": "look_up"
     },
     {
      "act": "pose",
-     "at": 2.9,
+     "at": 3,
      "beats": 0.2,
      "who": "sleep2",
-     "pose": "carry"
+     "pose": "crouch"
     },
     {
-     "act": "accessory",
-     "at": 2.92,
-     "who": "sleep2",
-     "name": "cape",
-     "state": "off"
+     "act": "pose",
+     "at": 3.2,
+     "beats": 0.2,
+     "who": "juno",
+     "pose": "sit"
     },
     {
      "act": "pose",
      "at": 3.5,
-     "beats": 0.5,
+     "beats": 0.2,
      "who": "sleep2",
-     "pose": "slump"
-    },
-    {
-     "act": "pose",
-     "at": 4.3,
-     "beats": 0.4,
-     "who": "sleep2",
-     "pose": "kneel"
+     "pose": "hold_up"
     }
    ]
   }

@@ -90,7 +90,7 @@
       el("path", { d: "M0 -14V96", stroke: INK, "stroke-width": 17, "stroke-linecap": "round" }, g);
       return { g, q: q2 };
     });
-    var L = el("g", {}, o), gone = null;
+    var L = el("g", { opacity: s.quiet ? 0.6 : 1 }, o), gone = null;
     s.lanes.forEach(function(x, a) {
       for (i = -2; i < s.n; i++) [-1, 1].forEach(function(sd) {
         var h = hold(L, x + sd * s.side, F - s.h0 - s.d * i, (i + 2) * 2 + a * 3 + (sd > 0 ? 1 : 0), 0.8);
@@ -144,9 +144,12 @@
       print(g, "#fff");
       return { g, f: q2[0] };
     });
+    function up(f, i2) {
+      return s.quiet ? Math.max(0, Math.min(1, (f - s.quiet - 2 * i2) / 7)) : 1;
+    }
     bake(function(f, t, put) {
       fl.forEach(function(q2, i2) {
-        put(q2.g, { transform: "translate(" + q2.q[0] + " " + q2.q[1] + ") rotate(" + n1((i2 === 6 ? key(s.tilt, f, 1) : 0) + 2.5 * Math.sin(f / 17 + i2)) + ") scale(.86)" }, t);
+        put(q2.g, { transform: "translate(" + q2.q[0] + " " + q2.q[1] + ") rotate(" + n1((i2 === 6 ? key(s.tilt, f, 1) : 0) + 2.5 * Math.sin(f / 17 + i2)) + ") scale(" + n2(0.86 * up(f, i2)) + ")", opacity: up(f, i2) > 0.01 ? 1 : 0 }, t);
       });
       if (gone) {
         put(gone, { opacity: f < s.gone[2] ? 1 : 0 }, t);
@@ -155,7 +158,7 @@
       var G = s.glow, gy = G ? G[1] + (G[3] - G[1]) * (f - G[0]) / (G[2] - G[0]) : 0;
       pr.forEach(function(q2) {
         var on = G && f >= G[0] && f < G[2] + 12 && q2.y <= gy;
-        put(q2.g, { opacity: f >= q2.f ? on ? 1 : 0.62 : 0, transform: q2.t + (on ? " scale(1.12)" : " scale(.8)") }, t);
+        put(q2.g, { opacity: f >= q2.f ? on ? 1 : s.quiet && !q2.f ? 0.22 + 0.4 * up(f, 0) : 0.62 : 0, transform: q2.t + (on ? " scale(1.12)" : " scale(.8)") }, t);
       });
       bp.forEach(function(q2) {
         put(q2.g, { opacity: f >= q2.f ? 1 : 0 }, t);
@@ -164,7 +167,7 @@
         var q2 = r.q, x = key(q2.k, f, 1), y = key(q2.k, f, 2), p = key(q2.p, f, 1), u = Math.max(0, Math.min(1, (y + p - TOP) / Math.max(1, y - TOP))), px = q2.top + (x - q2.top) * u, d = "M" + q2.top + " " + (TOP - 20) + "L" + n1(x) + " " + n1(y);
         put(r.a, { d }, t);
         put(r.b, { d }, t);
-        put(r.g, { transform: "translate(" + n1(px) + " " + n1(y + p) + ")" }, t);
+        put(r.g, { transform: "translate(" + n1(px) + " " + n1(y + p) + ") scale(" + n2(s.big ? key(s.big, f, 1) : 1) + ")" }, t);
         r.n.forEach(function(v) {
           var on = f >= v.a && f < v.b, a = f - v.a, z = v.z ? 1 + 0.55 * Math.max(0, 1 - a / 16) : 1 + 0.18 * Math.max(0, 1 - a / 8);
           put(v.w, on && !v.e ? { opacity: 1, transform: "translate(0 58) scale(" + n2(z) + ")" } : { opacity: 0 }, t);
