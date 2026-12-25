@@ -131,8 +131,8 @@
       t.P("M0,0 V-128", "none", { stroke: OL, "stroke-width": 11, "stroke-linecap": "round" });
       t.P("M0,0 V-128", "none", { stroke: "#F0C46A", "stroke-width": 5, "stroke-linecap": "round" });
       var g = el("g", {}, G);
-      T(g).P("M3,-126 Q30,-138 48,-124 Q62,-114 78,-122 V-76 Q60,-66 46,-78 Q28,-90 3,-78 Z", "#9B4DE0", so({ "stroke-width": 4 }));
-      T(g).P("M38,-116 l5,10 l11,1 l-8,8 l2,11 l-10,-5 l-10,5 l2,-11 l-8,-8 l11,-1 Z", "#FFD23C");
+      T(g).P("M3,-126 Q30,-138 48,-124 Q62,-114 78,-122 V-76 Q60,-66 46,-78 Q28,-90 3,-78 Z", "#FFD23C", so({ "stroke-width": 4 }));
+      T(g).P("M38,-116 l5,10 l11,1 l-8,8 l2,11 l-10,-5 l-10,5 l2,-11 l-8,-8 l11,-1 Z", "#8A3FD6");
       later(function(tl) {
         for (var n = 0; n < 40; n++) tl.fromTo(g, { skewY: n % 2 ? 5 : -5, svgOrigin: "0 -100" }, { skewY: n % 2 ? -5 : 5, svgOrigin: "0 -100", duration: 0.5, ease: "sine.inOut", immediateRender: false }, n * 0.5 + 16);
       });

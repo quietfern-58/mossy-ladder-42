@@ -130,14 +130,16 @@
     el("rect", { x: -1200, y: -900, width: 1760, height: F + 850, fill: "#2C2740" }, o);
     for (j = 0; j < 14; j++) for (i = 0; i < 13; i++) el("rect", { x: -1150 + i * 130 + j % 2 * 65, y: 60 + j * 104, width: 118, height: 92, rx: 8, fill: (i * 5 + j * 3) % 4 ? "#38324F" : "#413A5B" }, o);
     el("path", { d: "M560 -900V" + (F - 50), stroke: INK, "stroke-width": 14 }, o);
-    var junk = el("g", {}, o);
-    [[850, 1235, 16], [1880, 1225, -20]].forEach(function(q) {
-      var h = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, junk);
+    var junk = el("g", {}, o), jk = [];
+    [[850, 1235, 16, 800, F - 72, 88], [1880, 1225, -20, 1900, F - 72, -88]].forEach(function(q) {
+      var h = el("g", {}, junk);
+      jk.push({ g: h, q });
       el("path", { d: "M-16 170V-130M16 170V-130M-34 -134H34M-16 0H16", stroke: INK, "stroke-width": 24, "stroke-linecap": "round" }, h);
       el("path", { d: "M-16 170V-130M16 170V-130M-34 -134H34M-16 0H16", stroke: "#C98A72", "stroke-width": 11, "stroke-linecap": "round" }, h);
     });
-    [[1085, 985, -14], [1660, 1030, 26]].forEach(function(q) {
-      var h = el("g", { transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, junk);
+    [[1085, 985, -14, 960, F - 128, -84], [1660, 1030, 26, 1770, F - 128, 96]].forEach(function(q) {
+      var h = el("g", {}, junk);
+      jk.push({ g: h, q });
       el("path", { d: "M-70 0a78 170 0 1 0 60 -164", stroke: INK, "stroke-width": 26, fill: "none" }, h);
       el("path", { d: "M-70 0a78 170 0 1 0 60 -164", stroke: "#E4637C", "stroke-width": 13, fill: "none" }, h);
       el("path", { d: "M60 90l-50 -60l10 80l-44 20", fill: "#EDE7F4", stroke: INK, "stroke-width": 7 }, h);
@@ -192,6 +194,10 @@
     var wf = mkFlowers(o, s.flowers), wr = mkRopes(o, s.ropes);
     var sp = el("path", { d: "", fill: "url(#" + id + "l)" }, o), pool = el("ellipse", { cy: F + 20, rx: 10, ry: 56, fill: "#fff" }, o);
     bake(function(f, t, put) {
+      jk.forEach(function(j2) {
+        var q = j2.q, u = Math.max(0, Math.min(1, (f - s.junk[0]) / (s.junk[1] - s.junk[0]))), v = u * u;
+        put(j2.g, { transform: "translate(" + n1(q[0] + (q[3] - q[0]) * u) + " " + n1(q[1] + (q[4] - q[1]) * v) + ") rotate(" + n1(q[2] + (q[5] - q[2]) * v) + ")" }, t);
+      });
       putBalls(L, f, t, put);
       put(pc, { transform: "translate(" + n1(key(s.back, f, 2)) + " " + n1(key(s.back, f, 1)) + ")" }, t);
       var hx = key(s.cloth, f, 1), hh = key(s.cloth, f, 2), g = key(s.cloth, f, 3), y2 = F - 58, up = function(a) {
@@ -286,7 +292,7 @@
           put(p, { opacity: 0 }, t);
           return;
         }
-        var vx = 60 + i2 * 197 % 1150, vy = -(260 + i2 * 331 % 900), X = q.x + vx * (1 - Math.exp(-1.6 * u)) / 1.6 + 14 * Math.sin(u * 5 + i2), Y = q.y - 150 + i2 * 47 % 300 + vy * (1 - Math.exp(-2 * u)) / 2 + 150 * u * Math.min(1, u);
+        var vx = 60 + i2 * 197 % 1150, vy = -(260 + i2 * 331 % 900), X = q.x + vx * (1 - Math.exp(-1.6 * u)) / 1.6 + 14 * Math.sin(u * 5 + i2), Y = q.y - 150 + i2 * 47 % 300 + vy * (1 - Math.exp(-2 * u)) / 2 + 150 * u * Math.min(1, u) + 760 * Math.max(0, u - 0.85) * Math.max(0, u - 0.85);
         Y = Math.min(Y, F - 14 + i2 % 5 * 18);
         put(p, { opacity: 1, transform: "translate(" + n1(X) + " " + n1(Y) + ") rotate(" + n1(Y < F - 14 ? i2 * 50 + u * (i2 % 2 ? 240 : -200) : i2 * 77) + ") scale(" + (0.7 + i2 % 4 * 0.22) + ")" }, t);
       });
