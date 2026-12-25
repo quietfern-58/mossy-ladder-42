@@ -62,7 +62,7 @@
   }
   S.registerProp("ch1_money/sl_boat", function(s, k) {
     var O = el("g", { transform: "scale(1.35)" }, k.body), id = "slb" + s.kind + Math.round(rnd(s.c[0].charCodeAt(2), 3) * 1e6), cp = el("clipPath", { id }, O), G0 = el("g", { "clip-path": "url(#" + id + ")" }, O), G = el("g", {}, G0), t = T(G);
-    el("rect", { x: -500, y: -700, width: 1e3, height: 756 }, cp);
+    el("rect", { x: -500, y: -700, width: 1e3, height: 747 }, cp);
     if (s.kind === "speed") {
       t.P("M-196,-88 h40 v60 h-40 Z", "#4A4F60", so({ rx: 6 }));
       t.R(-204, -112, 54, 30, "#E3B54A", so({ rx: 9 }));

@@ -126,13 +126,5 @@
   "accessories": [
    "cap"
   ]
- },
- "ch1_hustle": {
-  "extends": "ch1_crowd",
-  "role": "rival",
-  "head": "square",
-  "body": "#E8702A",
-  "outline": "#2A1206",
-  "accent": "#FFD27A"
  }
 }

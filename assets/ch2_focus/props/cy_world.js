@@ -51,6 +51,10 @@
       put(q.n, { opacity: f >= q.a && f < q.b ? 1 : 0 }, t);
     });
   }
+  function crank(K, f) {
+    var a = key(K, f, 3) * Math.PI / 180, y = -90 * (1 - 0.6 * key(K, f, 5));
+    return [key(K, f, 1) + 5 * Math.cos(a) - y * Math.sin(a), key(K, f, 2) + 5 * Math.sin(a) + y * Math.cos(a)];
+  }
   function tree(o, x, y, z, m) {
     var g = el("g", { transform: "translate(" + x + " " + y + ") scale(" + z + ")" }, o);
     el("path", { d: "M-16 0Q-8 -120 -14 -230M8 0Q4 -120 14 -230M0 -150L-70 -236M4 -170L66 -250", stroke: INK, "stroke-width": 30, fill: "none", "stroke-linecap": "round" }, g);
@@ -116,7 +120,7 @@
       if (i % 3 === 0) el("circle", { cx: fx + 60, cy: fy + 20, r: 9, fill: "#FFDCEA" }, o);
     }
     var bk = s.bikes.map(function(q) {
-      var g = el("g", {}, o), w = [-165, 165].map(function(x) {
+      var fp = el("path", { stroke: INK, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, o), g = el("g", {}, o), w = [-165, 165].map(function(x) {
         var h = el("g", {}, g);
         el("circle", { cx: 0, cy: 0, r: 82, fill: "none", stroke: INK, "stroke-width": 24 }, h);
         el("circle", { cx: 0, cy: 0, r: 82, fill: "none", stroke: "#3B3560", "stroke-width": 9 }, h);
@@ -139,12 +143,13 @@
           return a;
         });
       }
-      return { g, w, fl, q };
+      return { g, w, fl, q, fp };
     });
     bake(function(f, t, put) {
       put(fg, { opacity: f < F.until ? 1 : 0 }, t);
       bk.forEach(function(b) {
-        var K = b.q.k, l = key(K, f, 5);
+        var K = b.q.k, l = key(K, f, 5), c = crank(K, f), D2 = b.q.ped, a = n1(key(D2, f, 3)), e = n1(key(D2, f, 4));
+        put(b.fp, { d: "M" + n1(c[0]) + " " + n1(c[1]) + "L" + a + " " + e + "m-24 0h48" }, t);
         put(b.g, { transform: "translate(" + n1(key(K, f, 1)) + " " + n1(key(K, f, 2)) + ") rotate(" + n1(key(K, f, 3)) + ") scale(1 " + n2(1 - 0.6 * l) + ")" }, t);
         b.w.forEach(function(w, m) {
           put(w, { transform: "translate(" + (m ? 165 : -165) + " -92) rotate(" + n1(key(K, f, 4)) + ")" }, t);
@@ -163,10 +168,7 @@
     });
     var gw = el("ellipse", { rx: 150, ry: 60, fill: "#2EE6D6", opacity: 0 }, o);
     var bk = s.bikes.map(function(q) {
-      var g = el("g", {}, o);
-      el("path", { d: "M5 -90L24 -66", stroke: INK, "stroke-width": 13, "stroke-linecap": "round" }, g);
-      el("path", { d: "M-2 -62H52", stroke: INK, "stroke-width": 15, "stroke-linecap": "round" }, g);
-      return { g, b1: el("path", { stroke: INK, "stroke-width": 24, fill: "none", "stroke-linecap": "round" }, o), b2: el("path", { stroke: "#F4F1FA", "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, o), q };
+      return { np: el("path", { stroke: INK, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, o), b1: el("path", { stroke: INK, "stroke-width": 24, fill: "none", "stroke-linecap": "round" }, o), b2: el("path", { stroke: "#F4F1FA", "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, o), q };
     });
     var ph = el("g", {}, o);
     el("rect", { x: -30, y: -50, width: 60, height: 100, rx: 12, fill: "#1A1430", stroke: INK, "stroke-width": 9 }, ph);
@@ -217,7 +219,8 @@
           y *= hz;
           return [X + x * Math.cos(an) - y * Math.sin(an), Y + x * Math.sin(an) + y * Math.cos(an)];
         }
-        put(b.g, { transform: "translate(" + n1(X) + " " + n1(Y) + ") rotate(" + n1(key(K, f, 3)) + ") scale(1 " + n2(hz) + ")" }, t);
+        var cc = crank(K, f);
+        put(b.np, { d: "M" + n1(cc[0]) + " " + n1(cc[1]) + "L" + n1(key(b.q.ped, f, 1)) + " " + n1(key(b.q.ped, f, 2)) + "m-24 0h48" }, t);
         var a = p(125, -246), e = p(28, -232), m = p(96, -262), on = key(b.q.hands, f, 3);
         if (on > 0) {
           e[0] += (key(b.q.hands, f, 1) - e[0]) * on;

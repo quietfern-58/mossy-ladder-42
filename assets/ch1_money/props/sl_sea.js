@@ -66,8 +66,8 @@
       var ci = "sls" + Math.round(s.shore[4]), u = s.shore[5], d = s.shore[6], cr = el("path", { d: "M60," + -u + " Q-10," + (-u + 160) + " 40," + (-u + 330) + " Q-50,-80 0,60 Q-40," + d * 0.5 + " 30," + d + " H-3600 V" + (-u - 200) + " H60 Z" }, el("clipPath", { id: ci }, k.body));
       OUT.setAttribute("clip-path", "url(#" + ci + ")");
       later(function(tl) {
-        tl.set(cr, { x: s.shore[2] - 14, y: s.shore[4] }, 0);
-        tl.fromTo(cr, { x: s.shore[2] - 14, y: s.shore[4] }, { x: s.shore[3] - 14, y: s.shore[4], duration: s.shore[1] - s.shore[0], ease: "power2.out", immediateRender: false }, s.shore[0]);
+        tl.set(cr, { x: s.shore[2] - 27, y: s.shore[4] }, 0);
+        tl.fromTo(cr, { x: s.shore[2] - 27, y: s.shore[4] }, { x: s.shore[3] - 27, y: s.shore[4], duration: s.shore[1] - s.shore[0], ease: "power2.out", immediateRender: false }, s.shore[0]);
       });
     }
     var g = el("g", {}, OUT), w = "", x, front = s.part === "front", h = s.h;
