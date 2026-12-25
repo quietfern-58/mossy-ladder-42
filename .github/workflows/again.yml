@@ -1,0 +1,88 @@
+name: Finished videos again
+
+# Takes a finished video from an earlier run, checks it again with the tools of today and, if asked, makes the small AV1 version. Nothing is rendered.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'List of {"sheet": name, "run": number of the earlier run, "copy": 1 or 0, "preset": AV1 preset, 0 = the usual one}'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  again:
+    name: ${{ matrix.sheet }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(inputs.jobs) }}
+    env:
+      SHEET: ${{ matrix.sheet }}
+      RUN: ${{ matrix.run }}
+      COPY: ${{ matrix.copy }}
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Kept copy of ffmpeg
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/ffmpeg-pack
+          key: ffmpeg-ubuntu-24.04-${{ runner.arch }}-1
+
+      - name: ffmpeg
+        run: bash studio/tools/ffmpeg.sh use
+
+      - name: Get the video and the scene it was made from
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SHEET" =~ ^[a-z0-9_]+$ && "$RUN" =~ ^[0-9]+$ && "$PRESET" =~ ^[0-9]+$ ]] || { echo "bad input"; exit 1; }
+          mkdir -p out was
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "$SHEET-w4" -D was || { sleep 10; rm -rf was; gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "$SHEET-w4" -D was; }
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" -q .head_sha)
+          git show "$commit:sheets/$SHEET.json" > "was/sheet.json"
+          want=$(node -p "require('./was/report.json').sheet_sha256"); film=$(node -p "require('./was/report.json').video_sha256")
+          [[ "$(sha256sum < was/sheet.json | cut -c1-64)" == "$want" ]] || { echo "the scene file is not the one of this video"; exit 1; }
+          [[ "$(sha256sum < "was/$SHEET.mp4" | cut -c1-64)" == "$film" ]] || { echo "the video is damaged"; exit 1; }
+          mv "was/$SHEET.mp4" out/
+
+      - name: Check the video
+        id: check
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node studio/tools/check.mjs "out/$SHEET.mp4" --sheet was/sheet.json
+
+      - name: Small AV1 version
+        if: env.COPY == '1'
+        run: |
+          args=(--minutes 55); [[ "$PRESET" == 0 ]] || args+=(--preset "$PRESET" --keep)
+          node studio/tools/upload.mjs "out/$SHEET.mp4" "${args[@]}"
+
+      - name: Summary
+        if: always()
+        run: if [[ -f out/report.md ]]; then cat out/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.sheet }}-again
+          path: |
+            out/report.*
+            out/*_av1.mp4
+          retention-days: 1
+          if-no-files-found: warn
