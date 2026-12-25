@@ -79,15 +79,15 @@
     T(wa).P("M-130,3 q29,-9 58,0 t58,0 t58,0 t58,0 t58,0", "none", { stroke: "#FFFFFF", "stroke-width": 4 });
     var over = T(G).P("M-166,-72 q20,-20 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V-60 H-166 Z", "#56C4F5", so({ "stroke-width": 4 }));
     s.leaks.forEach(function(L, i) {
-      var g = el("g", { transform: "translate(" + L[2] + ",22)" }, G);
+      var g = el("g", { transform: "translate(" + L[2] + ",-12)" }, G);
       T(g).C(0, 0, 13, "#0D1020", { stroke: OL, "stroke-width": 4 });
       var j = el("g", {}, g);
       T(j).P("M-9,0 Q-15,-104 0,-138 Q15,-104 9,0 Z", "#8FDCFF", so({ "stroke-width": 4 }));
       T(j).C(-15, -132, 9, "#8FDCFF", so({ "stroke-width": 3 }));
       T(j).C(16, -118, 7, "#8FDCFF", so({ "stroke-width": 3 }));
       var ck = el("g", {}, g);
-      T(ck).R(-13, -17, 26, 34, "#D9A066", so({ rx: 5, "stroke-width": 4 }));
-      T(ck).R(-13, -5, 26, 6, "#A66B33");
+      T(ck).R(-17, -21, 34, 40, "#E8B06A", so({ rx: 6, "stroke-width": 5 }));
+      T(ck).R(-17, -6, 34, 8, "#A66B33");
       g.style.opacity = "0";
       ck.style.opacity = "0";
       later(function(tl) {
