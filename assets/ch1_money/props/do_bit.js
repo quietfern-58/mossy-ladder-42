@@ -69,7 +69,7 @@
       t.X(12, 15, 42, "#FFFFFF", "+5");
       w = 160;
     } else if (K === "claw") {
-      t.R(-5, -900, 10, 872, "#C9CFDB", so({ "stroke-width": 4 }));
+      t.R(-5, -160, 10, 132, "#C9CFDB", so({ "stroke-width": 4 }));
       t.R(-26, -44, 52, 22, "#8A90A8", so({ rx: 6 }));
       t.P("M-20,-24 Q-58,0 -40,34 M20,-24 Q58,0 40,34", "none", { stroke: OL, "stroke-width": 18, "stroke-linecap": "round" });
       t.P("M-20,-24 Q-58,0 -40,34 M20,-24 Q58,0 40,34", "none", { stroke: "#C9CFDB", "stroke-width": 9, "stroke-linecap": "round" });

@@ -231,8 +231,9 @@
     el("rect", { x: -56, y: -74, width: 112, height: 116, fill: "#9A9AA6" }, pb);
     el("path", { d: "M-56 -40Q-20 -60 10 -36T56 -44M-56 -6Q-24 -24 8 -2T56 -12M-56 24Q-20 8 14 28T56 18", stroke: "#84848F", "stroke-width": 13, fill: "none" }, pb);
     el("path", { d: "M" + (X - 336) + " " + (G + 14) + "Q" + (X - 200) + " " + (G - 104) + " " + (X - 150) + " " + (G - 104) + "L" + (X - 146) + " " + (G - 82) + "H" + (X + 146) + "L" + (X + 150) + " " + (G - 104) + "Q" + (X + 200) + " " + (G - 104) + " " + (X + 336) + " " + (G + 14) + "V" + (G + 520) + "H" + (X - 336) + "Z", fill: "#A3B765", stroke: INK, "stroke-width": 13, "stroke-linejoin": "round" }, o);
-    el("rect", { x: X - 342, y: G + 16, width: 684, height: 560, fill: "#C9C872" }, o);
-    el("path", { d: "M" + (X - 340) + " " + (G + 60) + "H" + (X + 340), stroke: "#A8935E", "stroke-width": 108 }, o);
+    el("rect", { x: X - 350, y: G + 100, width: 700, height: 476, fill: "#C9C872" }, o);
+    el("path", { d: "M" + (X - 356) + " " + (G + 60) + "H" + (X + 356), stroke: "#A8935E", "stroke-width": 108 }, o);
+    el("path", { d: "M" + (X - 356) + " " + (G + 34) + "H" + (X + 356), stroke: "#BBA46B", "stroke-width": 20 }, o);
     var wh = [];
     for (i = 0; i < 92; i++) wh.push({ x: -820 + i * 44, y: G + 190 + i * 61 % 90, h: 120 + i * 37 % 60, a: el("path", { stroke: i % 2 ? "#8F9B4B" : "#A7AE57", "stroke-width": 11, fill: "none", "stroke-linecap": "round" }, o), b: el("ellipse", { rx: 12, ry: 32, fill: i % 3 ? "#E9E3A0" : "#DAD58A", stroke: "#6F7A3A", "stroke-width": 5 }, o) });
     el("rect", { x: -1400, y: G + 270, width: 5200, height: 1300, fill: "#A7AE57" }, o);
