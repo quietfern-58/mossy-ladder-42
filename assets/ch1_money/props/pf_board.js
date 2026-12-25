@@ -112,49 +112,14 @@
     return g;
   }
   S.registerProp("ch1_money/pf_board", function(s, k) {
-    var t = T(k.body), i;
+    var t = T(k.body);
     [-92, 92].forEach(function(x) {
-      t.R(x - 7, -506, 14, 506, "#6B4458", so({ "stroke-width": 4 }));
+      t.R(x - 7, -346, 14, 346, "#6B4458", so({ "stroke-width": 4 }));
     });
     t.R(-108, -330, 216, 246, "#F4E4CF", ST);
     coast(k.body, -97, -319, 194, 190);
     t.R(-97, -319, 194, 190, "none", { stroke: OL, "stroke-width": 3 });
     t.X(0, -97, 34, "#C65B5B", "THE COAST");
-    t.R(-116, -512, 232, 168, "#241B2B", so({ rx: 12, "stroke-width": 6 }));
-    var L = [], G = el("g", {}, k.body);
-    function face(f, t0) {
-      var g = el("g", {}, G);
-      f(T(g), g);
-      L.push([g, t0]);
-    }
-    function flap(q) {
-      q.R(-103, -499, 206, 142, "#352A3E", { rx: 6 });
-    }
-    (s.days || []).forEach(function(d) {
-      face(function(q) {
-        flap(q);
-        q.X(0, -466, 34, "#F4E4CF", "DAY");
-        q.X(0, -370, 108, "#FFC04D", d[1]);
-        q.R(-103, -430, 206, 4, "#241B2B");
-      }, d[0]);
-    });
-    if (s.next) face(function(q) {
-      flap(q);
-      q.X(0, -462, 32, "#F4E4CF", "NEXT");
-      q.X(0, -428, 32, "#F4E4CF", "PLAIN TRAIN");
-      q.X(0, -378, 40, "#FFC04D", "TOMORROW");
-    }, s.next);
-    later(function(tl) {
-      L.forEach(function(o, n) {
-        var e = L[n + 1];
-        tl.set(o[0], { opacity: n ? 0 : 1 }, 0);
-        if (n) {
-          tl.set(o[0], { opacity: 1 }, o[1]);
-          tl.fromTo(o[0], { scaleY: 0.08, svgOrigin: "0 -428" }, { scaleY: 1, svgOrigin: "0 -428", duration: 0.2, ease: "back.out(2.2)", immediateRender: false }, o[1]);
-        }
-        if (e) tl.set(o[0], { opacity: 0 }, e[1]);
-      });
-    });
-    return { top: -512, w: 232, h: 512, noLabel: true, outline: [[-116, 0], [-116, -512], [116, -512], [116, 0]] };
+    return box(216, 346);
   });
 })(typeof window !== "undefined" ? window : globalThis);

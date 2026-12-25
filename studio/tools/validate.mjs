@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { FPS, W, H, beatFrames, barFrames, frameOf, totalFrames, sections, beatGrid, HIT_KINDS } from "./lib/timing.mjs";
 import { resolveSheet } from "./lib/track.mjs";
 import { heldCheck } from "./lib/held.mjs";
@@ -654,6 +654,22 @@ function grabLuma(file) {
     });
   });
 }
+function fadeFrom(mean, e) {
+  const step = (i) => mean[i - 1] - mean[i];
+  let first = e;
+  while (first > 0 && step(first) > 0.05) first--;
+  const steps = [];
+  for (let i = first + 1; i <= e; i++) steps.push(step(i));
+  steps.sort((x, y) => y - x);
+  const half = (mean[first] - mean[e]) / 2;
+  let sum = 0, k = 0;
+  while (k < steps.length - 1 && (sum += steps[k]) < half) k++;
+  const min = (steps[k] || 0) / 4;
+  let s = e;
+  while (s > first && step(s) < min) s--;
+  while (s > first && (step(s) >= min || s - 1 > first && step(s - 1) >= min)) s--;
+  return s;
+}
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y);
   return s.length ? s[s.length >> 1] : 0;
@@ -708,8 +724,7 @@ async function renderQC(file, sheet) {
   let e = n - 1;
   while (e > 0 && L.mean[e] < 0.5 && L.mean[e - 1] < 0.5) e--;
   const blackTail = n - 1 - e;
-  let s = e;
-  while (s > 0 && L.mean[s - 1] > L.mean[s] + 0.05) s--;
+  const s = fadeFrom(L.mean, e);
   const lastLit = litEnd && L.mean[n - 1] >= T.lastLuma;
   const fadeLen = e - s + (blackTail ? 0 : 0);
   const fadeStart = lastLit ? n : s;
@@ -783,6 +798,25 @@ async function renderQC(file, sheet) {
     add(Math.abs(ad - vd) <= T.audioTol ? "PASS" : "FAIL", "audio", `${a.codec_name}, ${ad.toFixed(2)} s vs video ${vd.toFixed(2)} s (tolerance ${T.audioTol} s)`);
   }
 }
+async function lookBefore(sheet, file) {
+  const tool = path.join(__dirname, "lib", "look.mjs");
+  if (!fs.existsSync(tool)) return;
+  if (!opt("look")) {
+    add("INFO", "look", "picture not looked at (heads, still frames, brightness): github_stills.sh --look");
+    return;
+  }
+  if (exitCode()) {
+    add("INFO", "look", "skipped until the FAILs above are fixed");
+    return;
+  }
+  const ev = battleEvents(sheet), n = totalFrames(sheet.track), open = sheet.open?.kind === "fade_black" ? sheet.open : null, qw = questionWindow(sheet, n);
+  const windows = ev.cards.map((c) => [c.out0 - 1, c.end + 2]);
+  if (qw) windows.push(qw);
+  if (open) windows.push([0, (isNum(open.frames) ? open.frames : 6) + B.lumaByOpenPlus + 1]);
+  const held = [...ev.cards.map((c) => [c.T, c.H]), ...ev.stills.map((x) => [x.s, x.e])], fade = isLitEnding(sheet) ? 0 : sheet.payoff?.fade_frames ?? 12;
+  const { pictureCheck } = await import(pathToFileURL(tool).href);
+  for (const r of await pictureCheck(sheet, file, { quick: opt("look") === "quick", held, windows, fade })) add(r.level, r.name, r.msg);
+}
 async function main() {
   const sheetP = opt("sheet"), renderP = opt("render");
   if (!sheetP || sheetP === true) {
@@ -824,6 +858,7 @@ async function main() {
   const exc = acceptList(sheet);
   for (const m of exc.errors) add("FAIL", "accept", m);
   if (sheet.accept && !exc.errors.length) add("WARN", "accept", `accepted after review: ${sheet.accept.map((q) => `${q.check} at f${q.frames.join(", f")} up to ${q.max}`).join("; ")}`);
+  await lookBefore(sheet, path.resolve(sheetP));
   printReport(`SHEET LINT ${sheet.id}`);
   process.exit(exitCode());
 }
