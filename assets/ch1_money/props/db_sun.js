@@ -70,7 +70,7 @@
     g.style.opacity = "0";
     later(function(tl) {
       tl.set(g, { opacity: 0 }, 0);
-      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, t0);
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.03, ease: "none", immediateRender: false }, t0 - 0.03);
       if (s.part !== "sky") {
         for (var n = 0; n < 5; n++) {
           tl.to(g, { opacity: 0.86, duration: 0.7, ease: "sine.inOut" }, t0 + 0.2 + n * 1.4);
