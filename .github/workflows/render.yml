@@ -154,6 +154,7 @@ jobs:
               echo "::warning::$SHEET: very full scene, second try with more time"; echo "HEAVY=1" >> "$GITHUB_ENV"; limit=25m
               WORKERS=2; quiet=12
               for v in PAGE_UNRESPONSIVE PAGE_NAVIGATION PLAYER_READY RENDER_READY PUPPETEER_PROTOCOL; do export "PRODUCER_${v}_TIMEOUT_MS=600000"; done
+              export HF_DE_STALL_MS=600000 HF_DE_PARALLEL_PHASE_TIMEOUT_MS=600000 HF_DE_FRAME_TIMEOUT_MS=120000
             fi
             pkill -9 chrome || true
             pkill -9 ffmpeg || true
