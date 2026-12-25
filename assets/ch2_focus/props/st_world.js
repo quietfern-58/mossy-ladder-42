@@ -60,13 +60,13 @@
     var cl = [];
     for (i = 0; i < 16; i++) cl.push({ x: -900 + i * 290, n: el("path", { d: "M-260 0q-70 -10 -60 -76t96 -66q34 -84 138 -66q92 -62 168 12q112 -16 118 78t-104 118Z", fill: i % 2 ? "#41486B" : "#535B80", transform: "translate(0 0)" }, o), y: 60 + i * 97 % 170 });
     for (i = 0; i < 12; i++) el("ellipse", { cx: -900 + i * 420, cy: G + 10, rx: 360, ry: 90 + i * 43 % 70, fill: i % 2 ? "#A9BC7C" : "#9CB274" }, o);
-    var fh = el("g", { transform: "translate(" + (X + 420) + " " + G + ")" }, o);
+    var fh = el("g", { transform: "translate(" + (X + 800) + " " + G + ")" }, o);
     el("rect", { x: -130, y: -250, width: 260, height: 250, fill: "#D8574F", stroke: INK, "stroke-width": 13 }, fh);
     el("path", { d: "M-160 -244L0 -390L160 -244Z", fill: "#5A3548", stroke: INK, "stroke-width": 13, "stroke-linejoin": "round" }, fh);
     el("rect", { x: -44, y: -190, width: 88, height: 84, fill: "#EEF3C6", stroke: INK, "stroke-width": 10 }, fh);
     el("path", { d: "M0 -190V-106M-44 -148H44", stroke: INK, "stroke-width": 8 }, fh);
-    var tw = el("g", {}, o), rg = [];
-    for (i = 0; i < 17; i++) rg.push(el("ellipse", { fill: ["#4B4A72", "#5C5B87", "#3E3D61"][i % 3], stroke: INK, "stroke-width": 9 }, tw));
+    var tw = el("g", {}, o), bd = el("path", { fill: "#4B4A72", stroke: INK, "stroke-width": 26, "stroke-linejoin": "round" }, tw), rg = [];
+    for (i = 0; i < 17; i++) rg.push(el("ellipse", { fill: ["#4B4A72", "#5C5B87", "#3E3D61"][i % 3] }, tw));
     var sw = [];
     for (i = 0; i < 9; i++) sw.push(el("path", { fill: "none", stroke: "#8E90BE", "stroke-width": 11, "stroke-linecap": "round" }, tw));
     var db = [];
@@ -147,27 +147,34 @@
       }
     });
     bake(function(f, t, put) {
-      var x = key(s.storm, f, 1), z = key(s.storm, f, 2), w = key(s.wind, f, 1), top = -120;
-      cl.forEach(function(c2, j) {
-        put(c2.n, { transform: "translate(" + n1(c2.x + f * (1.1 + j % 3 * 0.5) + 14 * Math.sin(f / 9 + j)) + " " + c2.y + ")" }, t);
+      var x = key(s.storm, f, 1), z = key(s.storm, f, 2), w = key(s.wind, f, 1), top = -460;
+      cl.forEach(function(c2, j2) {
+        put(c2.n, { transform: "translate(" + n1(c2.x + f * (1.1 + j2 % 3 * 0.5) + 14 * Math.sin(f / 9 + j2)) + " " + c2.y + ")" }, t);
       });
       function cen(u2) {
         return x + (90 * Math.sin(u2 * 4 + f / 11) + 40 * Math.sin(u2 * 9 - f / 7)) * u2 * z;
       }
       function rad(u2) {
-        return (46 + 330 * Math.pow(u2, 1.5)) * z;
+        return (46 + 420 * Math.pow(u2, 1.55)) * z;
       }
-      rg.forEach(function(e, j) {
-        var u2 = 1 - j / 16, y = G + 6 - (G - top) * u2;
-        put(e, { cx: n1(cen(u2)), cy: n1(y), rx: n1(rad(u2) + 9 * Math.sin(f / 3 + j * 2)), ry: n1(20 + rad(u2) * 0.2) }, t);
+      var L = [], R = [];
+      for (var j = 0; j <= 20; j++) {
+        var u = j / 20, y = G + 4 - (G - top) * u;
+        L.push(n1(cen(u) - rad(u)) + " " + n1(y));
+        R.unshift(n1(cen(u) + rad(u)) + " " + n1(y));
+      }
+      put(bd, { d: "M" + L.concat(R).join("L") + "Z" }, t);
+      rg.forEach(function(e, j2) {
+        var u2 = 1 - j2 / 16, y2 = G + 6 - (G - top) * u2;
+        put(e, { cx: n1(cen(u2)), cy: n1(y2), rx: n1(rad(u2) * (0.97 + 0.025 * Math.sin(f / 3 + j2 * 2))), ry: n1(12 + rad(u2) * 0.2) }, t);
       });
-      sw.forEach(function(e, j) {
-        var u2 = 0.1 + 0.1 * j, y = G - (G - top) * u2, r = rad(u2) * 0.86, a = f / 4 + j * 1.9, c2 = cen(u2), q2 = Math.cos(a);
-        put(e, { d: "M" + n1(c2 + r * q2) + " " + n1(y + 14) + "Q" + n1(c2 + r * q2 * 0.4 - r * 0.3) + " " + n1(y + 34) + " " + n1(c2 + r * q2 - r * 0.9 * (q2 > 0 ? 1 : -1)) + " " + n1(y + 16), opacity: Math.sin(a) > -0.3 ? 1 : 0.25 }, t);
+      sw.forEach(function(e, j2) {
+        var u2 = 0.1 + 0.1 * j2, y2 = G - (G - top) * u2, r = rad(u2) * 0.86, a = f / 4 + j2 * 1.9, c2 = cen(u2), q2 = Math.cos(a);
+        put(e, { d: "M" + n1(c2 + r * q2) + " " + n1(y2 + 14) + "Q" + n1(c2 + r * q2 * 0.4 - r * 0.3) + " " + n1(y2 + 34) + " " + n1(c2 + r * q2 - r * 0.9 * (q2 > 0 ? 1 : -1)) + " " + n1(y2 + 16), opacity: Math.sin(a) > -0.3 ? 1 : 0.25 }, t);
       });
-      db.forEach(function(e, j) {
-        var u2 = 0.06 + 0.07 * j, a = f / (6 + j % 3) + j * 2.1, r = rad(u2) + 46;
-        put(e, { opacity: Math.sin(a) > -0.35 ? 1 : 0, transform: "translate(" + n1(cen(u2) + r * Math.cos(a)) + " " + n1(G - (G - top) * u2 + 26 * Math.sin(a)) + ") rotate(" + n1(f * 9 + j * 50) + ")" }, t);
+      db.forEach(function(e, j2) {
+        var u2 = 0.06 + 0.07 * j2, a = f / (6 + j2 % 3) + j2 * 2.1, r = rad(u2) + 46;
+        put(e, { opacity: Math.sin(a) > -0.35 ? 1 : 0, transform: "translate(" + n1(cen(u2) + r * Math.cos(a)) + " " + n1(G - (G - top) * u2 + 26 * Math.sin(a)) + ") rotate(" + n1(f * 9 + j2 * 50) + ")" }, t);
       });
       show(ds, f, t, put);
       var last = 99;
@@ -194,16 +201,16 @@
       s.flick.forEach(function(q2) {
         if (f >= q2[0] && f < q2[1]) rt = 5 * Math.abs(Math.sin(f * 1.3));
       });
-      dr.forEach(function(g, j) {
-        var d = j ? 1 : -1;
+      dr.forEach(function(g, j2) {
+        var d = j2 ? 1 : -1;
         put(g, { transform: "translate(" + (X + d * 150) + " " + (G - 108) + ") rotate(" + n1(d * (118 * dO + rt)) + ")" }, t);
       });
       var c = s.cow, u = (f - c.f0) / (c.f1 - c.f0);
       put(cw, u < 0 || u > 1 ? { opacity: 0 } : { opacity: 1, transform: "translate(" + n1(c.x0 + (c.x1 - c.x0) * u) + " " + n1(c.y - 120 * Math.sin(u * 3.14)) + ") rotate(" + n1(-28 + 70 * u) + ") scale(1.25)" }, t);
       var sn = 5 * Math.sin(f / 9);
       put(ln, { transform: "translate(0 -1010) rotate(" + n1(sn) + ") translate(0 1010)" }, t);
-      gl.forEach(function(e, j) {
-        put(e, { cx: n1(-sn * 5), opacity: n2(0.1 + 0.03 * Math.sin(f / 6 + j)) }, t);
+      gl.forEach(function(e, j2) {
+        put(e, { cx: n1(-sn * 5), opacity: n2(0.1 + 0.03 * Math.sin(f / 6 + j2)) }, t);
       });
     });
   });
@@ -226,10 +233,8 @@
     var ph = el("g", {}, o);
     el("rect", { x: -74, y: -92, width: 148, height: 184, rx: 8, fill: "#FBFAF2", stroke: INK, "stroke-width": 11 }, ph);
     var pa = el("g", {}, ph), pb = el("g", {}, ph);
-    el("rect", { x: -56, y: -74, width: 112, height: 116, fill: "#CFE0A8" }, pa);
-    el("path", { d: "M-50 -70H20L-10 40H-26Z", fill: "#4B4A72" }, pa);
-    el("circle", { cx: 22, cy: -12, r: 14, fill: "#2EE6D6" }, pa);
-    el("path", { d: "M22 2V40", stroke: "#FFF", "stroke-width": 10 }, pa);
+    el("rect", { x: -56, y: -74, width: 112, height: 116, fill: "#E4E8D8" }, pa);
+    el("path", { d: "M-40 -30L4 -60M-40 10L44 -48", stroke: "#FFFFFF", "stroke-width": 11, "stroke-linecap": "round" }, pa);
     el("rect", { x: -56, y: -74, width: 112, height: 116, fill: "#9A9AA6" }, pb);
     el("path", { d: "M-56 -40Q-20 -60 10 -36T56 -44M-56 -6Q-24 -24 8 -2T56 -12M-56 24Q-20 8 14 28T56 18", stroke: "#84848F", "stroke-width": 13, fill: "none" }, pb);
     var fi = el("g", { opacity: 0 }, o), fp = el("path", { fill: "none", stroke: "#F4F1FA", "stroke-width": 17, "stroke-linecap": "round", "stroke-linejoin": "round" }, fi), fr = el("circle", { r: 17, fill: "#FF4664" }, fi), cn = el("g", {}, fi), cs = states(cn, s.count, function(v) {

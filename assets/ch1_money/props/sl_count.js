@@ -79,7 +79,6 @@
       if (s.win) tl.set(bg, { attr: { fill: "#1F7A45", stroke: "#FFE98A" } }, s.win);
       if (s.out) {
         tl.set(bg, { attr: { fill: "#3A3F4C", stroke: "#7C8495" } }, s.out);
-        tl.set(nm, { attr: { fill: "#AEB6C6" } }, s.out);
       }
     });
     return { top: 0, w: 352, h: 76, noLabel: true, outline: [[-176, 76], [-176, 0], [176, 0], [176, 76]] };

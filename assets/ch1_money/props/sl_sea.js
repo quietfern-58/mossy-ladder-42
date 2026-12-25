@@ -61,7 +61,15 @@
     return Object.assign({}, ST, o || {});
   }
   S.registerProp("ch1_money/sl_sea", function(s, k) {
-    var g = el("g", {}, k.body), w = "", x, front = s.part === "front", h = s.h;
+    var OUT = el("g", {}, k.body);
+    if (s.shore) {
+      var ci = "sls" + Math.round(s.shore[4]), cr = el("rect", { x: -1600, y: -60, width: 1600 + s.shore[2], height: 1200 }, el("clipPath", { id: ci }, k.body));
+      OUT.setAttribute("clip-path", "url(#" + ci + ")");
+      later(function(tl) {
+        tl.fromTo(cr, { attr: { width: 1600 + s.shore[2] } }, { attr: { width: 1600 + s.shore[3] }, duration: s.shore[1] - s.shore[0], ease: "power2.out", immediateRender: false }, s.shore[0]);
+      });
+    }
+    var g = el("g", {}, OUT), w = "", x, front = s.part === "front", h = s.h;
     for (x = -1500; x < 1700; x += 160) w += " q40,-20 80,0 t80,0";
     T(g).P("M-1500,0" + w + " V" + h + " H-1500 Z", front ? s.c[0] : k.vgrad(s.c[0], s.c[1]), {});
     T(g).P("M-1500,0" + w, "none", { stroke: "#FFFFFF", "stroke-width": 7, opacity: 0.85 });
