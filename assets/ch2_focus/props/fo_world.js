@@ -253,6 +253,11 @@
     el("path", { d: "M-70 -1110H730L850 -1000L730 -890H-70Z", fill: "#17122B", stroke: INK, "stroke-width": 16, "stroke-linejoin": "round" }, sb);
     el("path", { d: "M-46 -1086H718L812 -1000L718 -914H-46Z", fill: "none", stroke: "#B9FFE3", "stroke-width": 8, "stroke-linejoin": "round" }, sb);
     txt(sb, "CHEST BY DARK", 348, -974, 72, "#F4F1FA");
+    var ey = el("g", {}, o);
+    [4, 15].forEach(function(x) {
+      el("path", { d: "M" + (x - 5) + " -1H" + (x + 5) + "A5 5.5 0 0 1 " + (x - 5) + " -1Z", fill: INK }, ey);
+      el("path", { d: "M" + (x - 6) + " -1.5H" + (x + 6), stroke: INK, "stroke-width": 2.6, "stroke-linecap": "round" }, ey);
+    });
     var D2 = s.dome, dg = el("g", { opacity: 0 }, o);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "#2EE6D6", opacity: 0.16 }, dg);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "none", stroke: "#2EE6D6", "stroke-width": 11 }, dg);
@@ -299,6 +304,8 @@
       for (var m = 0; m < 18; m++) cf.push({ n: el("rect", { x: -9, y: -14, width: 18, height: 28, rx: 4, fill: ["#D4F25A", "#2EE6D6", "#FF9CC8", "#F4F1FA"][m % 4], opacity: 0 }, o), q, m: m + a * 3 });
     });
     bake(function(f, t, put) {
+      var Q = s.eyes;
+      put(ey, { transform: "translate(" + n1(key(Q.k, f, 1)) + " " + n1(key(Q.k, f, 2)) + ") rotate(" + n1(key(Q.k, f, 3)) + ") scale(" + (key(Q.k, f, 4) < 0 ? -Q.z : Q.z) + " " + Q.z + ")" }, t);
       put(ff, f >= s.flyoff ? { opacity: 0 } : { opacity: 1, transform: "translate(" + n1(key(s.fly, f, 1) + 9 * Math.sin(f * 0.9)) + " " + n1(key(s.fly, f, 2) + 12 * Math.sin(f * 0.6)) + ")" }, t);
       var X = key(s.swarm.k, f, 1), Y = key(s.swarm.k, f, 2), R = key(s.swarm.k, f, 3), O = key(s.swarm.k, f, 4), dm = f >= D2.a && f < D2.b;
       sw.forEach(function(g, m) {

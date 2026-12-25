@@ -69,7 +69,8 @@
       });
       return "#" + ("000000" + o.toString(16)).slice(-6);
     };
-    T(k.body).R(-84, 40, 168, 120, k.vgrad(m(84 / s.h), m(204 / s.h)), {});
+    var d = s.d || 120;
+    T(k.body).R(-84, 40, 168, d, k.vgrad(m(84 / s.h), m((84 + d) / s.h)), {});
     return { top: 40, w: 144, h: 120, noLabel: true, outline: [[-72, 160], [-72, 40], [72, 40], [72, 160]] };
   });
 })(typeof window !== "undefined" ? window : globalThis);
