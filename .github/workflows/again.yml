@@ -70,7 +70,7 @@ jobs:
       - name: Small AV1 version
         if: env.COPY == '1'
         run: |
-          args=(--minutes 55); [[ "$PRESET" == 0 ]] || args+=(--preset "$PRESET" --keep)
+          args=(--minutes 9 --retry 4:55); [[ "$PRESET" == 0 ]] || args=(--minutes 55 --preset "$PRESET" --keep)
           node studio/tools/upload.mjs "out/$SHEET.mp4" "${args[@]}"
 
       - name: Summary

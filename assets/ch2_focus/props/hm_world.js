@@ -61,6 +61,22 @@
     var a = q.flip ? (f - q.flip) / 18 : -1;
     return a <= 0 || a >= 1 ? 1 : Math.max(0.12, 1 - Math.sin(a * Math.PI) * 1.15);
   }
+  function plate(o, q) {
+    var p = el("g", {}, o);
+    el("path", { d: "M300 -30V14M780 -30V14", stroke: INK, "stroke-width": 13 }, p);
+    el("rect", { x: 176, y: 0, width: 728, height: 98, rx: 18, fill: "#17223F", stroke: INK, "stroke-width": 12 }, p);
+    var nm = txt(p, q.name, 356, q.name.length > 5 ? 68 : 74, q.name.length > 5 ? 56 : 72, q.c), af = states(p, [[0, 0]].concat(q.after || []), function(v) {
+      return v[1] < 0 ? txt(p, "OUT", 712, 77, 78, "#FF8A7E") : txt(p, v[1] + "/300", 712, 73, 68, v[1] ? "#F4F1FA" : "#5E6A92");
+    }), gw = el("rect", { x: 530, y: -14, width: 366, height: 126, rx: 28, fill: q.c, opacity: 0 }, p);
+    return { q, p, nm, af, gw };
+  }
+  function plated(h, f, t, put) {
+    var q = h.q;
+    put(h.p, { transform: "translate(0 " + n1(q.y + 34 + key(q.sag, f, 1) * 0.85) + ")" }, t);
+    show(h.af, f, t, put);
+    put(h.nm, { opacity: q.fall && f > q.fall + 16 && !(q.after.length && f >= q.after[0][0]) ? 0.5 : 1 }, t);
+    put(h.gw, { opacity: q.glow && f >= q.glow ? n2(0.5 + 0.25 * Math.sin(f / 5)) : 0 }, t);
+  }
   S.registerProp("ch2_focus/hm_world", function(s, k) {
     var o = k.body, i, big = { x: -700, y: -900, width: 2500, height: 3700 }, dg = el("linearGradient", { id: "hmA", x1: 0, y1: 0, x2: 0, y2: 1 }, o), ng = el("linearGradient", { id: "hmB", x1: 0, y1: 0, x2: 0, y2: 1 }, o);
     [[0, "#5FC3E8"], [0.6, "#BFEFF2"], [1, "#D8F6E4"]].forEach(function(q) {
@@ -91,15 +107,15 @@
     el("rect", { x: -700, y: G, width: 2500, height: 1200, fill: "#3E8F5B", stroke: INK, "stroke-width": 13 }, o);
     el("path", { d: "M-700 " + (G + 24) + "H1800", stroke: "#74C482", "stroke-width": 24 }, o);
     for (i = 0; i < 9; i++) el("path", { d: "M" + (40 + i * 128) + " " + (G + 110 + i * 47 % 60) + "l-14 -34m14 34l2 -44m-2 44l18 -32", stroke: "#2F7549", "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, o);
-    [[-60, 1], [1140, -1]].forEach(function(q) {
+    [[-122, 1], [1202, -1]].forEach(function(q) {
       var a = q[0], d = q[1];
       el("path", { d: "M" + (a - d * 160) + " " + (G + 30) + "L" + (a + d * 185) + " " + (G + 30) + "Q" + (a + d * 120) + " " + (G - 60) + " " + (a + d * 118) + " " + (G - 220) + "V-500H" + (a - d * 160) + "Z", fill: "#7A5148", stroke: INK, "stroke-width": 14, "stroke-linejoin": "round" }, o);
       for (i = 0; i < 7; i++) el("path", { d: "M" + (a + d * (40 + i * 37 % 60)) + " " + (330 + i * 200) + "q" + d * 14 + " 50 0 96", stroke: "#5C3A36", "stroke-width": 11, fill: "none", "stroke-linecap": "round" }, o);
     });
     for (i = 0; i < 11; i++) el("circle", { cx: -80 + i * 124, cy: -20 + i * 53 % 46, r: 104, fill: i % 2 ? "#3FA266" : "#4DB573", stroke: INK, "stroke-width": 11 }, o);
     el("rect", { x: -700, y: -900, width: 2500, height: 880, fill: "#3FA266" }, o);
-    el("path", { d: "M250 10V80M830 10V80", stroke: INK, "stroke-width": 22 }, o);
-    var bd = el("g", {}, o);
+    el("path", { d: "M250 -26V44M830 -26V44", stroke: INK, "stroke-width": 22 }, o);
+    var bd = el("g", { transform: "translate(0 -36)" }, o);
     el("rect", { x: 166, y: 66, width: 748, height: 236, rx: 26, fill: "#17223F", stroke: INK, "stroke-width": 16 }, bd);
     var A = el("g", {}, bd), W = el("g", { opacity: 0 }, bd);
     el("rect", { x: 572, y: 88, width: 320, height: 192, rx: 16, fill: "#FF6A5E", stroke: INK, "stroke-width": 10 }, A);
@@ -151,7 +167,9 @@
       var g = el("g", {}, o);
       return { q, r: el("path", { stroke: INK, "stroke-width": 15, fill: "none" }, g), b: el("path", { fill: q.c2, stroke: INK, "stroke-width": 11 }, g) };
     });
-    var dk = el("rect", Object.assign({ fill: "#101645", opacity: 0 }, big), o);
+    var dk = el("rect", Object.assign({ fill: "#101645", opacity: 0 }, big), o), pt = s.lanes.map(function(q) {
+      return plate(o, q);
+    });
     bake(function(f, t, put) {
       var n = key(s.night, f, 1);
       put(nt, { opacity: n2(n) }, t);
@@ -163,7 +181,7 @@
       put(W, { opacity: f >= s.win ? 1 : 0, transform: "translate(540 184) scale(" + n2(1 + 0.35 * Math.max(0, 1 - (f - s.win) / 8) * (f >= s.win ? 1 : 0)) + ") translate(-540 -184)" }, t);
       tl.forEach(function(q) {
         var a = f - q.f;
-        put(q.g, a < 0 || a > 26 ? { opacity: 0 } : { opacity: 1, transform: "translate(" + n1(348 - a * 9) + " " + n1(88 - 5 * a + 1.5 * a * a) + ") rotate(" + n1(-3.4 * a) + ") scale(" + n2(1 - 0.03 * a) + ")" }, t);
+        put(q.g, a < 0 || a > 26 ? { opacity: 0 } : { opacity: 1, transform: "translate(" + n1(348 - a * 9) + " " + n1(52 - 5 * a + 1.5 * a * a) + ") rotate(" + n1(-3.4 * a) + ") scale(" + n2(1 - 0.03 * a) + ")" }, t);
       });
       var u = Math.max(0, Math.min(1, (f - w.lift) / 8)), dx = key(w.look, f, 1), dy = key(w.look, f, 2), bl = f % 97 < 4 ? 0.15 : 1;
       ey.forEach(function(e, m) {
@@ -180,29 +198,26 @@
         put(c, { opacity: n2(l * (0.1 + 0.1 * m)) }, t);
       });
       put(lb, { fill: l > 0.5 ? "#FBFFF0" : "#6C6590" }, t);
+      pt.forEach(function(h2) {
+        plated(h2, f, t, put);
+      });
       hm.forEach(function(h2) {
         var y = h2.q.y + key(h2.q.sag, f, 1) * 0.5, d = key(h2.q.sag, f, 1) * 0.5;
         var c = thin(h2.q, f);
         put(h2.b, { d: band(y, 30 * c + d, -62 * c + d) }, t);
-        put(h2.r, { d: "M-20 " + (h2.q.y - 205) + "L70 " + n1(y - 165) + "M1100 " + (h2.q.y - 205) + "L1010 " + n1(y - 165) }, t);
+        put(h2.r, { d: "M-40 " + (h2.q.y - 212) + "L70 " + n1(y - 165) + "M1120 " + (h2.q.y - 212) + "L1010 " + n1(y - 165) }, t);
       });
     });
   });
   S.registerProp("ch2_focus/hm_front", function(s, k) {
     var o = k.body, i;
     var hm = s.lanes.map(function(q) {
-      var g2 = el("g", {}, o), b = el("path", { fill: q.c, stroke: INK, "stroke-width": 12, "stroke-linejoin": "round" }, g2), z = el("path", { stroke: q.c2, "stroke-width": 9, fill: "none", "stroke-dasharray": "34 22" }, g2), p = el("g", {}, o);
-      el("path", { d: "M300 -24V20M780 -24V20", stroke: INK, "stroke-width": 13 }, p);
-      el("rect", { x: 176, y: 10, width: 728, height: 104, rx: 18, fill: "#17223F", stroke: INK, "stroke-width": 12 }, p);
-      var nm = txt(p, q.name, 362, 80, q.name.length > 5 ? 56 : 70, q.c);
-      var af = states(p, [[0, 0]].concat(q.after || []), function(v) {
-        return v[1] < 0 ? txt(p, "OUT", 712, 86, 78, "#FF8A7E") : txt(p, v[1] + "/300", 712, 84, 68, v[1] ? "#F4F1FA" : "#5E6A92");
-      }), gw = el("rect", { x: 530, y: -4, width: 366, height: 132, rx: 28, fill: q.c, opacity: 0 }, p), n = el("g", {}, o);
-      el("rect", { x: -166, y: -42, width: 332, height: 84, rx: 12, fill: "#FBFAF2", stroke: INK, "stroke-width": 9 }, n);
+      var g2 = el("g", {}, o), b = el("path", { fill: q.c, stroke: INK, "stroke-width": 12, "stroke-linejoin": "round" }, g2), z = el("path", { stroke: q.c2, "stroke-width": 9, fill: "none", "stroke-dasharray": "34 22" }, g2), n = el("g", {}, o);
+      el("rect", { x: -166, y: -38, width: 332, height: 76, rx: 12, fill: "#FBFAF2", stroke: INK, "stroke-width": 9 }, n);
       var c = states(n, q.cnt, function(v) {
         return txt(n, v[1] + "/300", 0, 25, 70, "#17223F");
       });
-      return { q, b, z, p, af, gw, n, c, nm };
+      return { q, b, z, n, c };
     });
     function page(g2) {
       el("rect", { x: -40, y: -52, width: 80, height: 104, rx: 5, fill: "#FBFAF2", stroke: INK, "stroke-width": 7 }, g2);
@@ -279,16 +294,13 @@
         put(h.b, { d: band(y, 32 * cc + d, -20 * cc + d) }, t);
         put(h.z, { d: hang(y, 14 + d) }, t);
         var py = q.y + 34 + sg * 0.85;
-        put(h.p, { transform: "translate(0 " + n1(py) + ")" }, t);
-        show(h.af, f, t, put);
-        put(h.nm, { opacity: q.fall && f > q.fall + 16 && !(q.after.length && f >= q.after[0][0]) ? 0.5 : 1 }, t);
         show(h.c, f, t, put);
         var last = 99;
         q.cnt.forEach(function(v) {
           if (f >= v[0]) last = f - v[0];
         });
         if (f < 4) last = 99;
-        var z = q.fall ? f - q.fall : -1, nx = 712, ny = py + 61, r = 0;
+        var z = q.fall ? f - q.fall : -1, nx = 712, ny = py + 49, r = 0;
         if (z >= 0 && z < 14) {
           r = 62 * Math.sin(Math.min(1, z / 7) * 1.57) + 7 * Math.sin(z);
           nx += -150 + 150 * Math.cos(r / 57.3);
@@ -300,7 +312,6 @@
           r = ny < q.rest ? 62 + 9 * e : 4;
         }
         put(h.n, { transform: "translate(" + n1(nx) + " " + n1(ny) + ") rotate(" + n1(r) + ") scale(" + n2(1 + (z < 0 ? 0.12 * Math.max(0, 1 - last / 6) : 0)) + ")" }, t);
-        put(h.gw, { opacity: q.glow && f >= q.glow ? n2(0.5 + 0.25 * Math.sin(f / 5)) : 0 }, t);
       });
       bk.forEach(function(b) {
         var q = b.q, op = key(q.k, f, 4);
@@ -346,13 +357,13 @@
           put(l.g, { opacity: 0 }, t);
           return;
         }
-        var vx = (m % 2 ? 1 : -1) * (5 + m * 37 % 9), vy = -17 - m * 23 % 9;
+        var vx = (m % 2 ? 1 : -1) * (8 + m * 37 % 13), vy = -9 - m * 23 % 9;
         put(l.g, { opacity: 1, transform: "translate(" + n1(q[1] + vx * a) + " " + n1(q[2] + vy * a + 0.62 * a * a) + ") rotate(" + n1((m % 2 ? 1 : -1) * 11 * a) + ") scale(.8)" }, t);
       });
       pop.forEach(function(p) {
         var q = p.q, a = f - q.f0, b = f - q.f1, y = a < 0 ? -700 : a < 7 ? -560 * (1 - a / 7 * (a / 7)) : 26 * Math.exp(-(a - 7) / 6) * Math.sin((a - 7) * 0.8);
         if (b > 0) y = -7 * b * b * 0.35;
-        put(p.g, a < 0 || b > 24 ? { opacity: 0 } : { opacity: 1, transform: "translate(0 " + n1(y) + ")" }, t);
+        put(p.g, a < 0 || b > 24 ? { opacity: 0 } : { opacity: 1, transform: "translate(0 " + n1(y - 18) + ")" }, t);
         show(p.t, f, t, put);
       });
       sy.forEach(function(y) {

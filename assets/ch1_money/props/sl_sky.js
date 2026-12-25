@@ -84,8 +84,8 @@
       if (s.signOff) later(function(tl) {
         tl.fromTo(SG, { y: 0 }, { y: -400, duration: 0.4, ease: "power2.in", immediateRender: false }, s.signOff);
       });
-      t.R(-500, -238, 700, 116, "#FFF3D6", so({ rx: 14, "stroke-width": 8 }));
-      t.X(-150, -160, 57, "#1D1228", s.sign);
+      t.R(-500, -272, 700, 116, "#FFF3D6", so({ rx: 14, "stroke-width": 8 }));
+      t.X(-150, -194, 57, "#1D1228", s.sign);
     }
     return { top: -1500, noLabel: true, outline: [[-1400, 20], [-1400, -1500], [1400, -1500], [1400, 20]] };
   });

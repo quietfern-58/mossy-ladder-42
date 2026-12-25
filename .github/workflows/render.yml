@@ -91,7 +91,7 @@ jobs:
     needs: plan
     name: ${{ matrix.sheet }} (${{ matrix.workers }} workers)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.at_once) }}
@@ -163,7 +163,7 @@ jobs:
           node studio/tools/check.mjs "out/$SHEET.mp4" "${args[@]}"
 
       - name: Small AV1 version
-        run: node studio/tools/upload.mjs "out/$SHEET.mp4" --until $((STARTED + 780))
+        run: node studio/tools/upload.mjs "out/$SHEET.mp4" --until $((STARTED + 780)) --retry 4:40
 
       - name: Summary
         if: always()

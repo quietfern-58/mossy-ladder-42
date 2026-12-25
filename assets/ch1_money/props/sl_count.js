@@ -61,7 +61,7 @@
     return Object.assign({}, ST, o || {});
   }
   S.registerProp("ch1_money/sl_count", function(s, k) {
-    var B = el("g", {}, k.body), t = T(B), N = s.n, M = s.max, bg = t.R(-176, 0, 352, 76, "#141A30", so({ rx: 16, "stroke-width": 8, stroke: s.c })), nm = t.X(-80, 53, 41, s.c, s.name), E = N.map(function(q, i) {
+    var B = el("g", {}, k.body), t = T(B), N = s.n, M = s.max, bg = t.R(-176, 0, 352, 76, "#141A30", so({ rx: 16, "stroke-width": 8, stroke: s.c })), nm = t.X(-82, 53, s.name.length > 6 ? 33 : 41, s.c, s.name), E = N.map(function(q, i) {
       var g = el("g", {}, B);
       T(g).X(90, 58, 58, "#FFFFFF", q[1] + "/" + M);
       g.style.opacity = i ? "0" : "1";

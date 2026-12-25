@@ -63,6 +63,19 @@
       el("path", { d: "M" + n1(x - w) + " " + n1(t) + "L" + x + " " + n1(t - h * 0.38) + "L" + n1(x + w) + " " + n1(t) + "Q" + x + " " + n1(t + 26) + " " + n1(x - w) + " " + n1(t) + "Z", fill: c }, o);
     }
   }
+  function sunArt(g) {
+    [150, 104].forEach(function(z, m) {
+      el("circle", { cx: 0, cy: 0, r: z, fill: "#FFE3DA", opacity: 0.2 + 0.12 * m }, g);
+    });
+    var y = el("g", {}, g);
+    for (var i = 0; i < 12; i++) el("path", { d: "M-11 -66L0 -96L11 -66Z", fill: "#FFB3A1", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round", transform: "rotate(" + i * 30 + ")" }, y);
+    el("circle", { cx: 0, cy: 0, r: 62, fill: "#FFF4EE", stroke: INK, "stroke-width": 8 }, g);
+    el("path", { d: "M-22 -14v10M22 -14v10M-20 16Q0 36 20 16", stroke: INK, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, g);
+    [-38, 38].forEach(function(x) {
+      el("circle", { cx: x, cy: 10, r: 9, fill: "#FF9CA8" }, g);
+    });
+    return y;
+  }
   S.registerProp("ch2_focus/fo_world", function(s, k) {
     var o = k.body, i, G = s.ground, sky = el("g", {}, o), big = { x: -800, y: -900, width: 2700, height: 3700 };
     function grad(id, a) {
@@ -90,8 +103,18 @@
     [250, 190, 135].forEach(function(r, m) {
       el("circle", { cx: 880, cy: 800, r, fill: "#B9FFE3", opacity: 0.1 + 0.06 * m }, fh);
     });
+    var fs = el("g", { opacity: 0 }, fh), fsy = null;
     var fc = el("g", { transform: "translate(880 856) scale(1.35)" }, fh);
     chestArt(fc);
+    var f2 = el("g", { opacity: 0 }, fh), fo = el("g", { transform: "translate(880 856) scale(.8)" }, f2), fsg = el("g", {}, f2);
+    el("rect", { x: -70, y: -66, width: 140, height: 72, rx: 9, fill: "#8B4B5E", stroke: INK, "stroke-width": 11 }, fo);
+    fsy = sunArt(fsg);
+    [[770, "#2EE6D6", 1], [975, "#D4F25A", -1]].forEach(function(q) {
+      var g = el("g", { transform: "translate(" + q[0] + " " + (q[0] < 800 ? 905 : 885) + ")" }, f2), d = "M0 -74V-36M0 -36L-14 0M0 -36L14 0M0 -66L-22 -96M0 -66L22 -96";
+      el("path", { d, stroke: INK, "stroke-width": 21, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      el("path", { d, stroke: "#FFF", "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      el("circle", { cx: 0, cy: -92, r: 19, fill: q[1], stroke: INK, "stroke-width": 7 }, g);
+    });
     function chestArt(g) {
       el("rect", { x: -70, y: -66, width: 140, height: 72, rx: 9, fill: "#8B4B5E", stroke: INK, "stroke-width": 11 }, g);
       el("path", { d: "M-48 -62V2M48 -62V2", stroke: "#5E2F45", "stroke-width": 13 }, g);
@@ -127,15 +150,16 @@
     el("rect", { x: B[0] - 13, y: B[1] - 900, width: 26, height: 906, fill: "#7D4A57", stroke: INK, "stroke-width": 10 }, o);
     var ps = s.posts.map(function(q) {
       var g = el("g", { transform: "translate(" + q.x + " " + q.y + ")" }, o), r = {};
-      el("rect", { x: -11, y: -420, width: 22, height: 426, fill: "#5B4A78", stroke: INK, "stroke-width": 10 }, g);
+      el("rect", { x: -11, y: -650, width: 22, height: 656, fill: "#5B4A78", stroke: INK, "stroke-width": 10 }, g);
       r.gl = [150, 100].map(function(z) {
-        return el("circle", { cx: 0, cy: -470, r: z, fill: "#FFE9F1", opacity: 0 }, g);
+        return el("circle", { cx: 0, cy: -690, r: z, fill: "#FFE9F1", opacity: 0 }, g);
       });
-      el("path", { d: "M-34 -500Q0 -556 34 -500Z", fill: "#5B4A78", stroke: INK, "stroke-width": 10 }, g);
-      r.b = el("rect", { x: -32, y: -506, width: 64, height: 80, rx: 12, fill: "#3A3160", stroke: INK, "stroke-width": 10 }, g);
-      el("rect", { x: -44, y: -350, width: 88, height: 88, rx: 14, fill: "#17223F", stroke: INK, "stroke-width": 10 }, g);
-      txt(g, String(q.n), 0, -284, 66, "#F4F1FA");
+      el("path", { d: "M-34 -720Q0 -776 34 -720Z", fill: "#5B4A78", stroke: INK, "stroke-width": 10 }, g);
+      r.b = el("rect", { x: -32, y: -726, width: 64, height: 80, rx: 12, fill: "#3A3160", stroke: INK, "stroke-width": 10 }, g);
+      el("rect", { x: -48, y: -872, width: 96, height: 94, rx: 14, fill: "#17223F", stroke: INK, "stroke-width": 10 }, g);
+      txt(g, String(q.n), 0, -800, 72, "#F4F1FA");
       r.q = q;
+      r.g = g;
       return r;
     });
     var W = s.board, bg = el("g", { transform: "translate(" + W.x + " " + W.y + ")" }, o);
@@ -155,9 +179,9 @@
     }
     var C = s.chest, cg = el("g", { transform: "translate(" + C.x + " " + C.y + ") scale(1.25)" }, o), cr = [230, 170, 120].map(function(r, m) {
       return el("circle", { cx: 0, cy: -70, r, fill: "#B9FFE3", opacity: 0.08 + 0.06 * m }, cg);
-    }), ray = el("path", { d: "M-60 -70L-170 -370L-90 -410ZM-20 -70L-40 -450H40L20 -70ZM60 -70L170 -370L90 -410Z", fill: "#D9FFF0", opacity: 0 }, cg), cb = el("g", {}, cg), lid = chestArt(cb);
+    }), ray = el("path", { d: "M-60 -70L-170 -370L-90 -410ZM-20 -70L-40 -450H40L20 -70ZM60 -70L170 -370L90 -410Z", fill: "#FFE9E2", opacity: 0 }, cg), sg = el("g", { opacity: 0 }, cg), sgy = sunArt(sg), cb = el("g", {}, cg), lid = chestArt(cb);
     var pk = s.packs.map(function(q) {
-      var g = el("g", {}, o);
+      var g0 = el("g", {}, o), g = el("g", { transform: "scale(" + (s.pk || 1) + ")" }, g0);
       [120, 78].forEach(function(r) {
         el("circle", { cx: -74, cy: -150, r, fill: "#FFF3F7", opacity: 0.13 }, g);
       });
@@ -166,22 +190,29 @@
       el("rect", { x: -96, y: -178, width: 44, height: 56, rx: 11, fill: "#FFF6FA", stroke: INK, "stroke-width": 9 }, g);
       el("rect", { x: -78, y: 6, width: 68, height: 122, rx: 20, fill: q.c, stroke: INK, "stroke-width": 11 }, g);
       el("path", { d: "M-74 70H-14", stroke: INK, "stroke-width": 7 }, g);
-      return { g, q };
+      return { g: g0, q };
     });
     bake(function(f, t, put) {
-      var cx = key(s.cam, f, 1), cy = key(s.cam, f, 2), z = key(s.cam, f, 3), d = key(s.dusk, f, 1);
+      var far = f < s.far || f >= s.back, cx = key(s.cam, f, 1), cy = key(s.cam, f, 2), z = key(s.cam, f, 3), d = key(s.dusk, f, 1);
       put(sky, { transform: "translate(" + n1(cx) + " " + n1(cy) + ") scale(" + Math.round(1e3 / z) / 1e3 + ") translate(-540 -960)" }, t);
       put(nt, { opacity: n2(Math.max(0, d * 1.6 - 0.6)) }, t);
       put(st, { opacity: n2(Math.max(0, d * 2.4 - 1.4)) }, t);
-      put(sun, { transform: "translate(" + (f < s.far ? 420 : 300) + " " + n1(790 + 370 * d) + ")" }, t);
+      put(sun, { opacity: f >= s.gone ? 0 : 1, transform: "translate(" + (f < s.far ? 640 : 300) + " " + n1((f < s.far ? 748 : 790) + 370 * d) + ")" }, t);
       put(rg, { transform: "translate(" + n1(-0.06 * (cx - 540)) + " 0)" }, t);
-      put(fh, { opacity: f < s.far ? 1 : 0 }, t);
-      put(m1, { opacity: f < s.far ? 0 : 1 }, t);
-      put(m2, { opacity: f < s.far ? 0 : 1 }, t);
+      put(fh, { opacity: far ? 1 : 0 }, t);
+      put(m1, { opacity: far ? 0 : 1 }, t);
+      put(m2, { opacity: far ? 0 : 1 }, t);
+      if (f >= s.back) {
+        put(fc, { opacity: 0 }, t);
+        put(f2, { opacity: 1 }, t);
+        put(fsg, { transform: "translate(880 " + n1(690 - 14 * Math.min(1, (f - s.back) / 40) + 4 * Math.sin(f / 9)) + ") scale(1.15)" }, t);
+        put(fsy, { transform: "rotate(" + n1(f * 0.8) + ")" }, t);
+      }
       put(m1, { transform: "translate(" + n1(0.55 * (cx - 540)) + " " + n1(0.5 * (cy - 960)) + ")" }, t);
       put(m2, { transform: "translate(" + n1(0.28 * (cx - 540)) + " " + n1(0.25 * (cy - 960)) + ")" }, t);
-      put(dk, { opacity: n2(0.5 * d * d) }, t);
+      put(dk, { opacity: f >= s.back ? 0 : n2(0.5 * d * d) }, t);
       ps.forEach(function(r) {
+        if (r.q.n === 3 && f >= s.back) put(r.g, { opacity: 0 }, t);
         var L = 0, a = 99;
         r.q.lit.forEach(function(v) {
           if (f >= v[0]) {
@@ -194,7 +225,10 @@
           put(c, { opacity: L ? n2(0.13 + (a < 12 ? 0.3 * (1 - a / 12) : 0)) : 0 }, t);
         });
       });
-      var u = Math.max(0, Math.min(1, (f - C.open) / 9));
+      var u = Math.max(0, Math.min(1, (f - C.open) / 9)), us = Math.max(0, Math.min(1, (f - C.open - 3) / 20));
+      us = 1 - (1 - us) * (1 - us) * (1 - us);
+      put(sg, us <= 0 ? { opacity: 0 } : { opacity: 1, transform: "translate(0 " + n1(-40 - 330 * us + 5 * Math.sin(f / 8)) + ") scale(" + n2(0.5 + 0.5 * us) + ")" }, t);
+      put(sgy, { transform: "rotate(" + n1(f * 0.8) + ")" }, t);
       put(lid, { transform: "translate(70 -66) rotate(" + n1(105 * u) + ") translate(-70 66)" }, t);
       put(ray, { opacity: n2(0.5 * u * (0.85 + 0.15 * Math.sin(f / 4))) }, t);
       cr.forEach(function(c, m) {
@@ -203,6 +237,8 @@
       bs.forEach(function(q) {
         show(q, f, t, put);
       });
+      var bu = Math.max(0, Math.min(1, (f - W.up[0]) / (W.up[1] - W.up[0])));
+      put(bg, bu <= 0 ? { opacity: 0 } : { opacity: 1, transform: "translate(" + W.x + " " + W.y + ") scale(1 " + n2(bu * (2 - bu) + 0.06 * Math.sin(bu * Math.PI)) + ")" }, t);
       bl.forEach(function(b) {
         put(b.c, { fill: f >= b.f ? b.k : "#4A4470" }, t);
         put(b.h, { opacity: f >= b.f ? 0.3 : 0 }, t);
@@ -216,7 +252,7 @@
     var o = k.body, i, B = s.start, sb = el("g", { transform: "translate(" + B[0] + " " + B[1] + ")" }, s.none ? o : o);
     el("path", { d: "M-70 -1110H730L850 -1000L730 -890H-70Z", fill: "#17122B", stroke: INK, "stroke-width": 16, "stroke-linejoin": "round" }, sb);
     el("path", { d: "M-46 -1086H718L812 -1000L718 -914H-46Z", fill: "none", stroke: "#B9FFE3", "stroke-width": 8, "stroke-linejoin": "round" }, sb);
-    txt(sb, "CHEST BY DARK", 350, -971, 80, "#F4F1FA");
+    txt(sb, "CHEST BY DARK", 348, -974, 72, "#F4F1FA");
     var D2 = s.dome, dg = el("g", { opacity: 0 }, o);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "#2EE6D6", opacity: 0.16 }, dg);
     el("circle", { r: 210, cx: 0, cy: 0, fill: "none", stroke: "#2EE6D6", "stroke-width": 11 }, dg);
@@ -275,7 +311,7 @@
       });
       if (dm) {
         var u = Math.min(1, (f - D2.a) / 6), e = f > D2.b - 10 ? (D2.b - f) / 10 : 1;
-        put(dg, { opacity: n2(e), transform: "translate(" + n1(key(D2.k, f, 1)) + " " + n1(key(D2.k, f, 2)) + ") scale(" + n2(0.4 + 0.6 * u + 0.02 * Math.sin(f / 3)) + ")" }, t);
+        put(dg, { opacity: n2(e), transform: "translate(" + n1(key(D2.k, f, 1)) + " " + n1(key(D2.k, f, 2)) + ") scale(" + n2(1.2 * (0.4 + 0.6 * u + 0.02 * Math.sin(f / 3))) + ")" }, t);
         var w = (f - D2.a) / 16;
         put(wv, w < 1 ? { opacity: n2(1 - w), r: n1(120 + 560 * w), cx: n1(key(D2.k, f, 1)), cy: n1(key(D2.k, f, 2)) } : { opacity: 0 }, t);
       } else {
@@ -283,11 +319,17 @@
         put(wv, { opacity: 0 }, t);
       }
       tg.forEach(function(q) {
+        if (q.q.off.some(function(w2) {
+          return f >= w2[0] && f < w2[1];
+        })) {
+          put(q.g, { opacity: 0 }, t);
+          return;
+        }
         var a = 99;
         q.q.s.forEach(function(v) {
           if (f >= v[0]) a = f - v[0];
         });
-        put(q.g, { transform: "translate(" + n1(key(q.q.k, f, 1)) + " " + n1(key(q.q.k, f, 2)) + ") scale(" + n2(f < 9 ? 1 : 1 + 0.3 * Math.max(0, 1 - a / 8)) + ")" }, t);
+        put(q.g, { opacity: 1, transform: "translate(" + n1(key(q.q.k, f, 1)) + " " + n1(key(q.q.k, f, 2)) + ") scale(" + n2(f < 9 ? 1 : 1 + 0.3 * Math.max(0, 1 - a / 8)) + ")" }, t);
         show(q.s, f, t, put);
       });
       sy.forEach(function(y) {

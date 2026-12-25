@@ -63,10 +63,11 @@
   S.registerProp("ch1_money/sl_sea", function(s, k) {
     var OUT = el("g", {}, k.body);
     if (s.shore) {
-      var ci = "sls" + Math.round(s.shore[4]), cr = el("rect", { x: -1600, y: -60, width: 1600 + s.shore[2], height: 1200 }, el("clipPath", { id: ci }, k.body));
+      var ci = "sls" + Math.round(s.shore[4]), u = s.shore[5], d = s.shore[6], cr = el("path", { d: "M60," + -u + " Q-10," + (-u + 160) + " 40," + (-u + 330) + " Q-50,-80 0,60 Q-40," + d * 0.5 + " 30," + d + " H-3600 V" + (-u - 200) + " H60 Z" }, el("clipPath", { id: ci }, k.body));
       OUT.setAttribute("clip-path", "url(#" + ci + ")");
       later(function(tl) {
-        tl.fromTo(cr, { attr: { width: 1600 + s.shore[2] } }, { attr: { width: 1600 + s.shore[3] }, duration: s.shore[1] - s.shore[0], ease: "power2.out", immediateRender: false }, s.shore[0]);
+        tl.set(cr, { x: s.shore[2] - 14, y: s.shore[4] }, 0);
+        tl.fromTo(cr, { x: s.shore[2] - 14, y: s.shore[4] }, { x: s.shore[3] - 14, y: s.shore[4], duration: s.shore[1] - s.shore[0], ease: "power2.out", immediateRender: false }, s.shore[0]);
       });
     }
     var g = el("g", {}, OUT), w = "", x, front = s.part === "front", h = s.h;
@@ -75,8 +76,8 @@
     T(g).P("M-1500,0" + w, "none", { stroke: "#FFFFFF", "stroke-width": 7, opacity: 0.85 });
     if (!front) for (var i = 0; i < 26; i++) T(g).P("M" + (-1500 + rnd(i, 2) * 3200) + "," + (90 + rnd(i, 3) * (h - 110)) + " q24,-14 48,0 t48,0", "none", { stroke: "#FFFFFF", "stroke-width": 5, opacity: 0.35, "stroke-linecap": "round" });
     later(function(tl) {
-      var d = 160 / s.speed;
-      for (var u = 0; u < 38; u += d) tl.fromTo(g, { x: 0 }, { x: -160, duration: d, ease: "none", immediateRender: false }, u);
+      var d2 = 160 / s.speed;
+      for (var u2 = 0; u2 < 38; u2 += d2) tl.fromTo(g, { x: 0 }, { x: -160, duration: d2, ease: "none", immediateRender: false }, u2);
     });
     return { top: -20, noLabel: true, outline: [[-1400, h], [-1400, -10], [1400, -10], [1400, h]] };
   });
