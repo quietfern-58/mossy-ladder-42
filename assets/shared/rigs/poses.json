@@ -671,6 +671,32 @@
    "r_hip": 38,
    "r_kn": 14
   },
+  "wall_l": {
+   "root_y": 0,
+   "torso": 3,
+   "head": -14,
+   "l_sh": -135,
+   "l_el": -40,
+   "r_sh": 34,
+   "r_el": 116,
+   "r_hip": 77,
+   "r_kn": -96,
+   "l_hip": -16,
+   "l_kn": 12
+  },
+  "wall_r": {
+   "root_y": 0,
+   "torso": -5,
+   "head": -14,
+   "r_sh": 137,
+   "r_el": 43,
+   "l_sh": -34,
+   "l_el": -112,
+   "l_hip": -77,
+   "l_kn": 96,
+   "r_hip": 16,
+   "r_kn": -12
+  },
   "rope_climb": {
    "lean": -5,
    "torso": 10,
