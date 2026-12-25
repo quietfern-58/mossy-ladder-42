@@ -1,12 +1,18 @@
 import { frameOf, beatFrames } from "./timing.mjs";
 const SAME = { median: 1.5, mean: 3.5 };
 const QUIET = /* @__PURE__ */ new Set(["pose", "move", "face", "camera", "label", "label_off", "relabel", "count", "count_set", "count_freeze", "latch", "accessory", "thought", "bubble", "spawn", "remove", "still"]);
+const DARK = /* @__PURE__ */ new Set(["shake", "knock"]);
 export function swingWindows(sheet) {
-  const tr = sheet.track, bf = beatFrames(tr.bpm), cams = [], lights = [];
+  const tr = sheet.track, bf = beatFrames(tr.bpm), cams = [], lights = [], cuts = [], flashes = [];
   for (const b of sheet.bars || []) {
-    if (b.hit) lights.push([frameOf(tr, b.bar, 1), 0]);
+    if (b.hit) {
+      lights.push([frameOf(tr, b.bar, 1), 0]);
+      if (!DARK.has(b.hit.kind)) flashes.push(frameOf(tr, b.bar, 1));
+    }
     for (const a of b.do || []) {
       const s = frameOf(tr, b.bar, a.at ?? 1), d = Math.round((typeof a.beats === "number" ? a.beats : 1) * bf);
+      if (a.act === "cut") cuts.push(s);
+      else if (!QUIET.has(a.act) && !(a.act === "hit" && DARK.has(a.kind))) flashes.push(s);
       if (a.act === "camera" && a.to) cams.push([s, s + Math.max(1, d)]);
       else if (a.act === "hit") lights.push([s, a.kind === "relight" ? Math.round(4 * bf) : 0]);
       else if (a.act === "cut") {
@@ -21,7 +27,14 @@ export function swingWindows(sheet) {
     const n = cams[i + 1];
     if (n && n[0] < c[1]) c[1] = n[0];
   });
-  return { inMove: (f) => cams.some(([a, z]) => z > a && f > a && f <= z + 1), lit: (f) => lights.some(([a, d]) => f >= a - 2 && f <= a + d + 2) };
+  return { cutAt: (f) => cuts.some((c) => Math.abs(f - c) <= 1) && !flashes.some((s) => Math.abs(f - s) <= 2), inMove: (f) => cams.some(([a, z]) => z > a && f > a && f <= z + 1), lit: (f) => lights.some(([a, d]) => f >= a - 2 && f <= a + d + 2) };
+}
+export function isCut(win, mean, f, end = mean.length) {
+  if (!win.cutAt(f)) return false;
+  const rise = mean[f] - mean[f - 1];
+  if (f + 6 >= end) return false;
+  for (let i = f + 1; i <= f + 6; i++) if (mean[i] - mean[f - 1] < rise * 0.7) return false;
+  return true;
 }
 export function isSwing(win, frame, f, W, H) {
   if (!win.inMove(f) || win.lit(f)) return { swing: false };

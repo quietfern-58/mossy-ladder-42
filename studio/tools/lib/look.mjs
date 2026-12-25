@@ -46,7 +46,7 @@ export function judge(sheet, L, { held = [], windows = [], fade = 0 } = {}) {
     const off = L.rises.filter((r) => r.f < fadeStart && r.d > 0.5 && r.over > Math.max(T.rise, T.sigmas * r.sigma) && !near(r.f) && !windows.some(([a, b]) => r.f >= a && r.f <= b));
     add(off.length ? "WARN" : "PASS", "look.brightness", off.length ? "gets brighter off the beat, which the render check may refuse: " + runsOf(off.map((r) => r.f)).map(([a, z]) => {
       const top = Math.max(...off.filter((r) => r.f >= a && r.f <= z).map((r) => r.d)), why = causesAt(sheet, a, z), cam = swing.inMove(a) && swing.inMove(z) && !swing.lit(a) && !swing.lit(z);
-      return `f${a}${z > a ? "-" + z : ""} (${sec(a)} s, ${whereIs(tr, a)}, +${top.toFixed(1)}${cam ? "; probably only the camera swing: then no FAIL, look at it in motion" : ""}${why ? "; running: " + why : ""})`;
+      return `f${a}${z > a ? "-" + z : ""} (${sec(a)} s, ${whereIs(tr, a)}, +${top.toFixed(1)}${swing.cutAt(a) ? "; a camera cut: no FAIL when the new picture stays bright, look at it in motion" : cam ? "; probably only the camera swing: then no FAIL, look at it in motion" : ""}${why ? "; running: " + why : ""})`;
     }).join(", ") : "no jump in brightness off the beat");
   }
   return out;
